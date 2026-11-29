@@ -2,18 +2,29 @@ extends GdUnitTestSuite
 
 const BDF := """\
 STARTFONT 2.1
-FONT -a-b-Regular-R-Normal--8-80-75-75-M-50-ISO10646-1
-STARTPROPERTIES 1
+FONT -a-b-Bold-i-Condensed-s-8-80-72-96-c-50-ISO10646-1
+STARTPROPERTIES 11
+FOUNDRY "x"
 FONT_DESCENT 1
+CAP_HEIGHT 2
+X_HEIGHT 3
+COPYRIGHT "x ""y"" z"
+BITED_DWIDTH 4
+BITED_TABLE_WIDTH -5
+BITED_TABLE_CELL_SCALE 6
+BITED_EDITOR_GRID_SIZE 7
+NUM 8
+STR "z"
 ENDPROPERTIES
 CHARS 2
 STARTCHAR U+0041
 ENCODING 65
 DWIDTH 5 0
-BBX 2 2 0 0
+BBX 2 3 1 -1
 BITMAP
 80
 40
+C0
 ENDCHAR
 STARTCHAR U+0042
 ENCODING 66
@@ -26,7 +37,7 @@ ENDFONT
 
 const TOML := """\
 [glyphs."U+0042"]
-layers = [{ child = "U+0041" }]
+layers = [{ child = "U+0041", off_x = 1, off_y = -1, blend = 2, xform = 3 }]
 """
 
 
@@ -36,16 +47,104 @@ func test_valid() -> void:
 	assert_array(font.warns).is_empty()
 
 
+func test_glyphs() -> void:
+	var expected := [
+		{
+			"name": "U+0041",
+			"code": 65,
+			"dwidth": 5,
+			"is_abs": true,
+			"bb_x": 2,
+			"bb_y": 3,
+			"off_x": 1,
+			"off_y": -1,
+			"img": PackedByteArray([0x80, 0x40, 0xC0]),
+		},
+		{
+			"name": "U+0042",
+			"code": 66,
+			"dwidth": 0,
+			"is_abs": true,
+			"bb_x": 0,
+			"bb_y": 0,
+			"off_x": 0,
+			"off_y": 0,
+			"img": PackedByteArray(),
+		},
+	]
+	assert_array(parse().glyphs).is_equal(expected)
+
+
+func test_layers() -> void:
+	var expected := [
+		{
+			"parent": "U+0042",
+			"ord": 0,
+			"child": "U+0041",
+			"off_x": 1,
+			"off_y": -1,
+			"blend": 2,
+			"xform": 3,
+		},
+	]
+	assert_array(parse().layers).is_equal(expected)
+
+
+func test_xlfd() -> void:
+	var font := parse()
+	var actual := [
+		font.foundry,
+		font.family,
+		font.weight,
+		font.slant,
+		font.setwidth,
+		font.add_style,
+		font.bb.y,
+		font.resolution,
+		font.spacing,
+	]
+	var expected := ["a", "b", "Bold", "I", "Condensed", "s", 8, Vector2i(72, 96), "C"]
+	assert_array(actual).is_equal(expected)
+
+
+func test_props() -> void:
+	var font := parse()
+	var actual := [
+		font.desc,
+		font.cap_h,
+		font.x_h,
+		font.copyright,
+		font.bb.x,
+		font.table_width,
+		font.thumb_px_size,
+		font.grid_size,
+		font.props,
+	]
+	var expected := [1, 2, 3, 'x "y" z', 4, -5, 6, 7, {"NUM": 8, "STR": "z"}]
+	assert_array(actual).is_equal(expected)
+
+
+func test_relative_dwidth(
+	toml: String,
+	_test_parameters := [
+		["[default]\nis_abs = false"],
+		['[glyphs."U+0041"]\nis_abs = false'],
+	]
+) -> void:
+	var glyph := parse(BDF, toml).glyphs[0]
+	assert_array([glyph.dwidth, glyph.is_abs]).is_equal([1, false])
+
+
 func test_err(
 	old: String,
 	new: String,
 	_test_parameters := [
 		["\nFONT ", "\nCOMMENT "],
-		["-R-Normal-", "-R-"],
+		["-i-Condensed-", "-i-"],
 		["\nFONT -", "\nFONT x-"],
 	]
 ) -> void:
-	assert_str(BFontR.new().read_file(write(BDF.replace(old, new)))).is_not_empty()
+	assert_str(BFontR.new().read_file(write(BDF.replace(old, new), TOML))).is_not_empty()
 
 
 func test_warn(
@@ -54,46 +153,44 @@ func test_warn(
 	_test_parameters := [
 		["-a-b-", "--b-"],
 		["-a-b-", "-a--"],
-		["-Regular-", "--"],
-		["-R-Normal-", "-X-Normal-"],
-		["-Normal-", "--"],
-		["--8-", "--x-"],
-		["-75-75-", "-x-75-"],
-		["-75-75-", "-75-x-"],
-		["-M-", "-X-"],
+		["-Bold-", "--"],
+		["-i-Condensed-", "-x-Condensed-"],
+		["-Condensed-", "--"],
+		["-s-8-", "-s-x-"],
+		["-72-96-", "-x-96-"],
+		["-72-96-", "-72-x-"],
+		["-c-", "-x-"],
 		["\nFONT_DESCENT 1", "\nFONT_DESCENT 1\nFONT_DESCENT 1"],
 		["\nFONT_DESCENT 1", "\nFONT_DESCENT x"],
-		["\nFONT_DESCENT 1", '\nCOPYRIGHT "x'],
+		['\nSTR "z"', '\nSTR "z'],
 		["\nFONT_DESCENT 1", "\nFONT_DESCENT -1"],
-		["\nFONT_DESCENT 1", "\nCAP_HEIGHT -1"],
-		["\nFONT_DESCENT 1", "\nX_HEIGHT -1"],
-		["\nFONT_DESCENT 1", "\nBITED_DWIDTH -1"],
-		["\nFONT_DESCENT 1", '\nBITED_TABLE_WIDTH "x"'],
-		["\nFONT_DESCENT 1", "\nBITED_TABLE_CELL_SCALE -1"],
-		["\nFONT_DESCENT 1", "\nBITED_EDITOR_GRID_SIZE -1"],
+		["\nCAP_HEIGHT 2", "\nCAP_HEIGHT -1"],
+		["\nX_HEIGHT 3", "\nX_HEIGHT -1"],
+		["\nBITED_DWIDTH 4", "\nBITED_DWIDTH -1"],
+		["\nBITED_TABLE_WIDTH -5", '\nBITED_TABLE_WIDTH "x"'],
+		["\nBITED_TABLE_CELL_SCALE 6", "\nBITED_TABLE_CELL_SCALE -1"],
+		["\nBITED_EDITOR_GRID_SIZE 7", "\nBITED_EDITOR_GRID_SIZE -1"],
 		["\nSTARTPROPERTIES", "\nFONT -a\nSTARTPROPERTIES"],
 		["\nSTARTPROPERTIES", "\nDWIDTH -1 0\nSTARTPROPERTIES"],
 		["\nSTARTPROPERTIES", "\nX\nSTARTPROPERTIES"],
 		["\nCHARS", "\nENDFONT\nCHARS"],
-		["\nSTARTCHAR", "\nX\nSTARTCHAR"],
-		["\nENDFONT", "\nSTARTCHAR U+0041\nENDCHAR\nENDFONT"],
-		["\nENDFONT", "\nSTARTCHAR U+0043\nENCODING 65\nBITMAP\nENDCHAR\nENDFONT"],
-		["\nBITMAP", "\nBBX 2 2 0 0\nBITMAP"],
+		["\nSTARTCHAR U+0042", "\nX\nSTARTCHAR U+0042"],
+		["\nSTARTCHAR U+0042", "\nSTARTCHAR U+0041"],
+		["\nENCODING 66", "\nENCODING 65"],
+		["\nDWIDTH 5 0", "\nDWIDTH 5 0\nDWIDTH 5 0"],
 		["\nSTARTCHAR U+0041\nENCODING 65", "\nSTARTCHAR A\nENCODING x"],
-		["\nBBX 2 2 0 0", "\nBBX -2 2 0 0"],
-		["\nBBX 2 2 0 0", "\nBBX 2 -2 0 0"],
-		["\nBBX 2 2 0 0", "\nBBX 2 2 0"],
+		["\nBBX 2 3 1 -1", "\nBBX -2 3 1 -1"],
+		["\nBBX 2 3 1 -1", "\nBBX 2 -3 1 -1"],
+		["\nBBX 2 3 1 -1", "\nBBX 2 3 1"],
 		["\nDWIDTH 5 0", "\nDWIDTH -1 0"],
 		["\nDWIDTH 5 0", ""],
 		["\n80\n", "\nx\n"],
-		["\nSTARTCHAR U+0041\nENCODING 65", "\nSTARTCHAR 1\nENCODING -1"],
-		["\nBITMAP", "\nX\nBITMAP"],
+		["\nENCODING 65", "\nENCODING -1"],
+		["\nDWIDTH 5 0", "\nX\nDWIDTH 5 0"],
 		["\nENDFONT\n", "\n"],
 	]
 ) -> void:
-	var font := BFontR.new()
-	font.read_file(write(BDF.replace(old, new)))
-	assert_array(font.warns).is_not_empty()
+	assert_array(parse(BDF.replace(old, new), "").warns).is_not_empty()
 
 
 func test_toml_warn(
@@ -101,21 +198,22 @@ func test_toml_warn(
 	new: String,
 	_test_parameters := [
 		['"U+0041"', '"U+0043"'],
-		[
-			'[glyphs."U+0042"]',
-			'[glyphs."U+0041"]\nlayers = [{ child = "U+0042" }]\n[glyphs."U+0042"]'
-		],
-		['"U+0041" }', '"U+0041", blend = 4 }'],
-		['"U+0041" }', '"U+0041", xform = 8 }'],
+		['"U+0041"', '"U+0042"'],
+		["blend = 2", "blend = 4"],
+		["xform = 3", "xform = 8"],
 		['[glyphs."U+0042"]', '[glyphs."U+0042"'],
 	]
 ) -> void:
+	assert_array(parse(BDF, TOML.replace(old, new)).warns).is_not_empty()
+
+
+func parse(bdf := BDF, toml := TOML) -> BFontR:
 	var font := BFontR.new()
-	font.read_file(write(BDF, TOML.replace(old, new)))
-	assert_array(font.warns).is_not_empty()
+	font.read_file(write(bdf, toml))
+	return font
 
 
-func write(bdf: String, toml := "") -> String:
+func write(bdf: String, toml: String) -> String:
 	var t := create_temp_file("bdf", "a.glyphs.toml")
 	t.store_string(toml)
 	t.close()
