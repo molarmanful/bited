@@ -163,7 +163,7 @@
               deadnix.enable = true;
               gdformat = {
                 enable = true;
-                includes = [ "godot/components/**.gd" ];
+                includes = [ "godot/{components,test}/**.gd" ];
               };
               rustfmt = {
                 enable = true;
@@ -185,7 +185,7 @@
             };
             settings.formatter.gd-sql-fmt = {
               command = "${gd-sql-fmt}/bin/gd-sql-fmt";
-              includes = [ "godot/components/**.gd" ];
+              includes = [ "godot/{components,test}/**.gd" ];
               priority = 1;
             };
           };

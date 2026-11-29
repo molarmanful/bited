@@ -15,7 +15,7 @@ err = False
 def fmt(s: str) -> str:
     global err
     b = s.removeprefix(TAG).removesuffix('"""')
-    tabs = b[: len(b) - len(b.lstrip("\t"))]
+    tabs = re.match(r"\t*", lines[s.line - 1])[0]
     b0 = re.sub(r"\{(\d+)\}", r"__HOLE_\1__", textwrap.dedent(b))
 
     try:
@@ -32,6 +32,7 @@ def fmt(s: str) -> str:
 
 for path in map(Path, sys.argv[1:]):
     src = out = path.read_text()
+    lines = src.splitlines()
     strs = [s.children[0] for s in parser.parse(src).find_data("string")]
     for t in sorted(strs, key=lambda t: t.start_pos, reverse=True):
         if t.startswith(TAG):
