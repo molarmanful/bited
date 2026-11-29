@@ -1,7 +1,5 @@
 extends GdUnitTestSuite
 
-const App := preload("res://test/integration/app.gd")
-
 
 func test_undo() -> void:
 	var app := await launch()
@@ -31,7 +29,7 @@ func test_edit_clears_redo() -> void:
 
 
 func launch() -> RefCounted:
-	var app := App.launch(self)
+	var app := TestApp.launch(self)
 	await app.click("import")
 	await app.pick_file("res://assets/bited.bdf")
 	await app.type("a")

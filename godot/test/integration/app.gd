@@ -1,3 +1,4 @@
+class_name TestApp
 extends RefCounted
 
 var runner: GdUnitSceneRunner

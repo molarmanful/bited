@@ -1,10 +1,8 @@
 extends GdUnitTestSuite
 
-const App := preload("res://test/integration/app.gd")
-
 
 func test_save_load(id: String, _test_parameters := [["bited"], ["variad"]]) -> void:
-	var app := App.launch(self)
+	var app := TestApp.launch(self)
 	await app.click("import")
 	await app.pick_file("res://assets/%s.bdf" % id)
 	await app.type("a")
