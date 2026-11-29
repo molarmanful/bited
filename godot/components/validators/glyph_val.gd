@@ -3,7 +3,7 @@ extends LineVal
 
 
 func sub(new: String) -> String:
-	return RegEx.create_from_string("(?:^\\d+)|[^\\w.]").sub(new, "", true)
+	return RegEx.create_from_string(r"(?:^\d+)|[^\w.]").sub(new, "", true)
 
 
 func check() -> String:

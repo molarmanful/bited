@@ -192,7 +192,7 @@ func build_cat(r := false) -> void:
 	var xs: PackedStringArray
 	for tk in args:
 		if tk:
-			xs.append("category like ? escape '\\'")
+			xs.append(r"category like ? escape '\'")
 			binds.append(("%s" if r else "%%%s%%") % tk)
 	if xs:
 		push_qs("({0})".format([Sep.OR.join(xs)]))
@@ -203,7 +203,7 @@ func build_page(r := false) -> void:
 	var ys: PackedStringArray
 	for tk in args:
 		if tk:
-			xs.append("name like ? escape '\\'")
+			xs.append(r"name like ? escape '\'")
 			ys.append(("%s" if r else "%%%s%%") % tk)
 	if xs:
 		StateVars.db.query_with_bindings(
@@ -220,7 +220,7 @@ func build_block(r := false) -> void:
 	var xs: PackedStringArray
 	for tk in args:
 		if tk:
-			xs.append("b.name like ? escape '\\'")
+			xs.append(r"b.name like ? escape '\'")
 			binds.append(("%s" if r else "%%%s%%") % tk)
 	if xs:
 		push_qs(
@@ -248,7 +248,7 @@ func build_name(r := false) -> void:
 	var xs: PackedStringArray
 	for tk in args:
 		if tk:
-			xs.append("g like ? escape '\\'")
+			xs.append(r"g like ? escape '\'")
 			binds.append(("%s" if r else "%%%s%%") % tk)
 	if xs:
 		push_qs("({0})".format([Sep.OR.join(xs)]))
@@ -258,7 +258,7 @@ func build_x(r := false) -> void:
 	if args:
 		var xs: PackedStringArray
 		for tk in args:
-			xs.append("name like ? escape '\\'")
+			xs.append(r"name like ? escape '\'")
 			binds.append(tk if r else "%%%s%%" % tk)
 		if xs:
 			push_qs("({0})".format([Sep.OR.join(xs)]))
