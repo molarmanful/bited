@@ -192,7 +192,7 @@ func define_theme():
 	define_style(
 		"TextEdit",
 		{
-			line_spacing = 0,
+			line_spacing = 1,
 			caret_color = color_fg,
 			font_color = color_fg,
 			font_placeholder_color = Color(color_fg, 0.5),

@@ -28,7 +28,6 @@ var scn_start: Resource
 
 
 func _ready() -> void:
-	DisplayServer.window_set_title("bited")
 	root = get_tree().root
 	root.borderless = false
 	root.mode = Window.MODE_MAXIMIZED
