@@ -53,7 +53,7 @@ func save() -> void:
 	StateVars.font.props.clear()
 	StateVars.font.props.merge(props)
 	StateVars.font.save_font()
-	StateVars.cfg.save("user://settings.ini")
+	StateVars.cfg.save(StateVars.data_path("settings.ini"))
 	StateVars.settings.emit()
 
 

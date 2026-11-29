@@ -20,6 +20,8 @@ var cfg := ConfigFile.new()
 ## SQLite DB connection.
 var db := SQLite.new()
 
+var data_dir: String
+
 var root: Window
 var scn_all: Resource
 var scn_start: Resource
@@ -31,26 +33,56 @@ func _ready() -> void:
 	root.borderless = false
 	root.mode = Window.MODE_MAXIMIZED
 
+	ResourceLoader.load_threaded_request("res://components/start/start.tscn")
+	ResourceLoader.load_threaded_request("res://components/all.tscn")
+
+
+func launch(dir: String) -> void:
+	data_dir = dir
 	var d := SQLite.new()
 	d.path = "res://assets/uc.db"
 	d.read_only = true
 	d.open_db()
 	d.close_db()
 
-	db.path = "user://saves.db"
+	db.path = data_path("saves.db")
 	db.open_db()
 	db.query("attach 'file:res://assets/uc.db?vfs=godot&mode=ro' as uc;")
 	db.query_with_bindings(
-		"attach ? as locals;", [ProjectSettings.globalize_path("user://locals.db")]
+		"attach ? as locals;", [ProjectSettings.globalize_path(data_path("locals.db"))]
 	)
 
-	init_font_metas()
-	migrate()
-	init_locals_paths()
-	init_cfg()
+	(
+		db
+		. create_table(
+			"fonts",
+			{
+				id = {data_type = "text", primary_key = true},
+				data = {data_type = "blob"},
+			}
+		)
+	)
+	(
+		db
+		. create_table(
+			"locals.paths",
+			{
+				id = {data_type = "text", not_null = true, primary_key = true},
+				path = {data_type = "string", not_null = true},
+			}
+		)
+	)
+	_migrate()
 
-	ResourceLoader.load_threaded_request("res://components/start/start.tscn")
-	ResourceLoader.load_threaded_request("res://components/all.tscn")
+	cfg.load(data_path("settings.ini"))
+
+	StyleVars.refresh_theme()
+	all_start()
+
+
+func close() -> void:
+	free_children()
+	db.close_db()
 
 
 func _notification(what):
@@ -63,12 +95,12 @@ func start_all() -> void:
 	init_undo()
 	if not scn_all:
 		scn_all = ResourceLoader.load_threaded_get("res://components/all.tscn")
-	start_all_defer.call_deferred()
+	_start_all_defer.call_deferred()
 
 
-func start_all_defer() -> void:
-	root.get_child(root.get_child_count() - 1).free()
-	root.add_child(scn_all.instantiate())
+func _start_all_defer() -> void:
+	free_children()
+	add_child(scn_all.instantiate())
 	DisplayServer.window_set_title(
 		"bited - %s %s %d\u00d7%d" % [font.family, font.weight, font.bb.x, font.bb.y]
 	)
@@ -78,30 +110,16 @@ func start_all_defer() -> void:
 func all_start() -> void:
 	if not scn_start:
 		scn_start = ResourceLoader.load_threaded_get("res://components/start/start.tscn")
-	all_start_defer.call_deferred()
+	_all_start_defer.call_deferred()
 	DisplayServer.window_set_title("bited")
 
 
-func all_start_defer() -> void:
-	root.get_child(root.get_child_count() - 1).free()
-	root.add_child(scn_start.instantiate())
+func _all_start_defer() -> void:
+	free_children()
+	add_child(scn_start.instantiate())
 
 
-## Initializes master table for saved fonts.
-func init_font_metas() -> void:
-	(
-		db
-		. create_table(
-			"fonts",
-			{
-				id = {data_type = "text", primary_key = true},
-				data = {data_type = "blob"},
-			}
-		)
-	)
-
-
-func migrate() -> void:
+func _migrate() -> void:
 	db.query("pragma user_version;")
 	if db.query_result[0].user_version >= 1:
 		return
@@ -125,25 +143,6 @@ func migrate() -> void:
 			db.query("rollback;")
 			return
 	db.query("pragma user_version = 1; commit;")
-
-
-## Initializes local table for font save paths.
-func init_locals_paths() -> void:
-	(
-		db
-		. create_table(
-			"locals.paths",
-			{
-				id = {data_type = "text", not_null = true, primary_key = true},
-				path = {data_type = "string", not_null = true},
-			}
-		)
-	)
-
-
-## Initializes local table for editor settings.
-func init_cfg() -> void:
-	cfg.load("user://settings.ini")
 
 
 ## Retrieves Unicode metadata.
@@ -471,3 +470,12 @@ func set_path(p: String) -> void:
 		"insert or replace into locals.paths (id, path) values (:id, :path);",
 		{id = font.id, path = p}
 	)
+
+
+func data_path(p: String) -> String:
+	return data_dir.path_join(p)
+
+
+func free_children() -> void:
+	for child in get_children():
+		child.free()
