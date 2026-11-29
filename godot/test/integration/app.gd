@@ -33,6 +33,10 @@ func find(f: Callable) -> Variant:
 	return null
 
 
+func shown(pattern: String) -> bool:
+	return await find(StateVars.find_child(pattern, true, false).is_visible_in_tree)
+
+
 func click(label: String) -> void:
 	var button: BaseButton = await find(
 		func() -> BaseButton:
