@@ -38,11 +38,7 @@ func _ready() -> void:
 
 func launch(dir: String) -> void:
 	data_dir = dir
-	var d := SQLite.new()
-	d.path = "res://assets/uc.db"
-	d.read_only = true
-	d.open_db()
-	d.close_db()
+	pre_db()
 
 	db.path = data_path("saves.db")
 	db.open_db()
@@ -77,6 +73,14 @@ func launch(dir: String) -> void:
 
 	StyleVars.refresh_theme()
 	all_start()
+
+
+func pre_db():
+	var d := SQLite.new()
+	d.path = "res://assets/uc.db"
+	d.read_only = true
+	d.open_db()
+	d.close_db()
 
 
 func close() -> void:
