@@ -40,7 +40,7 @@ func click(label: String) -> void:
 					return b
 			return null
 	)
-	runner.set_mouse_position(button.get_global_rect().get_center())
+	runner.set_mouse_position(button.get_screen_transform() * (button.size / 2))
 	runner.simulate_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	await runner.await_input_processed()
 
