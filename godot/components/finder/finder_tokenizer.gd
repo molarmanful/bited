@@ -50,7 +50,10 @@ func _init(q: String) -> void:
 				if c == Op.LPAREN:
 					balance += 1
 				if c == Op.RPAREN:
-					balance -= 1
+					if balance:
+						balance -= 1
+					else:
+						tks.insert(0, Op.LPAREN)
 				tks.append(c)
 
 			_ when not c.strip_edges():
@@ -66,15 +69,8 @@ func _init(q: String) -> void:
 			tk += "\\\\"
 	next()
 
-	var l: PackedStringArray
-	l.resize(maxi(0, -balance))
-	l.fill("(")
-	var r: PackedStringArray
-	r.resize(maxi(0, balance))
-	r.fill(")")
-	l.append_array(tks)
-	l.append_array(r)
-	tks = l
+	for _i in balance:
+		tks.append(Op.RPAREN)
 
 
 func next() -> void:

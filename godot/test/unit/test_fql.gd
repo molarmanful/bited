@@ -45,6 +45,7 @@ func test_tokenize(
 		['"a', ['"a"']],
 		["(a", ["(", "a", ")"]],
 		["a)", ["(", "a", ")"]],
+		["a)(b", ["(", "a", ")", "(", "b", ")"]],
 	]
 ) -> void:
 	assert_array(FinderTokenizer.tokenize(q)).is_equal(expected)
@@ -69,9 +70,11 @@ func test_query(
 		[":name a\\_b", ["a_b"]],
 		["paragraph & separator", ["U+10FB", "U+1368", "U+2029"]],
 		[":cat zl | :cat zp", ["U+2028", "U+2029"]],
+		["(:cat zl) | :cat zp", ["U+2028", "U+2029"]],
 		[":cat zl |", ["U+2028"]],
 		[":u 2028-2029 !:cat zl", ["U+2029"]],
 		["(:cat zl | :cat zp) :u 2029-202a", ["U+2029"]],
+		[":glyph a | :cat zl", ["a_b", "axb", "U+0041", "U+2028"]],
 	]
 ) -> void:
 	FinderCompiler.exec(q)

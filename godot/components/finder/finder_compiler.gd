@@ -114,11 +114,11 @@ func parse() -> void:
 				next()
 				mode = Mode.NAME_Q
 			Op.AND:
+				next()
 				sep = Sep.AND
-				next()
 			Op.OR:
-				sep = Sep.OR
 				next()
+				sep = Sep.OR
 			Op.NOT:
 				next()
 				is_not = not is_not
@@ -138,8 +138,6 @@ func parse() -> void:
 				args.append(tk)
 
 	next()
-	if qs and [Sep.AND, Sep.OR].has(qs[-1]):
-		qs.resize(qs.size() - 1)
 
 
 func next() -> void:
@@ -170,7 +168,6 @@ func next() -> void:
 			build_x()
 
 	mode = Mode.X
-	sep = Sep.AND
 	args.clear()
 
 
@@ -269,8 +266,10 @@ func query() -> String:
 
 
 func push_qs(q: String) -> void:
+	if qs:
+		qs.append(sep)
 	if is_not:
 		qs.append(Sep.NOT)
 	qs.append(q)
-	qs.append(sep)
+	sep = Sep.AND
 	is_not = false
