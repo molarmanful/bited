@@ -21,20 +21,20 @@ func _ready() -> void:
 			hide()
 			pg_x.show()
 	)
-	input_id.text_changed.connect(act_valid)
+	input_id.text_changed.connect(_act_valid)
 
 
 func begin() -> void:
 	input_id.text = ""
-	focus()
+	_focus()
 
 
-func focus() -> void:
+func _focus() -> void:
 	show()
 	input_id.grab_focus()
 
 
-func act_valid(_new := input_id.text) -> void:
+func _act_valid(_new := input_id.text) -> void:
 	if input_id.validate():
 		btn_start.hide()
 		return
@@ -48,7 +48,7 @@ func start() -> void:
 	hide()
 	var ok := await pg_over_warn.warn(input_id.text)
 	if not ok:
-		focus()
+		_focus()
 		return
 
 	match input_preset.selected:

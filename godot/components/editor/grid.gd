@@ -68,7 +68,7 @@ func _ready() -> void:
 	node_lsub.texture = node_ladd.texture
 
 	StateVars.settings.connect(refresh)
-	StateVars.edit.connect(start_edit)
+	StateVars.edit.connect(_start_edit)
 	StateVars.edit_refresh.connect(refresh)
 	StyleVars.set_grid.connect(refresh.bind(true))
 
@@ -94,10 +94,10 @@ func _ready() -> void:
 	)
 
 	btn_is_abs.toggled.connect(is_abs)
-	btn_prev_glyph.pressed.connect(off_glyph.bind(-1))
-	btn_next_glyph.pressed.connect(off_glyph.bind(1))
-	btn_prev_uc.pressed.connect(off_uc.bind(-1))
-	btn_next_uc.pressed.connect(off_uc.bind(1))
+	btn_prev_glyph.pressed.connect(_off_glyph.bind(-1))
+	btn_next_glyph.pressed.connect(_off_glyph.bind(1))
+	btn_prev_uc.pressed.connect(_off_uc.bind(-1))
+	btn_next_uc.pressed.connect(_off_uc.bind(1))
 	btn_flip_x.pressed.connect(flip_x)
 	btn_flip_y.pressed.connect(flip_y)
 	btn_rot_ccw.pressed.connect(rot_ccw)
@@ -119,7 +119,7 @@ func _process(_delta: float) -> void:
 
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion:
-		tt_line()
+		_tt_line()
 		return
 	if e is not InputEventMouseButton:
 		return
@@ -132,7 +132,7 @@ func _gui_input(e: InputEvent) -> void:
 	toolman.tools[tool_sel].handle(Tool.State.START if pressed else Tool.State.END)
 
 
-func start_edit(data_name: String, data_code: int) -> void:
+func _start_edit(data_name: String, data_code: int) -> void:
 	pattern.bitmap.data_name = data_name
 	pattern.bitmap.data_code = data_code
 	pattern.bitmap.dwidth = 0
@@ -173,10 +173,10 @@ func refresh(hard := false) -> void:
 	)
 	pattern.update_node()
 	pattern.dirty = true
-	update_grid()
+	_update_grid()
 
 
-func update_grid() -> void:
+func _update_grid() -> void:
 	tooltip_text = ""
 
 	node_root.custom_minimum_size = size_grid
@@ -190,7 +190,7 @@ func update_grid() -> void:
 	node_view_lines.get_parent().queue_redraw()
 
 
-func tt_line() -> void:
+func _tt_line() -> void:
 	tooltip_text = ""
 	var pos := get_local_mouse_position()
 	var origin := pattern.bitmap.origin
@@ -227,7 +227,7 @@ func tt_line() -> void:
 			)
 
 
-func off_glyph(off: int) -> void:
+func _off_glyph(off: int) -> void:
 	if table.viewmode == Table.Mode.RANGE:
 		(
 			StateVars
@@ -287,15 +287,15 @@ func off_glyph(off: int) -> void:
 	var qs := StateVars.db.query_result
 	if not qs:
 		return
-	start_edit(qs[0].name, qs[0].code)
+	_start_edit(qs[0].name, qs[0].code)
 
 
-func off_uc(off: int) -> void:
+func _off_uc(off: int) -> void:
 	if table.viewmode == Table.Mode.RANGE:
 		var code1 := pattern.bitmap.data_code + off
 		if code1 < table.start or code1 >= table.end:
 			return
-		start_edit("U+%04X" % code1, code1)
+		_start_edit("U+%04X" % code1, code1)
 
 	else:
 		match table.viewmode:
@@ -346,7 +346,7 @@ func off_uc(off: int) -> void:
 		var qs := StateVars.db.query_result
 		if not qs:
 			return
-		start_edit(qs[0].name, qs[0].code)
+		_start_edit(qs[0].name, qs[0].code)
 
 
 func op(f: Callable) -> void:

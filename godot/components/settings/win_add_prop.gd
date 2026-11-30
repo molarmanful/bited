@@ -13,7 +13,7 @@ func _ready() -> void:
 
 	out.connect(func(_ok: bool): hide())
 	close_requested.connect(out.emit.bind(false))
-	btn_ok.pressed.connect(emit_ok)
+	btn_ok.pressed.connect(_emit_ok)
 	btn_cancel.pressed.connect(out.emit.bind(false))
 
 
@@ -30,7 +30,7 @@ func add(p: Dictionary) -> bool:
 	return await out
 
 
-func emit_ok() -> void:
+func _emit_ok() -> void:
 	if prop_val.validate():
 		return
 	out.emit(true)

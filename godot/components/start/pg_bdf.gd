@@ -27,20 +27,20 @@ func _ready() -> void:
 			hide()
 			pg_x.show()
 	)
-	dialog_file.file_selected.connect(file_sel)
+	dialog_file.file_selected.connect(_file_sel)
 	dialog_file.canceled.connect(
 		func():
 			hide.call_deferred()
 			pg_x.show.call_deferred()
 	)
-	input_id.text_changed.connect(act_valid)
+	input_id.text_changed.connect(_act_valid)
 
 
 func begin() -> void:
 	dialog_file.popup()
 
 
-func file_sel(path: String) -> void:
+func _file_sel(path: String) -> void:
 	font = BFont.new()
 	await get_tree().process_frame
 	hide()
@@ -69,7 +69,7 @@ func file_sel(path: String) -> void:
 	input_w.value = font.dwidth
 
 
-func act_valid(_new := input_id.text) -> void:
+func _act_valid(_new := input_id.text) -> void:
 	if input_id.validate() or not dialog_file.current_file:
 		btn_start.hide()
 		return

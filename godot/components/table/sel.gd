@@ -25,7 +25,7 @@ func all() -> void:
 	else:
 		anchor = 0
 		end = table.virt.length
-	ranges.assign(norm())
+	ranges.assign(_norm())
 	refresh()
 
 
@@ -488,11 +488,11 @@ func paste() -> void:
 	table.to_update = true
 
 
-func commit() -> void:
+func _commit() -> void:
 	if anchor < 0 or end < 0:
 		return
 
-	var xy := norm()
+	var xy := _norm()
 	var x := xy[0]
 	var y := xy[1]
 
@@ -569,14 +569,14 @@ func select(g: Glyph) -> void:
 	anchor = g.ind
 	ranges.assign([anchor, anchor + 1])
 	g.selected = true
-	get_sel_text()
+	_get_sel_text()
 	table.node_info_text.text = StateVars.get_info(g.data_name, g.data_code, g.nop)
 
 
 func select_range(g: Glyph) -> void:
 	anchor = maxi(0, anchor)
 	end = g.ind
-	ranges.assign(norm())
+	ranges.assign(_norm())
 	refresh()
 
 
@@ -584,16 +584,16 @@ func select_inv(g: Glyph) -> void:
 	mode = not is_selected(g.ind)
 	anchor = g.ind
 	end = g.ind
-	commit()
+	_commit()
 	g.selected = mode
-	get_sel_text()
+	_get_sel_text()
 
 
 func select_range_inv(g: Glyph) -> void:
 	if anchor < 0:
 		return
 	end = g.ind
-	commit()
+	_commit()
 	refresh()
 
 
@@ -609,10 +609,10 @@ func refresh(txt := true) -> void:
 	for g in table.names.values():
 		g.selected = is_selected(g.ind)
 	if txt:
-		get_sel_text()
+		_get_sel_text()
 
 
-func get_sel_text() -> void:
+func _get_sel_text() -> void:
 	update()
 	if ranges:
 		table.node_info_text.text = ("%d item%s selected" % [length, "s" if length != 1 else ""])
@@ -644,5 +644,5 @@ func is_alone() -> bool:
 	return ranges.size() == 2 and ranges[1] - ranges[0] == 1
 
 
-func norm() -> Array[int]:
+func _norm() -> Array[int]:
 	return [mini(anchor, end), maxi(anchor, end) + 1]

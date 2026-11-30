@@ -105,7 +105,7 @@ func meta() -> Dictionary:
 	return {name = data_name, code = data_code, dwidth = dwidth, is_abs = is_abs}
 
 
-func from_gen(gen: Dictionary) -> void:
+func _from_gen(gen: Dictionary) -> void:
 	data_name = gen.name
 	data_code = gen.code
 	is_abs = gen.is_abs
@@ -117,7 +117,7 @@ func update_cells(gen := to_gen()) -> void:
 
 
 func place(gen: Dictionary) -> BitGlyph:
-	from_gen(gen)
+	_from_gen(gen)
 	var bg := BitGlyph.create_from_bytes(
 		Vector2i(gen.bb_x, gen.bb_y), gen.img if gen.img else PackedByteArray()
 	)

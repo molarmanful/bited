@@ -59,7 +59,7 @@ var ui_close := load("res://assets/ui/close.png")
 var ui_close_press := load("res://assets/ui/close_pressed.png")
 
 
-func setup_dark():
+func _setup_dark():
 	set_save_path("res://components/themes/dark.tres")
 
 	color_bg = Color.BLACK
@@ -96,7 +96,7 @@ func setup_dark():
 	color_grid_layer_sub = Tw.RED_900
 
 
-func setup_light():
+func _setup_light():
 	set_save_path("res://components/themes/light.tres")
 
 	color_bg = Color.WHITE
@@ -135,7 +135,7 @@ func setup_light():
 	border_w_foc = 2
 
 
-func define_theme():
+func _define_theme():
 	define_default_font(font_ui)
 	define_default_font_size(font_size_ui)
 
@@ -234,19 +234,19 @@ func define_theme():
 		}
 	)
 
-	var ui_down_base := mul_tex(ui_down, Color(color_fg, 0.5))
-	var ui_up_base := mul_tex(ui_up, Color(color_fg, 0.5))
+	var ui_down_base := _mul_tex(ui_down, Color(color_fg, 0.5))
+	var ui_up_base := _mul_tex(ui_up, Color(color_fg, 0.5))
 	define_style(
 		"SpinBox",
 		{
 			down = ui_down_base,
 			down_disabled = ui_down_base,
-			down_hover = mul_tex(ui_down, color_fg_2),
-			down_pressed = mul_tex(ui_down, color_fg),
+			down_hover = _mul_tex(ui_down, color_fg_2),
+			down_pressed = _mul_tex(ui_down, color_fg),
 			up = ui_up_base,
 			up_disabled = ui_up_base,
-			up_hover = mul_tex(ui_up, color_fg_2),
-			up_pressed = mul_tex(ui_up, color_fg),
+			up_hover = _mul_tex(ui_up, color_fg_2),
+			up_pressed = _mul_tex(ui_up, color_fg),
 			down_background_hovered = stylebox_empty({}),
 			down_background_pressed = stylebox_empty({}),
 			up_background_hovered = stylebox_empty({}),
@@ -254,9 +254,9 @@ func define_theme():
 		}
 	)
 
-	var tree_arrow_down := mul_tex(ui_tree_arrow, color_bg_2)
-	var tree_arrow_right := rotate_tex(tree_arrow_down, COUNTERCLOCKWISE)
-	var tree_arrow_left := rotate_tex(tree_arrow_down, CLOCKWISE)
+	var tree_arrow_down := _mul_tex(ui_tree_arrow, color_bg_2)
+	var tree_arrow_right := _rotate_tex(tree_arrow_down, COUNTERCLOCKWISE)
+	var tree_arrow_left := _rotate_tex(tree_arrow_down, CLOCKWISE)
 	define_style(
 		"Tree",
 		{
@@ -375,7 +375,7 @@ func define_theme():
 		}
 	)
 
-	define_style("OptionButton", {arrow = mul_tex(ui_select_arrow, Color(color_fg, 0.5))})
+	define_style("OptionButton", {arrow = _mul_tex(ui_select_arrow, Color(color_fg, 0.5))})
 	var style_line = stylebox_line({color = Color(color_fg, 0.5), content_ = content_margins(4, 0)})
 	define_style(
 		"PopupMenu",
@@ -383,10 +383,10 @@ func define_theme():
 			font_color = color_fg,
 			font_hover_color = color_fg,
 			font_separator_color = Color(color_fg, 0.5),
-			radio_unchecked = mul_tex(ui_radio_uncheck, color_fg_2),
-			radio_unchecked_disabled = mul_tex(ui_radio_uncheck_dis, color_dis),
-			radio_checked = mul_tex(ui_radio_check, color_fg_2),
-			radio_checked_disabled = mul_tex(ui_radio_check, color_dis),
+			radio_unchecked = _mul_tex(ui_radio_uncheck, color_fg_2),
+			radio_unchecked_disabled = _mul_tex(ui_radio_uncheck_dis, color_dis),
+			radio_checked = _mul_tex(ui_radio_check, color_fg_2),
+			radio_checked_disabled = _mul_tex(ui_radio_check, color_dis),
 			panel = inherit(style_panel, {border_ = border_width(border_w)}),
 			hover = inherit(style_panel, {bg_color = color_bg_2}),
 			labeled_separator_left = style_line,
@@ -465,8 +465,8 @@ func define_theme():
 			close_h_offset = 24,
 			close_v_offset = 24,
 			title_height = 32,
-			close = mul_tex(ui_close, color_win_fg_2),
-			close_pressed = mul_tex(ui_close_press, color_tip_fg),
+			close = _mul_tex(ui_close, color_win_fg_2),
+			close_pressed = _mul_tex(ui_close_press, color_tip_fg),
 			embedded_border = style_window,
 			embedded_unfocused_border = inherit(style_window, {bg_color = color_win_dis}),
 		}
@@ -598,7 +598,7 @@ func define_theme():
 	)
 
 
-func mul_tex(tex: Texture2D, color: Color) -> ImageTexture:
+func _mul_tex(tex: Texture2D, color: Color) -> ImageTexture:
 	return update_tex(
 		tex,
 		func(img: Image):
@@ -609,7 +609,7 @@ func mul_tex(tex: Texture2D, color: Color) -> ImageTexture:
 	)
 
 
-func rotate_tex(tex: Texture2D, dir: ClockDirection) -> ImageTexture:
+func _rotate_tex(tex: Texture2D, dir: ClockDirection) -> ImageTexture:
 	return update_tex(
 		tex,
 		func(img: Image):
@@ -618,7 +618,7 @@ func rotate_tex(tex: Texture2D, dir: ClockDirection) -> ImageTexture:
 	)
 
 
-func flip_y_tex(tex: Texture2D) -> ImageTexture:
+func _flip_y_tex(tex: Texture2D) -> ImageTexture:
 	return update_tex(
 		tex,
 		func(img: Image):

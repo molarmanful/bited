@@ -39,11 +39,11 @@ func load_str(text: String) -> bool:
 		)
 	)
 
-	add_glyphs(StateVars.db.query_result)
+	_add_glyphs(StateVars.db.query_result)
 	return true
 
 
-func add_glyphs(gens: Array[Dictionary]) -> void:
+func _add_glyphs(gens: Array[Dictionary]) -> void:
 	for gen in gens:
 		if gen.code < 0:
 			continue

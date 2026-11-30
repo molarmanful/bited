@@ -21,14 +21,14 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	load_blocks()
-	load_pages()
+	_load_blocks()
+	_load_pages()
 
 	item_selected.connect(selected)
 	glyphs.select(0)
 
 
-func load_blocks() -> void:
+func _load_blocks() -> void:
 	StateVars.db.query("select name, start, end from uc.blocks order by start, end desc;")
 	for q in StateVars.db.query_result:
 		var x := unicode.create_child()
@@ -36,7 +36,7 @@ func load_blocks() -> void:
 		blocks[x] = [q.start, q.end]
 
 
-func load_pages() -> void:
+func _load_pages() -> void:
 	StateVars.db.query("select id, name, category from uc.pages order by category nulls last, id;")
 	for q in StateVars.db.query_result:
 		var x: TreeItem
@@ -57,17 +57,17 @@ func selected() -> void:
 
 	if sel == glyphs:
 		table.set_glyphs()
-		update_ui(sel)
+		_update_ui(sel)
 
 	elif sel in blocks:
 		table.set_range(blocks[sel][0], blocks[sel][1])
-		update_ui(sel, "U+%04X - U+%04X" % [blocks[sel][0], blocks[sel][1] - 1])
+		_update_ui(sel, "U+%04X - U+%04X" % [blocks[sel][0], blocks[sel][1] - 1])
 
 	elif sel in pages:
 		table.set_page(pages[sel])
-		update_ui(sel)
+		_update_ui(sel)
 
 
-func update_ui(sel: TreeItem, sub := "") -> void:
+func _update_ui(sel: TreeItem, sub := "") -> void:
 	table.node_header.text = sel.get_text(0)
 	table.node_subheader.text = sub

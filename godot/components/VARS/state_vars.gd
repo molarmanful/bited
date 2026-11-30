@@ -84,7 +84,7 @@ func pre_db():
 
 
 func close() -> void:
-	free_children()
+	_free_children()
 	db.close_db()
 
 
@@ -95,14 +95,14 @@ func _notification(what):
 
 ## Transitions from "start" to "all".
 func start_all() -> void:
-	init_undo()
+	_init_undo()
 	if not scn_all:
 		scn_all = ResourceLoader.load_threaded_get("res://components/all.tscn")
 	_start_all_defer.call_deferred()
 
 
 func _start_all_defer() -> void:
-	free_children()
+	_free_children()
 	add_child(scn_all.instantiate())
 	DisplayServer.window_set_title(
 		"bited - %s %s %d\u00d7%d" % [font.family, font.weight, font.bb.x, font.bb.y]
@@ -118,7 +118,7 @@ func all_start() -> void:
 
 
 func _all_start_defer() -> void:
-	free_children()
+	_free_children()
 	add_child(scn_start.instantiate())
 
 
@@ -241,11 +241,11 @@ func rename_font(old: String, new: String) -> void:
 		StateVars.db.query("rollback;")
 		return
 	if new == font.id:
-		init_undo()
+		_init_undo()
 
 
 ## Initializes undo/redo triggers on the font.
-func init_undo() -> void:
+func _init_undo() -> void:
 	(
 		db
 		. query(
@@ -479,6 +479,6 @@ func data_path(p: String) -> String:
 	return data_dir.path_join(p)
 
 
-func free_children() -> void:
+func _free_children() -> void:
 	for child in get_children():
 		child.free()

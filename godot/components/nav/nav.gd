@@ -39,10 +39,10 @@ func _ready() -> void:
 	StateVars.settings.connect(refresh)
 	win_finder.query.connect(finder)
 	btn_home.pressed.connect(StateVars.all_start)
-	btn_save.pressed.connect(save_font_pre)
+	btn_save.pressed.connect(_save_font_pre)
 	dialog_save.file_selected.connect(save_font)
-	btn_load.pressed.connect(load_font_pre)
-	dialog_load.file_selected.connect(load_font)
+	btn_load.pressed.connect(_load_font_pre)
+	dialog_load.file_selected.connect(_load_font)
 	btn_preview.pressed.connect(
 		func():
 			preview.window.hide()
@@ -52,10 +52,10 @@ func _ready() -> void:
 	btn_new_glyph.pressed.connect(new_glyph)
 	btn_rename_glyph.pressed.connect(rename_glyph)
 	btn_finder.pressed.connect(win_finder.find)
-	btn_sexify.pressed.connect(antgen.bind("p_block2x3"))
-	btn_sepsexify.pressed.connect(antgen.bind("p_block2x3sep"))
-	btn_octify.pressed.connect(antgen.bind("p_block2x4"))
-	btn_braille.pressed.connect(antgen.bind("p_block2x4braille"))
+	btn_sexify.pressed.connect(_antgen.bind("p_block2x3"))
+	btn_sepsexify.pressed.connect(_antgen.bind("p_block2x3sep"))
+	btn_octify.pressed.connect(_antgen.bind("p_block2x4"))
+	btn_braille.pressed.connect(_antgen.bind("p_block2x4braille"))
 	btn_undo.pressed.connect(undo)
 	btn_redo.pressed.connect(undo.bind(true))
 
@@ -64,7 +64,7 @@ func refresh() -> void:
 	font_name.text = StateVars.font.family
 
 
-func save_font_pre():
+func _save_font_pre():
 	var path := StateVars.path()
 	if not path:
 		dialog_save.popup()
@@ -83,15 +83,15 @@ func save_font(path: String) -> void:
 	glyphs.store_string(StateVars.font.to_glyphs_toml())
 
 
-func load_font_pre():
+func _load_font_pre():
 	var path := StateVars.path()
 	if not path:
 		dialog_load.popup()
 		return
-	load_font(path)
+	_load_font(path)
 
 
-func load_font(path: String) -> void:
+func _load_font(path: String) -> void:
 	if not path:
 		return
 	StateVars.set_path(path)
@@ -178,7 +178,7 @@ func finder(q: String) -> void:
 	table.set_finder(q)
 
 
-func antgen(tbl: String) -> void:
+func _antgen(tbl: String) -> void:
 	if not (
 		(
 			StateVars

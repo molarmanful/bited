@@ -23,19 +23,19 @@ var selected := false:
 		if selected == x:
 			return
 		selected = x
-		set_variation()
+		_set_variation()
 var nop := false:
 	set(x):
 		if nop == x:
 			return
 		nop = x
-		set_variation()
+		_set_variation()
 var edit := false:
 	set(x):
 		if edit == x:
 			return
 		edit = x
-		set_variation()
+		_set_variation()
 
 
 static func create(t: Table) -> Glyph:
@@ -53,13 +53,13 @@ func _ready() -> void:
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton:
 		if e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
-			lclick()
+			_lclick()
 		elif e.button_index == MOUSE_BUTTON_RIGHT and not e.pressed:
-			rclick()
+			_rclick()
 
 
 func refresh() -> void:
-	set_label()
+	_set_label()
 	set_thumb()
 
 
@@ -87,7 +87,7 @@ func set_thumb() -> void:
 	node_tex.self_modulate.a = .69
 
 
-func lclick() -> void:
+func _lclick() -> void:
 	var shift := Input.is_physical_key_pressed(KEY_SHIFT)
 	var ctrl := Input.is_physical_key_pressed(KEY_CTRL)
 
@@ -118,11 +118,11 @@ func lclick() -> void:
 	table.sel.select(self)
 
 
-func rclick() -> void:
+func _rclick() -> void:
 	pass
 
 
-func set_variation() -> void:
+func _set_variation() -> void:
 	if nop and selected:
 		theme_type_variation = "GlyphNopSel"
 	if edit and selected:
@@ -137,8 +137,8 @@ func set_variation() -> void:
 		theme_type_variation = ""
 
 
-func set_label() -> void:
-	if data_code < 0 or is_noprint(data_code):
+func _set_label() -> void:
+	if data_code < 0 or _is_noprint(data_code):
 		node_code.text = data_name
 		node_code.theme_type_variation = "GlyphTxt"
 		return
@@ -146,6 +146,6 @@ func set_label() -> void:
 	node_code.theme_type_variation = "GlyphUC"
 
 
-static func is_noprint(n: int) -> bool:
+static func _is_noprint(n: int) -> bool:
 	const R: Array[int] = [0, 1, 0xD800, 0xDFFF + 1]
 	return R.bsearch(n, false) % 2

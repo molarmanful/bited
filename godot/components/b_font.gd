@@ -116,7 +116,7 @@ func init_font(ignore := false) -> void:
 		StateVars.db.query("rollback;")
 
 	save_font(ignore)
-	load_font()
+	_load_font()
 
 
 func save_font(ignore = false) -> void:
@@ -124,16 +124,16 @@ func save_font(ignore = false) -> void:
 		"insert or {0} into fonts (id, data) values (:id, :data);".format(
 			["ignore" if ignore else "replace"]
 		),
-		{id = id, data = var_to_bytes(to_dict())}
+		{id = id, data = var_to_bytes(_to_dict())}
 	)
 
 
-func load_font() -> void:
+func _load_font() -> void:
 	StateVars.db.query_with_named_bindings("select data from fonts where id = :id;", {id = id})
 	var qs := StateVars.db.query_result
 	if not qs:
 		return
-	from_dict(bytes_to_var(qs[0].data))
+	_from_dict(bytes_to_var(qs[0].data))
 
 
 func to_bdf() -> String:
@@ -141,21 +141,21 @@ func to_bdf() -> String:
 	var res := PackedStringArray(
 		[
 			"STARTFONT 2.1",
-			"FONT %s" % xlfd(),
+			"FONT %s" % _xlfd(),
 			"SIZE %d %d %d" % [pt_size / 10, resolution.x, resolution.y],
 			"FONTBOUNDINGBOX %d %d %d %d" % [fb.bb_x, fb.bb_y, fb.off_x, fb.off_y],
 		]
 	)
 
-	res.append_array(to_bdf_properties())
-	res.push_back(to_bdf_chars(fb))
+	res.append_array(_to_bdf_properties())
+	res.push_back(_to_bdf_chars(fb))
 
 	res.push_back("ENDFONT")
 	res.push_back("")
 	return "\n".join(res)
 
 
-func to_bdf_properties() -> PackedStringArray:
+func _to_bdf_properties() -> PackedStringArray:
 	var res: Array[String] = [
 		"FOUNDRY %s" % stringify(foundry),
 		"FAMILY_NAME %s" % stringify(family),
@@ -168,7 +168,7 @@ func to_bdf_properties() -> PackedStringArray:
 		"RESOLUTION_X %d" % resolution.x,
 		"RESOLUTION_Y %d" % resolution.y,
 		"SPACING %s" % stringify(spacing),
-		"AVERAGE_WIDTH %d" % avg_w(),
+		"AVERAGE_WIDTH %d" % _avg_w(),
 		"CHARSET_REGISTRY %s" % stringify(ch_reg),
 		"CHARSET_ENCODING %s" % stringify(ch_enc),
 		"FONT_ASCENT %d" % asc,
@@ -276,7 +276,7 @@ func to_glyphs_toml() -> String:
 	)
 
 
-func to_bdf_chars(fb: Dictionary) -> String:
+func _to_bdf_chars(fb: Dictionary) -> String:
 	(
 		StateVars
 		. db
@@ -346,7 +346,7 @@ func to_bdf_chars(fb: Dictionary) -> String:
 func save_glyphs(gens: Array[Dictionary], over := true) -> void:
 	StateVars.db.query("begin;")
 	for gen in gens:
-		insert_glyph(gen, over)
+		_insert_glyph(gen, over)
 	flatten_parents(gens.map(func(gen: Dictionary): return gen.name))
 	StateVars.db.query("commit;")
 	StateVars.table_refresh.emit()
@@ -386,13 +386,13 @@ func insert_layers(ls: Array[Dictionary]) -> void:
 
 
 func save_glyph(gen: Dictionary, over := true) -> void:
-	if not insert_glyph(gen, over):
+	if not _insert_glyph(gen, over):
 		return
 	StateVars.refresh.emit(gen)
 	flatten_parents([gen.name])
 
 
-func insert_glyph(gen: Dictionary, over := true) -> bool:
+func _insert_glyph(gen: Dictionary, over := true) -> bool:
 	(
 		StateVars
 		. db
@@ -557,7 +557,7 @@ static func compose(p: Dictionary, qs: Array) -> Dictionary:
 	)
 
 
-func to_dict() -> Dictionary:
+func _to_dict() -> Dictionary:
 	return {
 		foundry = foundry,
 		family = family,
@@ -582,7 +582,7 @@ func to_dict() -> Dictionary:
 	}
 
 
-func from_dict(d: Dictionary) -> void:
+func _from_dict(d: Dictionary) -> void:
 	foundry = d.foundry
 	family = d.family
 	weight = d.weight
@@ -607,7 +607,7 @@ func from_dict(d: Dictionary) -> void:
 	StyleVars.grid_px_size = d.grid_px_size
 
 
-func xlfd() -> String:
+func _xlfd() -> String:
 	return (
 		"-%s-%s-%s-%s-%s-%s-%d-%d-%d-%d-%s-%d-%s-%s"
 		% [
@@ -622,14 +622,14 @@ func xlfd() -> String:
 			resolution.x,
 			resolution.y,
 			spacing,
-			avg_w(),
+			_avg_w(),
 			ch_reg,
 			ch_enc,
 		]
 	)
 
 
-func avg_w() -> int:
+func _avg_w() -> int:
 	var qs := StateVars.db.select_rows(
 		"font_" + id,
 		"",

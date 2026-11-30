@@ -43,7 +43,7 @@ var args: PackedStringArray
 static func exec(q: String):
 	var fc := FinderCompiler.new()
 	fc.tks = FinderTokenizer.tokenize(q)
-	fc.parse()
+	fc._parse()
 
 	(
 		StateVars
@@ -72,7 +72,7 @@ static func exec(q: String):
 	)
 
 
-func parse() -> void:
+func _parse() -> void:
 	for tk in tks:
 		i_tks += 1
 		if skip > 0:
@@ -126,7 +126,7 @@ func parse() -> void:
 				_next()
 				var fp := FinderCompiler.new()
 				fp.tks = tks.slice(i_tks)
-				fp.parse()
+				fp._parse()
 				_push_qs("({0})".format([fp.query()]))
 				binds.append_array(fp.binds)
 				skip = fp.i_tks

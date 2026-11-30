@@ -79,13 +79,13 @@ func _ready() -> void:
 				names[gen.name].refresh_tex(gen)
 	)
 	StyleVars.set_thumb.connect(func(): to_update = true)
-	resized.connect(onresize)
+	resized.connect(_onresize)
 	virt.refresh.connect(func(): to_update = true)
 	node_scroll.get_v_scroll_bar().value_changed.connect(func(value): virt.v_scroll = int(value))
 	node_toolbox.resized.connect(
 		func():
 			await get_tree().process_frame
-			update_tb()
+			_update_tb()
 	)
 	node_grid_panel.visibility_changed.connect(
 		func(): node_placeholder.visible = not node_grid_panel.visible
@@ -109,10 +109,10 @@ func _process(_delta: float) -> void:
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT and not e.pressed:
 		hide_tb = not hide_tb
-		update_tb()
+		_update_tb()
 
 
-func onresize() -> void:
+func _onresize() -> void:
 	virt.w_sizer = int(size.x)
 	virt.h_view = get_viewport().size.y
 
@@ -120,7 +120,7 @@ func onresize() -> void:
 func update() -> void:
 	node_inner.custom_minimum_size = virt.size_table
 	node_pad.custom_minimum_size.y = virt.pad_top
-	gen_glyphs()
+	_gen_glyphs()
 
 
 func reset_full() -> void:
@@ -136,7 +136,7 @@ func set_range(a: int, b: int) -> void:
 	end = b
 	viewmode = Mode.RANGE
 	virt.length = end - start
-	after_set()
+	_after_set()
 
 
 func set_glyphs(top := true) -> void:
@@ -160,7 +160,7 @@ func set_glyphs(top := true) -> void:
 	)
 	viewmode = Mode.GLYPHS
 	virt.length = StateVars.db.query_result[0].count
-	after_set(top)
+	_after_set(top)
 
 
 func set_page(id: String) -> void:
@@ -187,17 +187,17 @@ func set_page(id: String) -> void:
 	)
 	viewmode = Mode.PAGE
 	virt.length = StateVars.db.query_result[0].count
-	after_set()
+	_after_set()
 
 
 func set_finder(query: String, top := true) -> void:
 	FinderCompiler.exec(query)
 	viewmode = Mode.FINDER
 	virt.length = StateVars.db.query_result[0].count
-	after_set(top)
+	_after_set(top)
 
 
-func after_set(top := true) -> void:
+func _after_set(top := true) -> void:
 	node_grid_panel.visible = bool(virt.length)
 	sel.clear()
 	if top:
@@ -205,7 +205,7 @@ func after_set(top := true) -> void:
 	virt.v_scroll = node_scroll.scroll_vertical
 
 
-func gen_glyphs() -> void:
+func _gen_glyphs() -> void:
 	if not virt.length:
 		return
 
@@ -292,5 +292,5 @@ func gen_glyphs() -> void:
 			names[q.name].refresh_tex(q)
 
 
-func update_tb() -> void:
+func _update_tb() -> void:
 	node_toolbox.scale = Vector2.ONE * int(not hide_tb)

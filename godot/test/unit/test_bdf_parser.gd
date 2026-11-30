@@ -43,7 +43,7 @@ layers = [{ child = "U+0041", off_x = 1, off_y = -1, blend = 2, xform = 3 }]
 
 func test_valid() -> void:
 	var font := BFontR.new()
-	assert_str(font.read_file(write(BDF, TOML))).is_empty()
+	assert_str(font.read_file(_write(BDF, TOML))).is_empty()
 	assert_array(font.warns).is_empty()
 
 
@@ -144,7 +144,7 @@ func test_err(
 		["\nFONT -", "\nFONT x-"],
 	]
 ) -> void:
-	assert_str(BFontR.new().read_file(write(BDF.replace(old, new), TOML))).is_not_empty()
+	assert_str(BFontR.new().read_file(_write(BDF.replace(old, new), TOML))).is_not_empty()
 
 
 func test_warn(
@@ -209,11 +209,11 @@ func test_toml_warn(
 
 func parse(bdf := BDF, toml := TOML) -> BFontR:
 	var font := BFontR.new()
-	font.read_file(write(bdf, toml))
+	font.read_file(_write(bdf, toml))
 	return font
 
 
-func write(bdf: String, toml: String) -> String:
+func _write(bdf: String, toml: String) -> String:
 	var t := create_temp_file("bdf", "a.glyphs.toml")
 	t.store_string(toml)
 	t.close()

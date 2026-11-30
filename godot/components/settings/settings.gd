@@ -37,7 +37,7 @@ func _ready() -> void:
 
 
 func save() -> void:
-	if not is_valid():
+	if not _is_valid():
 		return
 
 	for child in get_tree().get_nodes_in_group("settings"):
@@ -58,12 +58,12 @@ func save() -> void:
 
 
 func load() -> void:
-	load_props()
+	_load_props()
 
 	for child in get_tree().get_nodes_in_group("settings"):
 		child.load()
 
-	is_valid()
+	_is_valid()
 
 
 func select(tab: int) -> void:
@@ -74,7 +74,7 @@ func select(tab: int) -> void:
 		child.hide()
 
 
-func is_valid() -> bool:
+func _is_valid() -> bool:
 	for child in get_tree().get_nodes_in_group("settings"):
 		if child.has_method("validate") and child.validate():
 			btn_save.hide()
@@ -83,13 +83,13 @@ func is_valid() -> bool:
 	return true
 
 
-func load_props() -> void:
+func _load_props() -> void:
 	props.clear()
 	props.merge(StateVars.font.props)
-	refresh_props()
+	_refresh_props()
 
 
-func refresh_props() -> void:
+func _refresh_props() -> void:
 	for i in props.size() - node_props.get_child_count():
 		var prop := FontProp.create(props)
 		node_props.add_child(prop)
@@ -113,4 +113,4 @@ func add_prop() -> void:
 		return
 
 	props[win_add_prop.prop_val.text] = ""
-	refresh_props()
+	_refresh_props()

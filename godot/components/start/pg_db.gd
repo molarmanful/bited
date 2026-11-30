@@ -17,7 +17,7 @@ extends PanelContainer
 func _ready() -> void:
 	hide()
 
-	tree.item_selected.connect(onselect)
+	tree.item_selected.connect(_onselect)
 	tree.item_activated.connect(start)
 	btn_start.pressed.connect(start)
 	btn_cancel.pressed.connect(
@@ -30,10 +30,10 @@ func _ready() -> void:
 
 
 func begin() -> void:
-	build_tree()
+	_build_tree()
 
 
-func build_tree() -> void:
+func _build_tree() -> void:
 	btn_start.hide()
 	btn_del.hide()
 	btn_rename.hide()
@@ -54,7 +54,7 @@ func build_tree() -> void:
 	tree.grab_focus()
 
 
-func onselect() -> void:
+func _onselect() -> void:
 	btn_start.show()
 	btn_del.show()
 	btn_rename.show()
@@ -83,7 +83,7 @@ func del() -> void:
 	var ok := await pg_del_warn.warn(id)
 	if ok:
 		StateVars.delete_font(id)
-	build_tree()
+	_build_tree()
 
 
 func rename() -> void:

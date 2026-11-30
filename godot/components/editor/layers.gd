@@ -83,15 +83,15 @@ func _ready() -> void:
 		func():
 			for item in tree.get_root().get_children():
 				item.select(0)
-			sync_sel()
+			_sync_sel()
 	)
 	btn_sel_none.pressed.connect(
 		func():
 			tree.deselect_all()
-			sync_sel()
+			_sync_sel()
 	)
 
-	tree.multi_selected.connect(sync_sel.unbind(3), CONNECT_DEFERRED)
+	tree.multi_selected.connect(_sync_sel.unbind(3), CONNECT_DEFERRED)
 	tree.item_activated.connect(edit)
 
 
@@ -138,7 +138,7 @@ func select_top() -> void:
 	tree.deselect_all()
 	if has_layers:
 		tree.get_root().get_child(0).select(0)
-	sync_sel()
+	_sync_sel()
 
 
 func del() -> void:
@@ -342,7 +342,7 @@ func set_blend(b: int) -> void:
 	flatten()
 
 
-func sync_sel(v := Vector2i.ZERO) -> void:
+func _sync_sel(v := Vector2i.ZERO) -> void:
 	var bs := {}
 	var qs := []
 	var item := tree.get_next_selected(null)
@@ -380,7 +380,7 @@ func preview(v: Vector2i) -> void:
 			q = q.merged({dx = q.dx + v.x, dy = q.dy - v.y}, true)
 		qs.push_front(q)
 	grid.pattern.bitmap.update_cells(BFont.compose(grid.pattern.bitmap.meta(), qs))
-	sync_sel(v)
+	_sync_sel(v)
 
 
 func flatten() -> void:
@@ -452,7 +452,7 @@ func refresh() -> void:
 		if q.ord in keep:
 			item.select(0)
 
-	sync_sel()
+	_sync_sel()
 
 
 func render_layer(

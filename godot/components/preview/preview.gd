@@ -89,12 +89,12 @@ func _ready() -> void:
 	StateVars.edit_refresh.connect(
 		func():
 			if window.visible:
-				rebuild()
+				_rebuild()
 	)
 	StateVars.settings.connect(
 		func():
 			if window.visible:
-				rebuild()
+				_rebuild()
 	)
 	window.close_requested.connect(
 		func():
@@ -103,9 +103,9 @@ func _ready() -> void:
 	)
 	presets.item_selected.connect(preset)
 	input.text_changed.connect(func(): presets.selected = 0)
-	input.lines_edited_from.connect(load_lines)
-	btn_font.toggled.connect(apply_font.unbind(1))
-	input_scale.value_changed.connect(apply_font.unbind(1))
+	input.lines_edited_from.connect(_load_lines)
+	btn_font.toggled.connect(_apply_font.unbind(1))
+	input_scale.value_changed.connect(_apply_font.unbind(1))
 	btn_dl.pressed.connect(file_dl.popup)
 	file_dl.file_selected.connect(download)
 
@@ -120,34 +120,34 @@ func preset(i: int) -> void:
 
 func preview() -> void:
 	if not font:
-		rebuild()
+		_rebuild()
 	window.popup()
 	input.grab_focus()
 
 
 func refresh() -> void:
 	if font and font.load_str(queue):
-		apply_font()
+		_apply_font()
 	queue = ""
 
 
-func rebuild() -> void:
+func _rebuild() -> void:
 	font = FontFileGen.new()
 	font.load_str(input.text + input.placeholder_text)
-	apply_font()
+	_apply_font()
 
 
-func load_lines(from: int, to: int) -> void:
+func _load_lines(from: int, to: int) -> void:
 	if not font:
 		return
 	var s := ""
 	for i in range(mini(from, to), mini(maxi(from, to) + 1, input.get_line_count())):
 		s += input.get_line(i)
 	if font.load_str(s):
-		apply_font()
+		_apply_font()
 
 
-func apply_font() -> void:
+func _apply_font() -> void:
 	input.remove_theme_font_override("font")
 	input.remove_theme_font_size_override("font_size")
 	var np = not btn_font.button_pressed

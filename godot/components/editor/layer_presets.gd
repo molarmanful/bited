@@ -26,7 +26,7 @@ func _ready() -> void:
 			else:
 				close_requested.emit()
 	)
-	tree.item_activated.connect(choose)
+	tree.item_activated.connect(_choose)
 
 
 func refresh() -> void:
@@ -103,7 +103,7 @@ func refresh() -> void:
 			sub.set_custom_color(0, dis)
 
 
-func choose() -> void:
+func _choose() -> void:
 	var sel := tree.get_selected()
 	if not sel:
 		return
