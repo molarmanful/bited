@@ -1496,6 +1496,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#glyph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>:glyph</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>:name</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1564,8 +1586,8 @@ then copy your design across all the matched glyphs.</p>
 <p>The Finder has a rudimentary query language that internally transpiles to a
 SQLite statement.</p>
 <pre class="mermaid"><code>railroad-ebnf-beta
-query = { keyword? primitive* | op };
-keyword = ':;' | ':u' | ':cat' | ':cat;' | ':block' | ':block;' | ':page' | ':page;';
+query = { keyword? primitive* | ':glyph' | op };
+keyword = ':;' | ':u' | ':cat' | ':cat;' | ':block' | ':block;' | ':page' | ':page;' | ':name' | ':name;';
 primitive = phrase | string;
 op = '&amp;' | '|' | '!' | '(' | ')';</code></pre>
 <h3 id="phrases">Phrases</h3>
@@ -1609,9 +1631,14 @@ Nerd Fonts.</p>
 <p><strong>Example</strong>: <code>:page dyalog</code></p>
 <h3 id="u"><code>:u</code></h3>
 <p>Filters any characters that match the specified hex codepoint or range of hex
-codepoints. Individual hex codepoints can have <code>%</code> <code>_</code> wildcards. Codepoint
-ranges follow the format <code>&lt;hex&gt;-&lt;hex&gt;</code>, where <code>&lt;hex&gt;</code> is a valid hex number.</p>
-<p><strong>Example</strong>: <code>:u 00A_</code>, <code>:u a0-ffff</code></p>
+codepoints. Codepoint ranges follow the format <code>&lt;hex&gt;-&lt;hex&gt;</code>, where <code>&lt;hex&gt;</code> is a
+valid hex number with an optional prefix <code>U+</code>.</p>
+<p><strong>Example</strong>: <code>:u 00A0</code>, <code>:u a0-ffff</code>, <code>:u U+A0-U+FFFF</code></p>
+<h3 id="glyph"><code>:glyph</code></h3>
+<p>Filters any characters that appear in the font.</p>
+<h3 id="name"><code>:name</code></h3>
+<p>Filters any characters with matching names. Has a SQL-LIKE variant.</p>
+<p><strong>Example</strong>: <code>:name U+00A_</code>, <code>:name .notdef</code></p>
 <h3 id="_1"><code>&amp;</code> <code>|</code> <code>!</code></h3>
 <p>Logical AND, OR, and NOT, respectively.</p>
 <p>By default, the transpiler will join consecutive queries with AND -- e.g.
