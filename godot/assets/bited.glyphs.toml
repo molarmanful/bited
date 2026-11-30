@@ -17,9 +17,13 @@ layers = [
   { child = "U+0027", off_x = 1, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+0029"]
-layers = [{ child = "U+0028", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+0028", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+0039"]
-layers = [{ child = "U+0036", off_x = 7, off_y = 8, blend = 0, xform = 3 }]
+layers = [
+  { child = "U+0036", off_x = 7, off_y = 8, blend = 0, xform = 3 },
+]
 [glyphs."U+003A"]
 layers = [
   { child = "U+002E", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -31,7 +35,9 @@ layers = [
   { child = "U+002E", off_x = 0, off_y = 4, blend = 0, xform = 0 },
 ]
 [glyphs."U+003E"]
-layers = [{ child = "U+003C", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+003C", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+0042"]
 layers = [
   { child = "U+0050", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -43,35 +49,51 @@ layers = [
   { child = "U+0054", off_x = 0, off_y = 9, blend = 0, xform = 2 },
 ]
 [glyphs."U+005C"]
-layers = [{ child = "U+002F", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+002F", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+005D"]
-layers = [{ child = "U+005B", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+005B", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+0062"]
-layers = [{ child = "U+0064", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+0064", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+0071"]
-layers = [{ child = "U+0070", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+0070", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+007D"]
-layers = [{ child = "U+007B", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+007B", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+00A1"]
-layers = [{ child = "U+0021", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+0021", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+00A8"]
-layers = [{ child = "U+0308", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0308", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+00AB"]
 layers = [
   { child = "U+2039", off_x = 1, off_y = 0, blend = 0, xform = 0 },
   { child = "U+2039", off_x = -1, off_y = 0, blend = 0, xform = 0 },
 ]
-[glyphs."U+00AD"]
-layers = [{ child = "U+002D", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
 [glyphs."U+00B1"]
 layers = [
   { child = "U+002D", off_x = 0, off_y = -3, blend = 0, xform = 0 },
   { child = "U+002B", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+00B7"]
-layers = [{ child = "U+002E", off_x = 0, off_y = 3, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+002E", off_x = 0, off_y = 3, blend = 0, xform = 0 },
+]
 [glyphs."U+00BB"]
-layers = [{ child = "U+00AB", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+00AB", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+00BC"]
 layers = [
   { child = "U+00B9", off_x = -1, off_y = 0, blend = 0, xform = 0 },
@@ -88,7 +110,9 @@ layers = [
   { child = "U+2084", off_x = 1, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+00BF"]
-layers = [{ child = "U+003F", off_x = 7, off_y = 7, blend = 0, xform = 3 }]
+layers = [
+  { child = "U+003F", off_x = 7, off_y = 7, blend = 0, xform = 3 },
+]
 [glyphs."U+00C0"]
 layers = [
   { child = "U+0041", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -165,7 +189,9 @@ layers = [
   { child = "U+0308", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+00D0"]
-layers = [{ child = "U+0110", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0110", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+00D1"]
 layers = [
   { child = "U+004E", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -454,7 +480,7 @@ layers = [
 [glyphs."U+0111"]
 layers = [
   { child = "U+0064", off_x = 0, off_y = 0, blend = 0, xform = 0 },
-  { child = "U+2013", off_x = 2, off_y = 3, blend = 0, xform = 0 },
+  { child = "U+00AD", off_x = 2, off_y = 3, blend = 0, xform = 0 },
 ]
 [glyphs."U+0112"]
 layers = [
@@ -565,7 +591,7 @@ layers = [
 [glyphs."U+0127"]
 layers = [
   { child = "U+0068", off_x = 0, off_y = 0, blend = 0, xform = 0 },
-  { child = "U+2013", off_x = -1, off_y = 3, blend = 0, xform = 0 },
+  { child = "U+00AD", off_x = -1, off_y = 3, blend = 0, xform = 0 },
 ]
 [glyphs."U+0128"]
 layers = [
@@ -870,7 +896,7 @@ layers = [
 [glyphs."U+0167"]
 layers = [
   { child = "U+0074", off_x = 0, off_y = 0, blend = 0, xform = 0 },
-  { child = "U+2013", off_x = 0, off_y = -1, blend = 0, xform = 0 },
+  { child = "U+00AD", off_x = 0, off_y = -1, blend = 0, xform = 0 },
 ]
 [glyphs."U+0168"]
 layers = [
@@ -1030,45 +1056,85 @@ layers = [
   { child = "U+203E", off_x = 0, off_y = -2, blend = 1, xform = 0 },
 ]
 [glyphs."U+0245"]
-layers = [{ child = "U+0056", off_x = 0, off_y = 9, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+0056", off_x = 0, off_y = 9, blend = 0, xform = 2 },
+]
 [glyphs."U+02BC"]
-layers = [{ child = "U+2019", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2019", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+02C6"]
-layers = [{ child = "U+0302", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0302", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02C7"]
-layers = [{ child = "U+030C", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+030C", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02C9"]
-layers = [{ child = "U+0304", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0304", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02CA"]
-layers = [{ child = "U+0301", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0301", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02CB"]
-layers = [{ child = "U+0300", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0300", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02D8"]
-layers = [{ child = "U+0306", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0306", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02D9"]
-layers = [{ child = "U+0307", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0307", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02DA"]
-layers = [{ child = "U+030A", off_x = 0, off_y = -3, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+030A", off_x = 0, off_y = -3, blend = 0, xform = 0 },
+]
 [glyphs."U+02DB"]
-layers = [{ child = "U+0328", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0328", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+02DC"]
-layers = [{ child = "U+0303", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0303", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02DD"]
-layers = [{ child = "U+030B", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+030B", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+02F5"]
-layers = [{ child = "U+030B", off_x = 7, off_y = -7, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+030B", off_x = 7, off_y = -7, blend = 0, xform = 1 },
+]
 [glyphs."U+02F6"]
-layers = [{ child = "U+030B", off_x = 0, off_y = -7, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+030B", off_x = 0, off_y = -7, blend = 0, xform = 0 },
+]
 [glyphs."U+0304"]
-layers = [{ child = "U+00AF", off_x = 0, off_y = 2, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+00AF", off_x = 0, off_y = 2, blend = 0, xform = 0 },
+]
 [glyphs."U+0307"]
-layers = [{ child = "U+00B7", off_x = 0, off_y = 7, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+00B7", off_x = 0, off_y = 7, blend = 0, xform = 0 },
+]
 [glyphs."U+030C"]
-layers = [{ child = "U+0302", off_x = 0, off_y = 22, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+0302", off_x = 0, off_y = 22, blend = 0, xform = 2 },
+]
 [glyphs."U+030F"]
-layers = [{ child = "U+030B", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+030B", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+0384"]
-layers = [{ child = "U+0301", off_x = 0, off_y = -3, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0301", off_x = 0, off_y = -3, blend = 0, xform = 0 },
+]
 [glyphs."U+0385"]
 layers = [
   { child = "U+00A8", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1080,7 +1146,9 @@ layers = [
   { child = "U+0301", off_x = -2, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+0387"]
-layers = [{ child = "U+00B7", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+00B7", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0388"]
 layers = [
   { child = "U+0395", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1117,39 +1185,73 @@ layers = [
   { child = "U+0384", off_x = 0, off_y = 2, blend = 0, xform = 0 },
 ]
 [glyphs."U+0391"]
-layers = [{ child = "U+0041", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0041", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0392"]
-layers = [{ child = "U+0042", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0042", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0393"]
-layers = [{ child = "U+004C", off_x = 0, off_y = 9, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+004C", off_x = 0, off_y = 9, blend = 0, xform = 2 },
+]
 [glyphs."U+0395"]
-layers = [{ child = "U+0045", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0045", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0396"]
-layers = [{ child = "U+005A", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+005A", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0397"]
-layers = [{ child = "U+0048", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0048", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0399"]
-layers = [{ child = "U+0049", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0049", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+039A"]
-layers = [{ child = "U+004B", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+004B", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+039B"]
-layers = [{ child = "U+0245", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0245", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+039C"]
-layers = [{ child = "U+004D", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+004D", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+039D"]
-layers = [{ child = "U+004E", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+004E", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+039F"]
-layers = [{ child = "U+004F", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+004F", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+03A1"]
-layers = [{ child = "U+0050", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0050", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+03A3"]
-layers = [{ child = "U+01A9", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+01A9", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+03A4"]
-layers = [{ child = "U+0054", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0054", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+03A5"]
-layers = [{ child = "U+0059", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0059", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+03A7"]
-layers = [{ child = "U+0058", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0058", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+03AA"]
 layers = [
   { child = "U+0399", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1226,11 +1328,17 @@ layers = [
   { child = "U+0301", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+0404"]
-layers = [{ child = "U+042D", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+042D", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+0405"]
-layers = [{ child = "U+0053", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0053", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0406"]
-layers = [{ child = "U+0049", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0049", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0407"]
 layers = [
   { child = "U+0406", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1252,55 +1360,95 @@ layers = [
   { child = "U+0306", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+0410"]
-layers = [{ child = "U+0391", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0391", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0412"]
-layers = [{ child = "U+0392", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0392", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0413"]
-layers = [{ child = "U+0393", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0393", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0415"]
-layers = [{ child = "U+0395", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0395", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0419"]
 layers = [
   { child = "U+0418", off_x = 0, off_y = 0, blend = 0, xform = 0 },
   { child = "U+0306", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+041A"]
-layers = [{ child = "U+039A", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+039A", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+041C"]
-layers = [{ child = "U+039C", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+039C", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+041D"]
-layers = [{ child = "U+0397", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0397", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+041E"]
-layers = [{ child = "U+039F", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+039F", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+041F"]
-layers = [{ child = "U+03A0", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+03A0", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0420"]
-layers = [{ child = "U+03A1", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+03A1", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0421"]
-layers = [{ child = "U+0043", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0043", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0422"]
-layers = [{ child = "U+03A4", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+03A4", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0425"]
-layers = [{ child = "U+03A7", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+03A7", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+042F"]
-layers = [{ child = "U+0052", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+0052", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+0430"]
-layers = [{ child = "U+0061", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0061", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0435"]
-layers = [{ child = "U+0065", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0065", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0439"]
 layers = [
   { child = "U+0438", off_x = 0, off_y = 0, blend = 0, xform = 0 },
   { child = "U+02D8", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+043E"]
-layers = [{ child = "U+006F", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+006F", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0440"]
-layers = [{ child = "U+0070", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0070", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0441"]
-layers = [{ child = "U+0063", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0063", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0443"]
-layers = [{ child = "U+0079", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0079", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0450"]
 layers = [
   { child = "U+0435", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1317,11 +1465,17 @@ layers = [
   { child = "U+02CA", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+0454"]
-layers = [{ child = "U+044D", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+044D", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+0455"]
-layers = [{ child = "U+0073", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0073", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0456"]
-layers = [{ child = "U+0069", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0069", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+0457"]
 layers = [
   { child = "U+0456", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1329,7 +1483,9 @@ layers = [
   { child = "U+00A8", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+0458"]
-layers = [{ child = "U+006A", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+006A", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+045C"]
 layers = [
   { child = "U+043A", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1396,20 +1552,34 @@ layers = [
   { child = "U+02CB", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+2012"]
-layers = [{ child = "U+002D", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+002D", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
+[glyphs."U+2013"]
+layers = [
+  { child = "U+2012", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+2015"]
-layers = [{ child = "U+2014", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2014", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+2017"]
 layers = [
   { child = "U+005F", off_x = 0, off_y = 0, blend = 0, xform = 0 },
   { child = "U+005F", off_x = 0, off_y = -2, blend = 0, xform = 0 },
 ]
 [glyphs."U+2019"]
-layers = [{ child = "U+2018", off_x = 7, off_y = 15, blend = 0, xform = 3 }]
+layers = [
+  { child = "U+2018", off_x = 7, off_y = 15, blend = 0, xform = 3 },
+]
 [glyphs."U+201A"]
-layers = [{ child = "U+2019", off_x = 0, off_y = -8, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2019", off_x = 0, off_y = -8, blend = 0, xform = 0 },
+]
 [glyphs."U+201B"]
-layers = [{ child = "U+2018", off_x = 0, off_y = 15, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+2018", off_x = 0, off_y = 15, blend = 0, xform = 2 },
+]
 [glyphs."U+201C"]
 layers = [
   { child = "U+2018", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1421,9 +1591,13 @@ layers = [
   { child = "U+2019", off_x = 2, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+201E"]
-layers = [{ child = "U+201D", off_x = 0, off_y = -8, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+201D", off_x = 0, off_y = -8, blend = 0, xform = 0 },
+]
 [glyphs."U+201F"]
-layers = [{ child = "U+201C", off_x = 0, off_y = 15, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+201C", off_x = 0, off_y = 15, blend = 0, xform = 2 },
+]
 [glyphs."U+2021"]
 layers = [
   { child = "U+2020", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1436,47 +1610,79 @@ layers = [
   { child = "U+002E", off_x = 2, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+2032"]
-layers = [{ child = "U+0301", off_x = -1, off_y = -3, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+0301", off_x = -1, off_y = -3, blend = 0, xform = 0 },
+]
 [glyphs."U+2033"]
 layers = [
   { child = "U+2032", off_x = 0, off_y = 0, blend = 0, xform = 0 },
   { child = "U+2032", off_x = 2, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+203A"]
-layers = [{ child = "U+2039", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2039", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+203C"]
 layers = [
   { child = "U+0021", off_x = -1, off_y = 0, blend = 0, xform = 0 },
   { child = "U+0021", off_x = 2, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+203E"]
-layers = [{ child = "U+005F", off_x = 0, off_y = 9, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+005F", off_x = 0, off_y = 9, blend = 0, xform = 0 },
+]
 [glyphs."U+2044"]
-layers = [{ child = "U+2215", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2215", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+2079"]
-layers = [{ child = "U+2076", off_x = 7, off_y = 15, blend = 0, xform = 3 }]
+layers = [
+  { child = "U+2076", off_x = 7, off_y = 15, blend = 0, xform = 3 },
+]
 [glyphs."U+2080"]
-layers = [{ child = "U+2070", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2070", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2081"]
-layers = [{ child = "U+00B9", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+00B9", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2082"]
-layers = [{ child = "U+00B2", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+00B2", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2083"]
-layers = [{ child = "U+00B3", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+00B3", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2084"]
-layers = [{ child = "U+2074", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2074", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2085"]
-layers = [{ child = "U+2075", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2075", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2086"]
-layers = [{ child = "U+2076", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2076", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2087"]
-layers = [{ child = "U+2077", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2077", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2088"]
-layers = [{ child = "U+2078", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2078", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2089"]
-layers = [{ child = "U+2079", off_x = 0, off_y = -6, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2079", off_x = 0, off_y = -6, blend = 0, xform = 0 },
+]
 [glyphs."U+2126"]
-layers = [{ child = "U+03A9", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+03A9", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+2150"]
 layers = [
   { child = "U+00B9", off_x = -1, off_y = 0, blend = 0, xform = 0 },
@@ -1564,9 +1770,13 @@ layers = [
   { child = "U+2083", off_x = 1, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+2192"]
-layers = [{ child = "U+2190", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2190", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2193"]
-layers = [{ child = "U+2191", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+2191", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+2194"]
 layers = [
   { child = "U+2190", off_x = -1, off_y = 0, blend = 0, xform = 0 },
@@ -1583,9 +1793,13 @@ layers = [
   { child = "U+005F", off_x = 0, off_y = -1, blend = 0, xform = 0 },
 ]
 [glyphs."U+2212"]
-layers = [{ child = "U+002D", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+002D", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+2219"]
-layers = [{ child = "U+2022", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2022", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+2260"]
 layers = [
   { child = "U+003D", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -1598,11 +1812,17 @@ layers = [
   { child = "U+002D", off_x = 0, off_y = 2, blend = 0, xform = 0 },
 ]
 [glyphs."U+2265"]
-layers = [{ child = "U+2264", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2264", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2310"]
-layers = [{ child = "U+00AC", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+00AC", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2321"]
-layers = [{ child = "U+2320", off_x = 7, off_y = 8, blend = 0, xform = 3 }]
+layers = [
+  { child = "U+2320", off_x = 7, off_y = 8, blend = 0, xform = 3 },
+]
 [glyphs."U+2500"]
 layers = [
   { child = "U+2574", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2087,23 +2307,41 @@ layers = [
   { child = "U+250C", off_x = 0, off_y = 0, blend = 1, xform = 0 },
 ]
 [glyphs."U+2555"]
-layers = [{ child = "U+2552", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2552", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2556"]
-layers = [{ child = "U+2553", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2553", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2557"]
-layers = [{ child = "U+2554", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2554", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2558"]
-layers = [{ child = "U+2552", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+2552", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+2559"]
-layers = [{ child = "U+2553", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+2553", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+255A"]
-layers = [{ child = "U+2554", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+2554", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+255B"]
-layers = [{ child = "U+2558", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2558", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+255C"]
-layers = [{ child = "U+2559", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2559", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+255D"]
-layers = [{ child = "U+255A", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+255A", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+255E"]
 layers = [
   { child = "U+2552", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2120,11 +2358,17 @@ layers = [
   { child = "U+251C", off_x = 0, off_y = 0, blend = 1, xform = 0 },
 ]
 [glyphs."U+2561"]
-layers = [{ child = "U+255E", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+255E", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2562"]
-layers = [{ child = "U+255F", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+255F", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2563"]
-layers = [{ child = "U+2560", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2560", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2564"]
 layers = [
   { child = "U+252F", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2142,11 +2386,17 @@ layers = [
   { child = "U+252C", off_x = 0, off_y = 0, blend = 1, xform = 0 },
 ]
 [glyphs."U+2567"]
-layers = [{ child = "U+2564", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+2564", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+2568"]
-layers = [{ child = "U+2565", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+2565", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+2569"]
-layers = [{ child = "U+2566", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+2566", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+256A"]
 layers = [
   { child = "U+2550", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2163,22 +2413,34 @@ layers = [
   { child = "U+253C", off_x = 0, off_y = 0, blend = 1, xform = 0 },
 ]
 [glyphs."U+256E"]
-layers = [{ child = "U+256D", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+256D", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+256F"]
-layers = [{ child = "U+2570", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2570", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2570"]
-layers = [{ child = "U+256D", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+256D", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+2572"]
-layers = [{ child = "U+2571", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+2571", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+2573"]
 layers = [
   { child = "U+2571", off_x = 0, off_y = 0, blend = 0, xform = 0 },
   { child = "U+2572", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+2576"]
-layers = [{ child = "U+2574", off_x = 3, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2574", off_x = 3, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+2577"]
-layers = [{ child = "U+2575", off_x = 0, off_y = -8, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2575", off_x = 0, off_y = -8, blend = 0, xform = 0 },
+]
 [glyphs."U+2578"]
 layers = [
   { child = "U+2574", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2192,9 +2454,13 @@ layers = [
   { child = "U+2575", off_x = 1, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+257A"]
-layers = [{ child = "U+2578", off_x = 3, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2578", off_x = 3, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+257B"]
-layers = [{ child = "U+2579", off_x = 0, off_y = -8, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2579", off_x = 0, off_y = -8, blend = 0, xform = 0 },
+]
 [glyphs."U+257C"]
 layers = [
   { child = "U+2574", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2285,7 +2551,9 @@ layers = [
   { child = "U+258E", off_x = 4, off_y = 0, blend = 1, xform = 0 },
 ]
 [glyphs."U+258B"]
-layers = [{ child = "U+258A", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+258A", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+258C"]
 layers = [
   { child = "U+0020", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2295,7 +2563,9 @@ layers = [
   { child = "U+1CEA3", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+258D"]
-layers = [{ child = "U+258E", off_x = 0, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+258E", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+258E"]
 layers = [
   { child = "U+258F", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2310,9 +2580,13 @@ layers = [
   { child = "U+1CEA0", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+2594"]
-layers = [{ child = "U+2581", off_x = 0, off_y = 14, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+2581", off_x = 0, off_y = 14, blend = 0, xform = 0 },
+]
 [glyphs."U+2595"]
-layers = [{ child = "U+258F", off_x = 5, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+258F", off_x = 5, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+2596"]
 layers = [
   { child = "U+0020", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -2394,9 +2668,13 @@ layers = [
   { child = "U+1CEA0", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+25BC"]
-layers = [{ child = "U+25B2", off_x = 0, off_y = 7, blend = 0, xform = 2 }]
+layers = [
+  { child = "U+25B2", off_x = 0, off_y = 7, blend = 0, xform = 2 },
+]
 [glyphs."U+25C4"]
-layers = [{ child = "U+25BA", off_x = 7, off_y = 0, blend = 0, xform = 1 }]
+layers = [
+  { child = "U+25BA", off_x = 7, off_y = 0, blend = 0, xform = 1 },
+]
 [glyphs."U+25D8"]
 layers = [
   { child = "U+25A0", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -4407,7 +4685,9 @@ layers = [
   { child = "U+2880", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+1CD00"]
-layers = [{ child = "U+1CEA8", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+1CEA8", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+1CD01"]
 layers = [
   { child = "U+0020", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -4422,7 +4702,9 @@ layers = [
   { child = "U+1CD00", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+1CD03"]
-layers = [{ child = "U+1CD00", off_x = 3, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+1CD00", off_x = 3, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+1CD04"]
 layers = [
   { child = "U+0020", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -4457,7 +4739,9 @@ layers = [
   { child = "U+1CD03", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+1CD09"]
-layers = [{ child = "U+1CD00", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+1CD00", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+1CD0A"]
 layers = [
   { child = "U+0020", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -4560,7 +4844,9 @@ layers = [
   { child = "U+1CD09", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+1CD18"]
-layers = [{ child = "U+1CD09", off_x = 3, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+1CD09", off_x = 3, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+1CD19"]
 layers = [
   { child = "U+0020", off_x = 0, off_y = 0, blend = 0, xform = 0 },
@@ -6251,11 +6537,17 @@ layers = [
   { child = "U+1CEA0", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+1CEA0"]
-layers = [{ child = "U+1CEA3", off_x = 3, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+1CEA3", off_x = 3, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+1CEA3"]
-layers = [{ child = "U+1CD09", off_x = 0, off_y = -4, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+1CD09", off_x = 0, off_y = -4, blend = 0, xform = 0 },
+]
 [glyphs."U+1CEAB"]
-layers = [{ child = "U+1CEA8", off_x = 3, off_y = 0, blend = 0, xform = 0 }]
+layers = [
+  { child = "U+1CEA8", off_x = 3, off_y = 0, blend = 0, xform = 0 },
+]
 [glyphs."U+1FB82"]
 layers = [
   { child = "U+0020", off_x = 0, off_y = 0, blend = 0, xform = 0 },
