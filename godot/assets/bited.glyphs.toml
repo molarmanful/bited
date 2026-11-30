@@ -225,7 +225,7 @@ layers = [
 [glyphs."U+00D8"]
 layers = [
   { child = "U+004F", off_x = 0, off_y = 0, blend = 0, xform = 0 },
-  { child = ".stroke_O", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+  { child = "U+0338", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+00D9"]
 layers = [
@@ -360,7 +360,7 @@ layers = [
 [glyphs."U+00F8"]
 layers = [
   { child = "U+006F", off_x = 0, off_y = 0, blend = 0, xform = 0 },
-  { child = ".stroke_o", off_x = 0, off_y = 0, blend = 0, xform = 0 },
+  { child = "U+0337", off_x = 0, off_y = 0, blend = 0, xform = 0 },
 ]
 [glyphs."U+00F9"]
 layers = [
