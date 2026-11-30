@@ -23,7 +23,8 @@ func before() -> void:
 				code int not null
 			);
 
-			insert into font_fql values ('U+0041', 65), ('.xyz', -1), ('a_b', -1), ('axb', -1);
+			insert into font_fql
+			values ('U+0041', 65), ('.xyz', -1), ('a_b', -1), ('axb', -1);
 			"""
 		)
 	)
