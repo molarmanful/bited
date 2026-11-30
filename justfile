@@ -17,7 +17,7 @@ test *ARGS="-a test": build-rs
 ver VER:
   printf '%s' '{{VER}}' > VERSION
   git commit -m 'chore: release v{{VER}}' VERSION
-  git tag 'v{{VER}}'
+  git tag -m 'v{{VER}}' 'v{{VER}}'
   git push --atomic origin HEAD 'v{{VER}}'
 
 docs:
