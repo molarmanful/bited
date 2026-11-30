@@ -104,7 +104,7 @@
             };
           };
 
-          gd-sql-fmt = pkgs.callPackage ./nix/gd-sql-fmt.nix { };
+          gd-sql-fmt = pkgs.callPackage ./nix/gd-sql-fmt { };
 
           font-build = pkgs.callPackage ./nix/font-build.nix {
             inherit (inputs'.bited-utils.packages) bited-build;

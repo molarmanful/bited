@@ -29,4 +29,4 @@ writers.writePython3Bin "gd-sql-fmt" {
     syntaqlite-py
     (python3Packages.toPythonModule gdtoolkit_4)
   ];
-} ./gd_sql_fmt.py
+} ./main.py
