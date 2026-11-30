@@ -42,11 +42,11 @@ func _init(q: String) -> void:
 
 			_ when c == '"':
 				mode = Mode.STR
-				next()
+				_next()
 				tk += c
 
 			_ when c in [Op.AND, Op.OR, Op.NOT, Op.LPAREN, Op.RPAREN]:
-				next()
+				_next()
 				if c == Op.LPAREN:
 					balance += 1
 				if c == Op.RPAREN:
@@ -57,7 +57,7 @@ func _init(q: String) -> void:
 				tks.append(c)
 
 			_ when not c.strip_edges():
-				next()
+				_next()
 
 			_:
 				tk += c
@@ -67,13 +67,13 @@ func _init(q: String) -> void:
 			tk += '"'
 		Mode.STR_ESC:
 			tk += "\\\\"
-	next()
+	_next()
 
 	for _i in balance:
 		tks.append(Op.RPAREN)
 
 
-func next() -> void:
+func _next() -> void:
 	if tk:
 		tks.append(tk)
 		tk = ""
