@@ -252,7 +252,7 @@ func off_glyph(off: int) -> void:
 						]
 					)
 				),
-				{a = table.start, b = table.end, code = pattern.bitmap.data_code + off}
+				{a = table.start, b = table.end - 1, code = pattern.bitmap.data_code + off}
 			)
 		)
 	else:
@@ -293,7 +293,7 @@ func off_glyph(off: int) -> void:
 func off_uc(off: int) -> void:
 	if table.viewmode == Table.Mode.RANGE:
 		var code1 := pattern.bitmap.data_code + off
-		if code1 < table.start or code1 > table.end:
+		if code1 < table.start or code1 >= table.end:
 			return
 		start_edit("U+%04X" % code1, code1)
 
