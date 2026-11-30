@@ -32,8 +32,8 @@ SQLite statement.
 
 ```mermaid
 railroad-ebnf-beta
-query = { keyword? primitive* | op };
-keyword = ':;' | ':u' | ':cat' | ':cat;' | ':block' | ':block;' | ':page' | ':page;';
+query = { keyword? primitive* | ':glyph' | op };
+keyword = ':;' | ':u' | ':cat' | ':cat;' | ':block' | ':block;' | ':page' | ':page;' | ':name' | ':name;';
 primitive = phrase | string;
 op = '&' | '|' | '!' | '(' | ')';
 ```
@@ -107,10 +107,20 @@ Filters any matching bited codepages. Has a SQL-LIKE variant.
 ### `:u`
 
 Filters any characters that match the specified hex codepoint or range of hex
-codepoints. Individual hex codepoints can have `%` `_` wildcards. Codepoint
-ranges follow the format `<hex>-<hex>`, where `<hex>` is a valid hex number.
+codepoints. Codepoint ranges follow the format `<hex>-<hex>`, where `<hex>` is a
+valid hex number with an optional prefix `U+`.
 
-**Example**: `:u 00A_`, `:u a0-ffff`
+**Example**: `:u 00A0`, `:u a0-ffff`, `:u U+A0-U+FFFF`
+
+### `:glyph`
+
+Filters any characters that appear in the font.
+
+### `:name`
+
+Filters any characters with matching names. Has a SQL-LIKE variant.
+
+**Example**: `:name U+00A_`, `:name .notdef`
 
 ### `&` `|` `!`
 
