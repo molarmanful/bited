@@ -55,6 +55,26 @@ func test_undo() -> void:
 	assert_array(StateVars.db.query_result).is_equal(expected)
 
 
+func test_preset() -> void:
+	await launch()
+	StateVars.edit.emit("U+0301", 0x301)
+	var tree: Tree = StateVars.find_child("LayerPresets", true, false).tree
+	tree.get_root().get_child(0).select(0)
+	tree.item_activated.emit()
+	StateVars.db.query("select child from layers_a where parent = 'U+0301';")
+	assert_array(StateVars.db.query_result).is_equal([{child = "U+00B4"}])
+
+
+func test_swap_preset() -> void:
+	await launch()
+	StateVars.edit.emit("U+00E1", 0xE1)
+	var tree: Tree = StateVars.find_child("LayerPresets", true, false).tree
+	tree.get_root().get_child(1).select(0)
+	tree.item_activated.emit()
+	StateVars.db.query("select child from layers_a where parent = 'U+00E1' order by ord;")
+	assert_array(StateVars.db.query_result).is_equal([{child = "U+0061"}, {child = "U+00B4"}])
+
+
 func launch() -> Layers:
 	app = TestApp.launch(self)
 	await app.click("import")

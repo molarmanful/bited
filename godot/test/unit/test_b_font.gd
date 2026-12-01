@@ -30,3 +30,17 @@ func test_xform_rect(
 	]
 ) -> void:
 	assert_that(BFont.xform_rect(Rect2i(1, 2, 3, 4), xform)).is_equal(expected)
+
+
+func test_xmul(
+	a: int,
+	b: int,
+	expected: int,
+	_test_parameters := [
+		[1, 2, 3],
+		[5, 6, 0],
+		[1, 4, 6],
+		[4, 1, 5],
+	]
+) -> void:
+	assert_int(BFont.xmul(a, b)).is_equal(expected)

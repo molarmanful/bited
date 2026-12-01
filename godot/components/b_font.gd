@@ -515,6 +515,12 @@ static func xform_rect(r: Rect2i, x: int) -> Rect2i:
 	return r
 
 
+static func xmul(a: int, b: int) -> int:
+	if b & 4:
+		a = a & 4 | (a & 1) << 1 | (a & 2) >> 1
+	return a ^ b
+
+
 static func shift(x: int, g: Dictionary) -> Vector2i:
 	var c := Vector2i(g.off_x * 2 + g.bb_x, g.off_y * 2 + g.bb_y)
 	var d := c - xform_rect(Rect2i(c, Vector2i.ZERO), x).position

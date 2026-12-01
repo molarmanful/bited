@@ -46,12 +46,79 @@ func refresh() -> void:
 						select l.parent
 						from layers_{0} as l
 						join up on l.child = up.name
+					),
+					base as (
+						select variant, ord, child, xform, blend from uc.comps where parent = :code
+						union all
+						select -1, 0, :code, 0, 0
+					),
+					opts as (
+						select variant, ord, child, xform, 0 as sx, blend, 0 as cost
+						from base
+						where
+							variant >= 0
+						union all
+						select
+							b.variant,
+							b.ord,
+							s.syn,
+							b.xform,
+							s.xform,
+							b.blend,
+							1 + (s.xform != 0)
+						from base as b
+						join uc.synonyms as s on s.code = b.child
+						join font_{0} as f on f.code = s.syn
+					),
+					walk(variant, ord, n, cost, key, layers) as (
+						select variant, -1, count(*), 0, '', json_array() from base group by variant
+						union all
+						select
+							w.variant,
+							o.ord,
+							w.n,
+							w.cost + o.cost as cost,
+							w.key || format('%06X%d', o.child, o.sx) as key,
+							json_insert(
+								w.layers,
+								'$[#]',
+								json_object(
+									'child',
+									o.child,
+									'xform',
+									o.xform,
+									'sx',
+									o.sx,
+									'blend',
+									o.blend
+								)
+							)
+						from walk as w
+						join opts as o on o.variant = w.variant and o.ord = w.ord + 1
+						order by
+							cost,
+							key
+					),
+					presets as (
+						select
+							p.variant,
+							l.key as ord,
+							l.value ->> 'child' as child,
+							l.value ->> 'xform' as xform,
+							l.value ->> 'sx' as sx,
+							l.value ->> 'blend' as blend
+						from (
+							select row_number() over () - 1 as variant, layers
+							from (select distinct layers from walk where ord = n - 1 limit 32)
+						) as p
+						join json_each(p.layers) as l
 					)
 				select
 					f.name not in (select name from up) as ok,
 					c.variant,
 					c.child as code,
 					c.xform,
+					c.sx,
 					c.blend,
 					d.name as uc,
 					coalesce(f.name, format('U+%04X', c.child)) as name,
@@ -62,11 +129,9 @@ func refresh() -> void:
 					coalesce(f.bb_y, 0) as bb_y,
 					coalesce(f.off_x, 0) as off_x,
 					coalesce(f.off_y, 0) as off_y
-				from uc.comps as c
+				from presets as c
 				left join uc.data as d on d.id = c.child
 				left join font_{0} as f on f.code = c.child
-				where
-					c.parent = :code
 				order by
 					c.variant desc,
 					c.ord;
@@ -83,6 +148,7 @@ func refresh() -> void:
 	var item: TreeItem = null
 	var dis := Color(tree.get_theme_color("danger"), 0.7)
 	for q in qs:
+		q.xform = BFont.xmul(q.sx, q.xform)
 		var s := BFont.shift(q.xform, q) if q.img else Vector2i.ZERO
 		q.dx = s.x
 		q.dy = s.y
