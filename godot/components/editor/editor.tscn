@@ -133,7 +133,7 @@ action = &"bited_layers_sel_none"
 events = [SubResource("InputEventAction_w3586")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_ai11x"]
-action = &"bited_layers_del"
+action = &"ui_text_backspace"
 
 [sub_resource type="Shortcut" id="Shortcut_6a0dx"]
 events = [SubResource("InputEventAction_ai11x")]
