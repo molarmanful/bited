@@ -572,7 +572,7 @@ theme_type_variation = &"Op"
 shortcut = SubResource("Shortcut_6a0dx")
 text = "🗑"
 
-[node name="HSeparator3" type="HSeparator" parent="CenterContainer/GridContainer/6" unique_id=484362615 groups=["show_if_layer"]]
+[node name="HSeparator3" type="HSeparator" parent="CenterContainer/GridContainer/6" unique_id=484362615]
 layout_mode = 2
 theme_override_constants/separation = 9
 

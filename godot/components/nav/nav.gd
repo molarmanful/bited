@@ -120,7 +120,7 @@ func _load_font(path: String) -> void:
 	StateVars.start_all()
 
 
-func _new_glyph(post := func(): pass) -> void:
+func _new_glyph(post := Callable()) -> void:
 	var ok := await win_new_glyph.prompt()
 	if not ok:
 		return
