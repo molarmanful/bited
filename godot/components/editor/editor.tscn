@@ -138,6 +138,12 @@ action = &"ui_text_backspace"
 [sub_resource type="Shortcut" id="Shortcut_6a0dx"]
 events = [SubResource("InputEventAction_ai11x")]
 
+[sub_resource type="InputEventAction" id="InputEventAction_syw00"]
+action = &"bited_layers_new_glyph"
+
+[sub_resource type="Shortcut" id="Shortcut_427f4"]
+events = [SubResource("InputEventAction_syw00")]
+
 [sub_resource type="InputEventAction" id="InputEventAction_2a0pl"]
 action = &"bited_flip_x"
 
@@ -570,6 +576,14 @@ text = "🗑"
 layout_mode = 2
 theme_override_constants/separation = 9
 
+[node name="new_glyph" type="Button" parent="CenterContainer/GridContainer/6" unique_id=2122994452]
+layout_mode = 2
+tooltip_text = "create new named glyph as layer"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Op"
+shortcut = SubResource("Shortcut_427f4")
+text = "🆕"
+
 [node name="bake" type="Button" parent="CenterContainer/GridContainer/6" unique_id=1258295437 groups=["show_if_layer"]]
 layout_mode = 2
 tooltip_text = "bake layers"
@@ -675,7 +689,7 @@ text = "select a glyph to start..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Layers" type="Window" parent="CenterContainer" unique_id=994362725 node_paths=PackedStringArray("editor", "btn", "tree", "btn_move", "btn_pick", "btn_bake", "btn_del", "btn_sel_all", "btn_sel_none")]
+[node name="Layers" type="Window" parent="CenterContainer" unique_id=994362725 node_paths=PackedStringArray("editor", "btn", "tree", "btn_move", "btn_pick", "btn_bake", "btn_del", "btn_sel_all", "btn_sel_none", "btn_new_glyph")]
 oversampling_override = 1.0
 title = "layers"
 size = Vector2i(200, 200)
@@ -691,6 +705,7 @@ btn_bake = NodePath("../GridContainer/6/bake")
 btn_del = NodePath("../GridContainer/6/del")
 btn_sel_all = NodePath("../GridContainer/6/sel_all")
 btn_sel_none = NodePath("../GridContainer/6/sel_none")
+btn_new_glyph = NodePath("../GridContainer/6/new_glyph")
 metadata/_custom_type_script = "uid://bcq70vid0xrwv"
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer/Layers" unique_id=3710046]

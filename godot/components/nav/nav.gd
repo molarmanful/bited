@@ -34,13 +34,15 @@ var _font: BFont
 
 
 func _ready() -> void:
-	refresh()
+	_refresh()
 
-	StateVars.settings.connect(refresh)
-	win_finder.query.connect(finder)
+	StateVars.settings.connect(_refresh)
+	StateVars.new_glyph.connect(_new_glyph)
+
+	win_finder.query.connect(_finder)
 	btn_home.pressed.connect(StateVars.all_start)
 	btn_save.pressed.connect(_save_font_pre)
-	dialog_save.file_selected.connect(save_font)
+	dialog_save.file_selected.connect(_save_font)
 	btn_load.pressed.connect(_load_font_pre)
 	dialog_load.file_selected.connect(_load_font)
 	btn_preview.pressed.connect(
@@ -49,18 +51,18 @@ func _ready() -> void:
 			preview.preview()
 	)
 	btn_settings.pressed.connect(settings.popup)
-	btn_new_glyph.pressed.connect(new_glyph)
-	btn_rename_glyph.pressed.connect(rename_glyph)
+	btn_new_glyph.pressed.connect(_new_glyph)
+	btn_rename_glyph.pressed.connect(_rename_glyph)
 	btn_finder.pressed.connect(win_finder.find)
 	btn_sexify.pressed.connect(_antgen.bind("p_block2x3"))
 	btn_sepsexify.pressed.connect(_antgen.bind("p_block2x3sep"))
 	btn_octify.pressed.connect(_antgen.bind("p_block2x4"))
 	btn_braille.pressed.connect(_antgen.bind("p_block2x4braille"))
-	btn_undo.pressed.connect(undo)
-	btn_redo.pressed.connect(undo.bind(true))
+	btn_undo.pressed.connect(_undo)
+	btn_redo.pressed.connect(_undo.bind(true))
 
 
-func refresh() -> void:
+func _refresh() -> void:
 	font_name.text = StateVars.font.family
 
 
@@ -69,10 +71,10 @@ func _save_font_pre():
 	if not path:
 		dialog_save.popup()
 		return
-	save_font(path)
+	_save_font(path)
 
 
-func save_font(path: String) -> void:
+func _save_font(path: String) -> void:
 	if not path:
 		return
 	StateVars.set_path(path)
@@ -118,19 +120,21 @@ func _load_font(path: String) -> void:
 	StateVars.start_all()
 
 
-func new_glyph() -> void:
+func _new_glyph(post := func(): pass) -> void:
 	var ok := await win_new_glyph.prompt()
 	if not ok:
 		return
 
 	var gname := win_new_glyph.input.text
 	StateVars.db.insert_row("font_" + StateVars.font.id, {name = gname})
+	if post.is_valid():
+		post.call(gname)
 	table.reset_full()
 	table.to_update = true
 	StateVars.edit.emit(gname, -1)
 
 
-func rename_glyph() -> void:
+func _rename_glyph() -> void:
 	var old := table.sel.named()
 	var ok := await win_rename_glyph.prompt(old)
 	if not ok:
@@ -171,7 +175,7 @@ func rename_glyph() -> void:
 	table.to_update = true
 
 
-func finder(q: String) -> void:
+func _finder(q: String) -> void:
 	table.node_header.text = "FINDER"
 	table.node_subheader.text = q
 	table.charsets.deselect_all()
@@ -245,7 +249,7 @@ func _antgen(tbl: String) -> void:
 	StateVars.edit_refresh.emit()
 
 
-func undo(redo := false) -> void:
+func _undo(redo := false) -> void:
 	StateVars.undo(redo)
 	StateVars.edit_refresh.emit()
 	table.thumbs.clear()

@@ -11,6 +11,8 @@ signal edit_refresh
 signal table_refresh
 ## Emits when an action requires a specific glyph to refresh.
 signal refresh(gen: Dictionary)
+## Emits when requesting a new glyph.
+signal new_glyph(post: Callable)
 
 ## Current font data.
 var font := BFont.new()

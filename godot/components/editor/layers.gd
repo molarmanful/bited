@@ -11,6 +11,7 @@ extends Window
 @export var btn_del: Button
 @export var btn_sel_all: Button
 @export var btn_sel_none: Button
+@export var btn_new_glyph: Button
 
 var grid: Grid:
 	get:
@@ -90,12 +91,13 @@ func _ready() -> void:
 			tree.deselect_all()
 			_sync_sel()
 	)
+	btn_new_glyph.pressed.connect(StateVars.new_glyph.emit.bind(pick))
 
 	tree.multi_selected.connect(_sync_sel.unbind(3), CONNECT_DEFERRED)
 	tree.item_activated.connect(_edit)
 
 
-func pick(gname: String) -> void:
+func pick(child: String) -> void:
 	(
 		StateVars
 		. db
@@ -126,7 +128,7 @@ func pick(gname: String) -> void:
 				"""
 				. format([StateVars.font.id])
 			),
-			{parent = parent_name, child = gname}
+			{parent = parent_name, child = child}
 		)
 	)
 	if StateVars.db.query_result:
