@@ -6,12 +6,12 @@ signal query(q: String)
 @export var input: LineEdit
 @export var btn_ok: Button
 
-var timer_input := Timer.new()
+var _timer_input := Timer.new()
 
 
 func _init() -> void:
-	timer_input.one_shot = true
-	add_child(timer_input)
+	_timer_input.one_shot = true
+	add_child(_timer_input)
 
 
 func _ready() -> void:
@@ -19,15 +19,15 @@ func _ready() -> void:
 
 	input.text_changed.connect(
 		func(_q):
-			timer_input.stop()
-			timer_input.start(0.4)
+			_timer_input.stop()
+			_timer_input.start(0.4)
 	)
 	input.text_submitted.connect(
 		func(_q):
-			timer_input.stop()
-			timer_input.timeout.emit()
+			_timer_input.stop()
+			_timer_input.timeout.emit()
 	)
-	timer_input.timeout.connect(func(): query.emit(input.text))
+	_timer_input.timeout.connect(func(): query.emit(input.text))
 	close_requested.connect(hide)
 	btn_ok.pressed.connect(hide)
 

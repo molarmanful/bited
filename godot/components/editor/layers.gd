@@ -15,15 +15,15 @@ extends Window
 var grid: Grid:
 	get:
 		return editor.grid
-var table: Table:
-	get:
-		return editor.table
 var parent_name: String:
 	get:
 		return grid.pattern.bitmap.data_name
 var has_layers := false
 
-var selected: PackedInt32Array:
+var _table: Table:
+	get:
+		return editor.table
+var _selected: PackedInt32Array:
 	get:
 		var res: PackedInt32Array
 		var item := tree.get_next_selected(null)
@@ -36,7 +36,7 @@ var selected: PackedInt32Array:
 func _ready() -> void:
 	tree.set_drag_forwarding(
 		func(_at: Vector2) -> Variant:
-			var s := selected
+			var s := _selected
 			if not s:
 				return null
 			var l := Label.new()
@@ -49,7 +49,7 @@ func _ready() -> void:
 	)
 
 	StateVars.edit.connect(select_top.unbind(2), CONNECT_DEFERRED)
-	grid.refreshed.connect(refresh)
+	grid.refreshed.connect(_refresh)
 
 	visibility_changed.connect(
 		func():
@@ -73,11 +73,11 @@ func _ready() -> void:
 
 	btn_pick.toggled.connect(
 		func(on: bool):
-			table.pick_layer = on
+			_table.pick_layer = on
 			if on:
 				btn.button_pressed = true
 	)
-	btn_bake.pressed.connect(bake)
+	btn_bake.pressed.connect(_bake)
 	btn_del.pressed.connect(del)
 	btn_sel_all.pressed.connect(
 		func():
@@ -92,7 +92,7 @@ func _ready() -> void:
 	)
 
 	tree.multi_selected.connect(_sync_sel.unbind(3), CONNECT_DEFERRED)
-	tree.item_activated.connect(edit)
+	tree.item_activated.connect(_edit)
 
 
 func pick(gname: String) -> void:
@@ -156,7 +156,7 @@ func del() -> void:
 				"""
 				. format([StateVars.font.id])
 			),
-			{parent = parent_name, ords = JSON.stringify(selected)}
+			{parent = parent_name, ords = JSON.stringify(_selected)}
 		)
 	)
 	if StateVars.db.query_result:
@@ -223,7 +223,7 @@ func translate(v: Vector2i) -> void:
 				"""
 				. format([StateVars.font.id])
 			),
-			{x = v.x, y = v.y, parent = parent_name, ords = JSON.stringify(selected)}
+			{x = v.x, y = v.y, parent = parent_name, ords = JSON.stringify(_selected)}
 		)
 	)
 	flatten()
@@ -245,7 +245,7 @@ func rot_ccw() -> void:
 	_xform([6, 4, 7, 5, 2, 0, 3, 1])
 
 
-func bake() -> void:
+func _bake() -> void:
 	StateVars.db.query_with_named_bindings(
 		"delete from layers_{0} where parent = :parent;".format([StateVars.font.id]),
 		{parent = parent_name}
@@ -271,7 +271,7 @@ func clear_xform() -> void:
 				"""
 				. format([StateVars.font.id])
 			),
-			{parent = parent_name, ords = JSON.stringify(selected)}
+			{parent = parent_name, ords = JSON.stringify(_selected)}
 		)
 	)
 	flatten()
@@ -336,7 +336,7 @@ func set_blend(b: int) -> void:
 				"""
 				. format([StateVars.font.id])
 			),
-			{blend = b, parent = parent_name, ords = JSON.stringify(selected)}
+			{blend = b, parent = parent_name, ords = JSON.stringify(_selected)}
 		)
 	)
 	flatten()
@@ -389,7 +389,7 @@ func flatten() -> void:
 	grid.refresh()
 
 
-func edit() -> void:
+func _edit() -> void:
 	var item := tree.get_selected()
 	if not item:
 		return
@@ -397,8 +397,8 @@ func edit() -> void:
 	StateVars.edit.emit(q.name, q.code)
 
 
-func refresh() -> void:
-	var keep := selected
+func _refresh() -> void:
+	var keep := _selected
 	tree.clear()
 	tree.create_item()
 

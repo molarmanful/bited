@@ -5,16 +5,16 @@ extends Window
 @export var btn: Button
 @export var tree: Tree
 
-var grid: Grid:
+var _grid: Grid:
 	get:
 		return layers.grid
-var parent_code: int:
+var _parent_code: int:
 	get:
 		return layers.grid.pattern.bitmap.data_code
 
 
 func _ready() -> void:
-	grid.refreshed.connect(refresh)
+	_grid.refreshed.connect(_refresh)
 
 	visibility_changed.connect(func(): btn.set_pressed_no_signal(visible))
 	close_requested.connect(hide)
@@ -29,7 +29,7 @@ func _ready() -> void:
 	tree.item_activated.connect(_choose)
 
 
-func refresh() -> void:
+func _refresh() -> void:
 	tree.clear()
 	tree.create_item()
 
@@ -138,7 +138,7 @@ func refresh() -> void:
 				"""
 				. format([StateVars.font.id])
 			),
-			{parent = layers.parent_name, code = parent_code}
+			{parent = layers.parent_name, code = _parent_code}
 		)
 	)
 	var qs := StateVars.db.query_result

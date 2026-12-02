@@ -9,48 +9,48 @@ const ScnFontProp := preload("font_prop.tscn")
 @export var input_num: SpinBox
 @export var btn_del: Button
 
-var props: Dictionary
 var type := 0:
 	set(t):
 		type = t
 		input_num.visible = bool(type)
 		input_str.visible = not type
 var key: String
-var val: Variant = ""
+var _props: Dictionary
+var _val: Variant = ""
 
 
 static func create(p: Dictionary) -> FontProp:
 	var prop: FontProp = ScnFontProp.instantiate()
-	prop.props = p
+	prop._props = p
 	return prop
 
 
 func _ready() -> void:
-	refresh()
+	_refresh()
 
-	btn_del.pressed.connect(del)
+	btn_del.pressed.connect(_del)
 	input_type.item_selected.connect(func(sel: int): type = sel)
 
 
 func save() -> void:
-	props[key] = input_num.value as int if type else input_str.text
+	_props[key] = input_num.value as int if type else input_str.text
 
 
 func load() -> void:
-	val = props[key]
-	type = val is int
-	refresh()
+	_val = _props[key]
+	type = _val is int
+	_refresh()
 
 
-func del() -> void:
-	props.erase(key)
+func _del() -> void:
+	_props.erase(key)
 	queue_free()
 
 
-func refresh() -> void:
+func _refresh() -> void:
 	text_key.text = key
 	input_type.selected = type
 	if type:
-		input_num.value = val
+		input_num.value = _val
 	else:
-		input_str.text = val
+		input_str.text = _val

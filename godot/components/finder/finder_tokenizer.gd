@@ -12,68 +12,68 @@ class Op:
 	const RPAREN = ")"
 
 
-var tks: PackedStringArray
-var tk := ""
-var mode := Mode.X
-var balance := 0
+var _tks: PackedStringArray
+var _tk := ""
+var _mode := Mode.X
+var _balance := 0
 
 
 static func tokenize(q: String) -> PackedStringArray:
 	var ftk := FinderTokenizer.new(q)
-	return ftk.tks
+	return ftk._tks
 
 
 func _init(q: String) -> void:
 	for c in q:
-		match mode:
+		match _mode:
 			Mode.STR:
-				tk += c
+				_tk += c
 				match c:
 					"\\":
-						mode = Mode.STR_ESC
+						_mode = Mode.STR_ESC
 					'"':
-						mode = Mode.X
+						_mode = Mode.X
 
 			Mode.STR_ESC:
 				if c not in ['"', "\\"]:
-					tk += "\\"
-				tk += c
-				mode = Mode.STR
+					_tk += "\\"
+				_tk += c
+				_mode = Mode.STR
 
 			_ when c == '"':
-				mode = Mode.STR
+				_mode = Mode.STR
 				_next()
-				tk += c
+				_tk += c
 
 			_ when c in [Op.AND, Op.OR, Op.NOT, Op.LPAREN, Op.RPAREN]:
 				_next()
 				if c == Op.LPAREN:
-					balance += 1
+					_balance += 1
 				if c == Op.RPAREN:
-					if balance:
-						balance -= 1
+					if _balance:
+						_balance -= 1
 					else:
-						tks.insert(0, Op.LPAREN)
-				tks.append(c)
+						_tks.insert(0, Op.LPAREN)
+				_tks.append(c)
 
 			_ when not c.strip_edges():
 				_next()
 
 			_:
-				tk += c
+				_tk += c
 
-	match mode:
+	match _mode:
 		Mode.STR:
-			tk += '"'
+			_tk += '"'
 		Mode.STR_ESC:
-			tk += "\\\\"
+			_tk += "\\\\"
 	_next()
 
-	for _i in balance:
-		tks.append(Op.RPAREN)
+	for _i in _balance:
+		_tks.append(Op.RPAREN)
 
 
 func _next() -> void:
-	if tk:
-		tks.append(tk)
-		tk = ""
+	if _tk:
+		_tks.append(_tk)
+		_tk = ""

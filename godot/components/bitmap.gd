@@ -13,12 +13,12 @@ var is_abs := false
 var dwidth_calc: int:
 	get:
 		return StateVars.font.dwidth * int(not is_abs) + dwidth
-var corner_bl: Vector2i:
-	get:
-		return (Vector2i(dim, dim) - Vector2i(dwidth_calc, -StateVars.font.bb.y)) / 2
 var origin: Vector2i:
 	get:
-		return corner_bl - Vector2i(0, StateVars.font.desc)
+		return _corner_bl - Vector2i(0, StateVars.font.desc)
+var _corner_bl: Vector2i:
+	get:
+		return (Vector2i(dim, dim) - Vector2i(dwidth_calc, -StateVars.font.bb.y)) / 2
 
 
 func _init(d: int, cs := BitGlyph.create(Vector2i(d, d)), dc := -1, dn := "") -> void:

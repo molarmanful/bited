@@ -4,22 +4,21 @@ extends RefCounted
 enum State { X, START, END }
 enum CMode { DEFAULT, T, F, INV, CELL, MAX }
 
-var grid: Grid
-var prev: BitGlyph
-var mask: BitGlyph
-var op := OP_BIT_OR
 var cmode := CMode.DEFAULT
-var pivot: Vector2i
-
-var pos: Vector2i:
-	get:
-		return Vector2i(grid.get_local_mouse_position() / grid.w_cell)
-
 var tools: Dictionary[String, _Tool]
+var _grid: Grid
+var _prev: BitGlyph
+var _mask: BitGlyph
+var _op := OP_BIT_OR
+var _pivot: Vector2i
+
+var _pos: Vector2i:
+	get:
+		return Vector2i(_grid.get_local_mouse_position() / _grid.w_cell)
 
 
 func _init(g: Grid) -> void:
-	grid = g
+	_grid = g
 	tools = {
 		pen = ToolPen.new(self),
 		line = ToolLine.new(self),
@@ -32,7 +31,7 @@ class _Tool:
 	var name := "tool"
 	var c_grid: Grid:
 		get:
-			return c_tool.grid
+			return c_tool._grid
 	var c_tool: Tool
 	var p: Vector2i
 
@@ -53,7 +52,7 @@ class _Tool:
 		if not c_grid.pressed:
 			return
 
-		p = c_tool.pos
+		p = c_tool._pos
 		if state == State.START:
 			start()
 
@@ -64,16 +63,16 @@ class _Tool:
 		var a := get_a()
 		match c_tool.cmode:
 			CMode.T:
-				c_tool.op = OP_BIT_OR
+				c_tool._op = OP_BIT_OR
 			CMode.F:
-				c_tool.op = OP_SUBTRACT
+				c_tool._op = OP_SUBTRACT
 			CMode.INV:
-				c_tool.op = OP_BIT_XOR
+				c_tool._op = OP_BIT_XOR
 			_:
-				c_tool.op = OP_BIT_OR if a else OP_SUBTRACT
-		c_tool.prev = c_grid.pattern.cells.dup()
-		c_tool.mask = BitGlyph.create(c_tool.prev.get_size())
-		c_tool.pivot = p
+				c_tool._op = OP_BIT_OR if a else OP_SUBTRACT
+		c_tool._prev = c_grid.pattern.cells.dup()
+		c_tool._mask = BitGlyph.create(c_tool._prev.get_size())
+		c_tool._pivot = p
 		c_grid.grab_focus()
 
 	func get_a() -> bool:
@@ -86,8 +85,8 @@ class _Tool:
 		c_grid.pattern.bitmap.save()
 
 	func apply_mask() -> void:
-		c_grid.pattern.cells.copy_from(c_tool.prev)
-		c_grid.pattern.cells.op(c_tool.op, c_tool.mask)
+		c_grid.pattern.cells.copy_from(c_tool._prev)
+		c_grid.pattern.cells.op(c_tool._op, c_tool._mask)
 
 
 class ToolPen:
@@ -102,9 +101,9 @@ class ToolPen:
 
 	func update() -> void:
 		super()
-		c_tool.mask.line(c_tool.pivot, p)
+		c_tool._mask.line(c_tool._pivot, p)
 		apply_mask()
-		c_tool.pivot = p
+		c_tool._pivot = p
 
 
 class ToolLine:
@@ -116,8 +115,8 @@ class ToolLine:
 
 	func update() -> void:
 		super()
-		c_tool.mask.fill(false)
-		c_tool.mask.line(c_tool.pivot, p)
+		c_tool._mask.fill(false)
+		c_tool._mask.line(c_tool._pivot, p)
 		apply_mask()
 
 
@@ -130,8 +129,10 @@ class ToolRect:
 
 	func update() -> void:
 		super()
-		c_tool.mask.fill(false)
-		c_tool.mask.rect(Rect2i(c_tool.pivot, p - c_tool.pivot).abs().grow_individual(0, 0, 1, 1))
+		c_tool._mask.fill(false)
+		c_tool._mask.rect(
+			Rect2i(c_tool._pivot, p - c_tool._pivot).abs().grow_individual(0, 0, 1, 1)
+		)
 		apply_mask()
 
 
@@ -151,14 +152,14 @@ class ToolMove:
 	func update() -> void:
 		super()
 		if c_grid.layers.has_layers:
-			c_grid.layers.preview(p - c_tool.pivot)
+			c_grid.layers.preview(p - c_tool._pivot)
 		else:
-			c_grid.pattern.cells.copy_from(c_tool.prev)
-			c_grid.pattern.cells.translate(p - c_tool.pivot)
+			c_grid.pattern.cells.copy_from(c_tool._prev)
+			c_grid.pattern.cells.translate(p - c_tool._pivot)
 
 	func end() -> void:
 		if c_grid.layers.has_layers:
-			if p != c_tool.pivot:
-				c_grid.layers.translate(p - c_tool.pivot)
+			if p != c_tool._pivot:
+				c_grid.layers.translate(p - c_tool._pivot)
 		else:
 			super()

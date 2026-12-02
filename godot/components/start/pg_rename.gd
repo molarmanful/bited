@@ -15,7 +15,7 @@ func _ready() -> void:
 	hide()
 	btn_start.hide()
 
-	btn_start.pressed.connect(start)
+	btn_start.pressed.connect(_start)
 	btn_cancel.pressed.connect(
 		func():
 			hide()
@@ -42,7 +42,7 @@ func _act_valid(_new := input_new_id.text) -> void:
 	btn_start.show()
 
 
-func start() -> void:
+func _start() -> void:
 	if input_new_id.validate():
 		return
 

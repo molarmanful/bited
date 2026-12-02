@@ -30,7 +30,7 @@ extends PanelContainer
 @export var btn_undo: Button
 @export var btn_redo: Button
 
-var font: BFont
+var _font: BFont
 
 
 func _ready() -> void:
@@ -96,25 +96,25 @@ func _load_font(path: String) -> void:
 		return
 	StateVars.set_path(path)
 
-	font = BFont.new()
+	_font = BFont.new()
 	await get_tree().process_frame
 	win_bdf_prog.popup()
 	await get_tree().process_frame
-	var err := font.read_file(path)
+	var err := _font.read_file(path)
 	win_bdf_prog.hide()
 
 	if err:
-		win_bdf_err.err.call_deferred(font.e)
+		win_bdf_err.err.call_deferred(_font.e)
 		return
 
-	if font.warns:
-		win_bdf_warn.warn.call_deferred("\n".join(font.warns))
+	if _font.warns:
+		win_bdf_warn.warn.call_deferred("\n".join(_font.warns))
 		var ok: bool = await win_bdf_warn.out
 		if not ok:
 			return
 
-	font.id = StateVars.font.id
-	StateVars.load_parsed(font)
+	_font.id = StateVars.font.id
+	StateVars.load_parsed(_font)
 	StateVars.start_all()
 
 

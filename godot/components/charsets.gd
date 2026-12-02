@@ -7,8 +7,8 @@ var glyphs: TreeItem
 var unicode: TreeItem
 
 var blocks: Dictionary[TreeItem, Array]
-var page_cats: Dictionary[String, TreeItem]
 var pages: Dictionary[TreeItem, String]
+var _page_cats: Dictionary[String, TreeItem]
 
 
 func _init() -> void:
@@ -24,7 +24,7 @@ func _ready() -> void:
 	_load_blocks()
 	_load_pages()
 
-	item_selected.connect(selected)
+	item_selected.connect(_selected)
 	glyphs.select(0)
 
 
@@ -41,18 +41,18 @@ func _load_pages() -> void:
 	for q in StateVars.db.query_result:
 		var x: TreeItem
 		if q.category:
-			if q.category not in page_cats:
+			if q.category not in _page_cats:
 				var y := create_item()
 				y.set_text(0, q.category)
-				page_cats[q.category] = y
-			x = page_cats[q.category].create_child()
+				_page_cats[q.category] = y
+			x = _page_cats[q.category].create_child()
 		else:
 			x = create_item()
 		x.set_text(0, q.name)
 		pages[x] = q.id
 
 
-func selected() -> void:
+func _selected() -> void:
 	var sel := get_selected()
 
 	if sel == glyphs:

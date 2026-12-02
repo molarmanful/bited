@@ -5,7 +5,7 @@ extends Window
 @export var btn: Button
 @export var tree: Tree
 
-var grid: Grid:
+var _grid: Grid:
 	get:
 		return layers.grid
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 					layers.render_layer(item, item.get_metadata(0), gen)
 					return
 	)
-	grid.refreshed.connect(refresh)
+	_grid.refreshed.connect(_refresh)
 
 	visibility_changed.connect(func(): btn.set_pressed_no_signal(visible))
 	close_requested.connect(hide)
@@ -35,10 +35,10 @@ func _ready() -> void:
 				close_requested.emit()
 	)
 
-	tree.item_activated.connect(edit)
+	tree.item_activated.connect(_edit)
 
 
-func edit() -> void:
+func _edit() -> void:
 	var item := tree.get_selected()
 	if not item:
 		return
@@ -46,7 +46,7 @@ func edit() -> void:
 	StateVars.edit.emit(q.name, q.code)
 
 
-func refresh() -> void:
+func _refresh() -> void:
 	tree.clear()
 	tree.create_item()
 

@@ -23,8 +23,8 @@ var db := SQLite.new()
 var data_dir: String
 
 var root: Window
-var scn_all: Resource
-var scn_start: Resource
+var _scn_all: Resource
+var _scn_start: Resource
 
 
 func _ready() -> void:
@@ -96,14 +96,14 @@ func _notification(what):
 ## Transitions from "start" to "all".
 func start_all() -> void:
 	_init_undo()
-	if not scn_all:
-		scn_all = ResourceLoader.load_threaded_get("res://components/all.tscn")
+	if not _scn_all:
+		_scn_all = ResourceLoader.load_threaded_get("res://components/all.tscn")
 	_start_all_defer.call_deferred()
 
 
 func _start_all_defer() -> void:
 	_free_children()
-	add_child(scn_all.instantiate())
+	add_child(_scn_all.instantiate())
 	DisplayServer.window_set_title(
 		"bited - %s %s %d\u00d7%d" % [font.family, font.weight, font.bb.x, font.bb.y]
 	)
@@ -111,15 +111,15 @@ func _start_all_defer() -> void:
 
 ## Transitions from "all" to "start".
 func all_start() -> void:
-	if not scn_start:
-		scn_start = ResourceLoader.load_threaded_get("res://components/start/start.tscn")
+	if not _scn_start:
+		_scn_start = ResourceLoader.load_threaded_get("res://components/start/start.tscn")
 	_all_start_defer.call_deferred()
 	DisplayServer.window_set_title("bited")
 
 
 func _all_start_defer() -> void:
 	_free_children()
-	add_child(scn_start.instantiate())
+	add_child(_scn_start.instantiate())
 
 
 func _migrate() -> void:

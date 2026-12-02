@@ -9,10 +9,10 @@ extends PanelContainer
 @export var btn_dl: Button
 @export var file_dl: FileDialog
 
-var font: FontFileGen
-var queue := ""
+var _font: FontFileGen
+var _queue := ""
 
-var preset_tree: Dictionary[String, Array] = {
+var _preset_tree: Dictionary[String, Array] = {
 	"BASIC":
 	[
 		"hamburgefontsiv",
@@ -72,19 +72,19 @@ func _ready() -> void:
 	window.hide()
 
 	presets.add_separator("PRESETS")
-	for k in preset_tree.keys():
+	for k in _preset_tree.keys():
 		presets.add_separator(k)
-		for p in preset_tree[k]:
+		for p in _preset_tree[k]:
 			presets.add_item(p)
 	presets.select(0)
 
 	StateVars.refresh.connect(
 		func(gen: Dictionary):
-			if not window.visible or not font.queried.erase(gen.code):
+			if not window.visible or not _font.queried.erase(gen.code):
 				return
-			if not queue:
+			if not _queue:
 				refresh.call_deferred()
-			queue += char(gen.code)
+			_queue += char(gen.code)
 	)
 	StateVars.edit_refresh.connect(
 		func():
@@ -99,18 +99,18 @@ func _ready() -> void:
 	window.close_requested.connect(
 		func():
 			window.hide()
-			font = null
+			_font = null
 	)
-	presets.item_selected.connect(preset)
+	presets.item_selected.connect(_preset)
 	input.text_changed.connect(func(): presets.selected = 0)
 	input.lines_edited_from.connect(_load_lines)
 	btn_font.toggled.connect(_apply_font.unbind(1))
 	input_scale.value_changed.connect(_apply_font.unbind(1))
 	btn_dl.pressed.connect(file_dl.popup)
-	file_dl.file_selected.connect(download)
+	file_dl.file_selected.connect(_download)
 
 
-func preset(i: int) -> void:
+func _preset(i: int) -> void:
 	var file := FileAccess.open(
 		"res://assets/preview/%s.txt" % presets.get_item_text(i), FileAccess.READ
 	)
@@ -119,31 +119,31 @@ func preset(i: int) -> void:
 
 
 func preview() -> void:
-	if not font:
+	if not _font:
 		_rebuild()
 	window.popup()
 	input.grab_focus()
 
 
 func refresh() -> void:
-	if font and font.load_str(queue):
+	if _font and _font.load_str(_queue):
 		_apply_font()
-	queue = ""
+	_queue = ""
 
 
 func _rebuild() -> void:
-	font = FontFileGen.new()
-	font.load_str(input.text + input.placeholder_text)
+	_font = FontFileGen.new()
+	_font.load_str(input.text + input.placeholder_text)
 	_apply_font()
 
 
 func _load_lines(from: int, to: int) -> void:
-	if not font:
+	if not _font:
 		return
 	var s := ""
 	for i in range(mini(from, to), mini(maxi(from, to) + 1, input.get_line_count())):
 		s += input.get_line(i)
-	if font.load_str(s):
+	if _font.load_str(s):
 		_apply_font()
 
 
@@ -154,24 +154,29 @@ func _apply_font() -> void:
 	input_scale.visible = np
 	btn_dl.visible = np
 	if np:
-		input.add_theme_font_size_override("font_size", font.fixed_size * int(input_scale.value))
-		input.add_theme_font_override("font", font)
+		input.add_theme_font_size_override("font_size", _font.fixed_size * int(input_scale.value))
+		input.add_theme_font_override("font", _font)
 
 
-func download(path: String) -> void:
-	if not path or not font:
+func _download(path: String) -> void:
+	if not path or not _font:
 		return
-	var fs := font.fixed_size
+	var fs := _font.fixed_size
 	var v := SubViewport.new()
 	v.transparent_bg = true
 	v.render_target_update_mode = SubViewport.UPDATE_ONCE
-	var sz := font.get_multiline_string_size(input.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+	var sz := _font.get_multiline_string_size(input.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 	v.size = Vector2i(sz.ceil()).maxi(1)
 	var c := Control.new()
 	c.draw.connect(
 		func():
 			c.draw_multiline_string(
-				font, Vector2(0, font.get_ascent(fs)), input.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs
+				_font,
+				Vector2(0, _font.get_ascent(fs)),
+				input.text,
+				HORIZONTAL_ALIGNMENT_LEFT,
+				-1,
+				fs
 			)
 	)
 	v.add_child(c)

@@ -2,22 +2,22 @@ class_name BFont
 extends BFontR
 ## BDF font abstraction for holding (meta)data.
 
-const BLENDS: Array[Variant.Operator] = [OP_BIT_OR, OP_SUBTRACT, OP_BIT_XOR, OP_BIT_AND]
+const _BLENDS: Array[Variant.Operator] = [OP_BIT_OR, OP_SUBTRACT, OP_BIT_XOR, OP_BIT_AND]
 
 var id := "new_font"
 var px_size: int:
 	get:
 		return bb.y
-var pt_size: int:
-	get:
-		return px_size * 72 / resolution.y * 10
 var dwidth: int:
 	get:
 		return bb.x
 var asc: int:
 	get:
 		return px_size - desc
-var center: Vector2i:
+var _pt_size: int:
+	get:
+		return px_size * 72 / resolution.y * 10
+var _center: Vector2i:
 	get:
 		return bb * Vector2i(1, -1) / 2
 
@@ -142,7 +142,7 @@ func to_bdf() -> String:
 		[
 			"STARTFONT 2.1",
 			"FONT %s" % _xlfd(),
-			"SIZE %d %d %d" % [pt_size / 10, resolution.x, resolution.y],
+			"SIZE %d %d %d" % [_pt_size / 10, resolution.x, resolution.y],
 			"FONTBOUNDINGBOX %d %d %d %d" % [fb.bb_x, fb.bb_y, fb.off_x, fb.off_y],
 		]
 	)
@@ -164,7 +164,7 @@ func _to_bdf_properties() -> PackedStringArray:
 		"SETWIDTH_NAME %s" % stringify(setwidth),
 		"ADD_STYLE_NAME %s" % stringify(add_style),
 		"PIXEL_SIZE %d" % px_size,
-		"POINT_SIZE %d" % pt_size,
+		"POINT_SIZE %d" % _pt_size,
 		"RESOLUTION_X %d" % resolution.x,
 		"RESOLUTION_Y %d" % resolution.y,
 		"SPACING %s" % stringify(spacing),
@@ -538,7 +538,7 @@ static func compose(p: Dictionary, qs: Array) -> Dictionary:
 
 		var qr := xform_rect(Rect2i(q.off_x, q.off_y, q.bb_x, q.bb_y), q.xform)
 		qr.position += Vector2i(q.dx, q.dy)
-		ts.push_back([BLENDS[q.blend], g, qr])
+		ts.push_back([_BLENDS[q.blend], g, qr])
 		if qr.has_area():
 			r = r.merge(qr) if r.has_area() else qr
 
@@ -624,7 +624,7 @@ func _xlfd() -> String:
 			setwidth,
 			add_style,
 			px_size,
-			pt_size,
+			_pt_size,
 			resolution.x,
 			resolution.y,
 			spacing,

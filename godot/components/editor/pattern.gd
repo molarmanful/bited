@@ -1,10 +1,6 @@
 class_name Pattern
 extends RefCounted
 
-var dim_grid: int:
-	get:
-		return StyleVars.grid_size_cor
-
 var node: TextureRect
 var tex: ImageTexture
 var dirty := false
@@ -14,16 +10,19 @@ var cells: BitGlyph:
 		return bitmap.cells
 	set(c):
 		bitmap.cells = c
+var _dim_grid: int:
+	get:
+		return StyleVars.grid_size_cor
 
 
 func _init(r: TextureRect) -> void:
 	node = r
-	bitmap = Bitmap.new(dim_grid)
+	bitmap = Bitmap.new(_dim_grid)
 	tex = ImageTexture.create_from_image(cells.to_image())
 
 
 func clear() -> void:
-	cells = BitGlyph.create(Vector2i(dim_grid, dim_grid))
+	cells = BitGlyph.create(Vector2i(_dim_grid, _dim_grid))
 	tex.set_image(cells.to_image())
 
 

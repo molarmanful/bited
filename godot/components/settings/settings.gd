@@ -9,34 +9,34 @@ extends PanelContainer
 @export var btn_save_close: Button
 @export var btn_cancel: Button
 
-var props: Dictionary[String, Variant] = {}
+var _props: Dictionary[String, Variant] = {}
 
-var tree_root: TreeItem
+var _tree_root: TreeItem
 @onready var entries := get_tree().get_nodes_in_group("entry").map(func(x: Node): return x.name)
 
 
 func _ready() -> void:
-	select(node_tabs.current_tab)
+	_select(node_tabs.current_tab)
 
 	for child in get_tree().get_nodes_in_group("settings"):
 		if child.has_method("validate"):
 			child.f = func(ok: bool): btn_save.visible = ok
 
-	window.about_to_popup.connect(load)
+	window.about_to_popup.connect(_load)
 	window.close_requested.connect(window.hide)
-	node_tabs.tab_changed.connect(select)
-	btn_add_prop.pressed.connect(add_prop)
+	node_tabs.tab_changed.connect(_select)
+	btn_add_prop.pressed.connect(_add_prop)
 	btn_save.visibility_changed.connect(func(): btn_save_close.visible = btn_save.visible)
-	btn_save.pressed.connect(save)
+	btn_save.pressed.connect(_save)
 	btn_save_close.pressed.connect(
 		func():
-			save()
+			_save()
 			window.hide()
 	)
 	btn_cancel.pressed.connect(window.hide)
 
 
-func save() -> void:
+func _save() -> void:
 	if not _is_valid():
 		return
 
@@ -44,20 +44,20 @@ func save() -> void:
 		child.save()
 
 	for prop in node_props.get_children():
-		prop.save()
+		prop._save()
 
 	for child in get_tree().get_nodes_in_group("post_reload"):
 		child.save()
 		child.load()
 
 	StateVars.font.props.clear()
-	StateVars.font.props.merge(props)
+	StateVars.font.props.merge(_props)
 	StateVars.font.save_font()
 	StateVars.cfg.save(StateVars.data_path("settings.ini"))
 	StateVars.settings.emit()
 
 
-func load() -> void:
+func _load() -> void:
 	_load_props()
 
 	for child in get_tree().get_nodes_in_group("settings"):
@@ -66,7 +66,7 @@ func load() -> void:
 	_is_valid()
 
 
-func select(tab: int) -> void:
+func _select(tab: int) -> void:
 	for child in get_tree().get_nodes_in_group("entry"):
 		if child.name == entries[tab]:
 			child.show()
@@ -84,33 +84,33 @@ func _is_valid() -> bool:
 
 
 func _load_props() -> void:
-	props.clear()
-	props.merge(StateVars.font.props)
+	_props.clear()
+	_props.merge(StateVars.font.props)
 	_refresh_props()
 
 
 func _refresh_props() -> void:
-	for i in props.size() - node_props.get_child_count():
-		var prop := FontProp.create(props)
+	for i in _props.size() - node_props.get_child_count():
+		var prop := FontProp.create(_props)
 		node_props.add_child(prop)
 
-	for i in node_props.get_child_count() - props.size():
+	for i in node_props.get_child_count() - _props.size():
 		var prop := node_props.get_child(-1)
 		node_props.remove_child(prop)
 		prop.queue_free()
 
 	var i := 0
-	for k in props:
+	for k in _props:
 		var prop := node_props.get_child(i)
 		prop.key = k
-		prop.load()
+		prop._load()
 		i += 1
 
 
-func add_prop() -> void:
-	var ok := await win_add_prop.add(props)
+func _add_prop() -> void:
+	var ok := await win_add_prop.add(_props)
 	if not ok:
 		return
 
-	props[win_add_prop.prop_val.text] = ""
+	_props[win_add_prop.prop_val.text] = ""
 	_refresh_props()

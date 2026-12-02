@@ -22,68 +22,67 @@ var v_scroll := 0:
 		if w != Vector2i(i0, i1):
 			refresh.emit()
 
-var w_item: int:
+var size_table: Vector2i:
+	get:
+		return _dims * _size_item_gap + Vector2i.ONE
+
+var len_ideal: int:
+	get:
+		return _row1 * _cols - i0
+var i0: int:
+	get:
+		return _row0 * _cols
+var i1: int:
+	get:
+		return mini(length, _row1 * _cols)
+
+var pad_top: int:
+	get:
+		return _row0 * _size_item_gap.y
+var _w_item: int:
 	get:
 		return StyleVars.thumb_size_cor
-var h_item: int:
+var _h_item: int:
 	get:
-		return 25 + w_item
-var size_item: Vector2i:
+		return 25 + _w_item
+var _size_item: Vector2i:
 	get:
-		return Vector2i(w_item, h_item)
-var size_item_gap: Vector2i:
+		return Vector2i(_w_item, _h_item)
+var _size_item_gap: Vector2i:
 	get:
-		return size_item + Vector2i.ONE
+		return _size_item + Vector2i.ONE
 
-var cols: int:
+var _cols: int:
 	get:
 		var tw := StyleVars.table_width
 		if tw > 0:
 			return tw
-		var w := maxi(1, w_sizer / size_item_gap.x - 1)
+		var w := maxi(1, w_sizer / _size_item_gap.x - 1)
 		if tw < 0:
 			return mini(absi(tw), w)
 		return w
-var rows: int:
+var _rows: int:
 	get:
-		return ceil(length / float(cols))
-var dims: Vector2i:
+		return ceil(length / float(_cols))
+var _dims: Vector2i:
 	get:
-		return Vector2i(cols, rows)
+		return Vector2i(_cols, _rows)
 
-var size_table: Vector2i:
+var _rows_view: int:
 	get:
-		return dims * size_item_gap + Vector2i.ONE
-
-var rows_view: int:
-	get:
-		return h_view / size_item_gap.y
-var rows_off: int:
+		return h_view / _size_item_gap.y
+var _rows_off: int:
 	get:
 		return 2
-var row_top: int:
+var _row_top: int:
 	get:
-		return v_scroll / size_item_gap.y
-var row_bottom: int:
+		return v_scroll / _size_item_gap.y
+var _row_bottom: int:
 	get:
-		return row_top + rows_view
-var row0: int:
+		return _row_top + _rows_view
+var _row0: int:
 	get:
-		return clampi(row_top - rows_off, 0, row1)
-var row1: int:
+		return clampi(_row_top - _rows_off, 0, _row1)
+var _row1: int:
 	get:
-		return mini(rows, row_bottom + rows_off)
-
-var len_ideal: int:
-	get:
-		return row1 * cols - i0
-var i0: int:
-	get:
-		return row0 * cols
-var i1: int:
-	get:
-		return mini(length, row1 * cols)
-
-var pad_top: int:
-	get:
-		return row0 * size_item_gap.y
+		return mini(_rows, _row_bottom + _rows_off)

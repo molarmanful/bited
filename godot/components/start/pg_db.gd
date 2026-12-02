@@ -18,15 +18,15 @@ func _ready() -> void:
 	hide()
 
 	tree.item_selected.connect(_onselect)
-	tree.item_activated.connect(start)
-	btn_start.pressed.connect(start)
+	tree.item_activated.connect(_start)
+	btn_start.pressed.connect(_start)
 	btn_cancel.pressed.connect(
 		func():
 			hide()
 			pg_x.show()
 	)
-	btn_del.pressed.connect(del)
-	btn_rename.pressed.connect(rename)
+	btn_del.pressed.connect(_del)
+	btn_rename.pressed.connect(_rename)
 
 
 func begin() -> void:
@@ -60,7 +60,7 @@ func _onselect() -> void:
 	btn_rename.show()
 
 
-func start() -> void:
+func _start() -> void:
 	var sel := tree.get_selected()
 	if not sel:
 		return
@@ -73,7 +73,7 @@ func start() -> void:
 	StateVars.start_all()
 
 
-func del() -> void:
+func _del() -> void:
 	var sel := tree.get_selected()
 	if not sel:
 		return
@@ -86,7 +86,7 @@ func del() -> void:
 	_build_tree()
 
 
-func rename() -> void:
+func _rename() -> void:
 	var sel := tree.get_selected()
 	if not sel:
 		return

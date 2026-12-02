@@ -8,7 +8,6 @@ const ScnGlyph := preload("glyph.tscn")
 @export var btn_l: Button
 @export var btn_r: Button
 
-var table: Table
 var ind := -1
 var data_name := ""
 var data_code := -1:
@@ -16,7 +15,7 @@ var data_code := -1:
 		data_code = c
 		if c >= 0:
 			data_name = "U+%04X" % data_code
-		refresh()
+		_refresh()
 
 var selected := false:
 	set(x):
@@ -36,18 +35,19 @@ var edit := false:
 			return
 		edit = x
 		_set_variation()
+var _table: Table
 
 
 static func create(t: Table) -> Glyph:
 	var glyph := ScnGlyph.instantiate()
-	glyph.table = t
+	glyph._table = t
 	return glyph
 
 
 func _ready() -> void:
-	set_thumb()
+	_set_thumb()
 
-	StyleVars.theme_changed.connect(set_thumb)
+	StyleVars.theme_changed.connect(_set_thumb)
 
 
 func _gui_input(e: InputEvent) -> void:
@@ -58,29 +58,29 @@ func _gui_input(e: InputEvent) -> void:
 			_rclick()
 
 
-func refresh() -> void:
+func _refresh() -> void:
 	_set_label()
-	set_thumb()
+	_set_thumb()
 
 
 func refresh_tex(gen: Dictionary) -> void:
-	if table.thumb_bitmap.dim != StyleVars.thumb_size_pre:
-		table.thumb_bitmap = Bitmap.new(StyleVars.thumb_size_pre)
-	var img := table.thumb_bitmap.place(gen).to_image()
-	if data_name in table.thumbs:
-		table.thumbs[data_name].update(img)
+	if _table.thumb_bitmap.dim != StyleVars.thumb_size_pre:
+		_table.thumb_bitmap = Bitmap.new(StyleVars.thumb_size_pre)
+	var img := _table.thumb_bitmap.place(gen).to_image()
+	if data_name in _table.thumbs:
+		_table.thumbs[data_name].update(img)
 	else:
-		table.thumbs[data_name] = ImageTexture.create_from_image(img)
-	set_thumb()
+		_table.thumbs[data_name] = ImageTexture.create_from_image(img)
+	_set_thumb()
 
 
-func set_thumb() -> void:
+func _set_thumb() -> void:
 	Thumb.update()
 	var s := StyleVars.thumb_size
 	node_tex.custom_minimum_size = Vector2i(s, s)
 	node_tex.self_modulate = get_theme_color("fg")
-	if data_name in table.thumbs:
-		node_tex.texture = table.thumbs[data_name]
+	if data_name in _table.thumbs:
+		node_tex.texture = _table.thumbs[data_name]
 		node_tex.self_modulate.a = 1
 		return
 	node_tex.texture = Thumb.tex.texture
@@ -91,31 +91,31 @@ func _lclick() -> void:
 	var shift := Input.is_physical_key_pressed(KEY_SHIFT)
 	var ctrl := Input.is_physical_key_pressed(KEY_CTRL)
 
-	table.node_focus.grab_focus()
+	_table.node_focus.grab_focus()
 
-	if table.pick_layer:
+	if _table.pick_layer:
 		if nop:
 			return
-		table.editor.grid.layers.pick(data_name)
+		_table.editor.grid.layers.pick(data_name)
 		return
 
 	if shift and ctrl:
-		table.sel.select_range_inv(self)
+		_table.sel.select_range_inv(self)
 		return
 
 	if shift:
-		table.sel.select_range(self)
+		_table.sel.select_range(self)
 		return
 
 	if ctrl:
-		table.sel.select_inv(self)
+		_table.sel.select_inv(self)
 		return
 
-	if not nop and selected and table.sel.is_alone():
+	if not nop and selected and _table.sel.is_alone():
 		StateVars.edit.emit(data_name, data_code)
 		return
 
-	table.sel.select(self)
+	_table.sel.select(self)
 
 
 func _rclick() -> void:

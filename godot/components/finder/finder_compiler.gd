@@ -29,20 +29,20 @@ class Sep:
 	const NOT = "not "
 
 
-var tks: PackedStringArray
-var qs: PackedStringArray
-var binds: Array
-var i_tks := 0
-var skip := 0
-var mode := Mode.X
-var sep := Sep.AND
-var is_not := false
-var args: PackedStringArray
+var _tks: PackedStringArray
+var _qs: PackedStringArray
+var _binds: Array
+var _i_tks := 0
+var _skip := 0
+var _mode := Mode.X
+var _sep := Sep.AND
+var _is_not := false
+var _args: PackedStringArray
 
 
 static func exec(q: String):
 	var fc := FinderCompiler.new()
-	fc.tks = FinderTokenizer.tokenize(q)
+	fc._tks = FinderTokenizer.tokenize(q)
 	fc._parse()
 
 	(
@@ -65,83 +65,83 @@ static func exec(q: String):
 
 				select changes() as count;
 				"""
-				. format([fc.query(), StateVars.font.id])
+				. format([fc._query(), StateVars.font.id])
 			),
-			fc.binds
+			fc._binds
 		)
 	)
 
 
 func _parse() -> void:
-	for tk in tks:
-		i_tks += 1
-		if skip > 0:
-			skip -= 1
+	for tk in _tks:
+		_i_tks += 1
+		if _skip > 0:
+			_skip -= 1
 			continue
 
 		match tk.to_lower():
 			Op.Q:
 				_next()
-				mode = Mode.Q
+				_mode = Mode.Q
 			Op.U:
 				_next()
-				mode = Mode.U
+				_mode = Mode.U
 			Op.CAT:
 				_next()
-				mode = Mode.CAT
+				_mode = Mode.CAT
 			Op.CAT_Q:
 				_next()
-				mode = Mode.CAT_Q
+				_mode = Mode.CAT_Q
 			Op.PAGE:
 				_next()
-				mode = Mode.PAGE
+				_mode = Mode.PAGE
 			Op.PAGE_Q:
 				_next()
-				mode = Mode.PAGE_Q
+				_mode = Mode.PAGE_Q
 			Op.BLOCK:
 				_next()
-				mode = Mode.BLOCK
+				_mode = Mode.BLOCK
 			Op.BLOCK_Q:
 				_next()
-				mode = Mode.BLOCK_Q
+				_mode = Mode.BLOCK_Q
 			Op.GLYPH:
 				_next()
 				_push_qs("id in (select code from font_{0})".format([StateVars.font.id]))
 			Op.NAME:
 				_next()
-				mode = Mode.NAME
+				_mode = Mode.NAME
 			Op.NAME_Q:
 				_next()
-				mode = Mode.NAME_Q
+				_mode = Mode.NAME_Q
 			Op.AND:
 				_next()
-				sep = Sep.AND
+				_sep = Sep.AND
 			Op.OR:
 				_next()
-				sep = Sep.OR
+				_sep = Sep.OR
 			Op.NOT:
 				_next()
-				is_not = not is_not
+				_is_not = not _is_not
 			Op.LPAREN:
 				_next()
 				var fp := FinderCompiler.new()
-				fp.tks = tks.slice(i_tks)
+				fp._tks = _tks.slice(_i_tks)
 				fp._parse()
-				_push_qs("({0})".format([fp.query()]))
-				binds.append_array(fp.binds)
-				skip = fp.i_tks
+				_push_qs("({0})".format([fp._query()]))
+				_binds.append_array(fp._binds)
+				_skip = fp._i_tks
 			Op.RPAREN:
 				break
 			_ when tk.begins_with('"'):
-				args.append(JSON.parse_string(tk))
+				_args.append(JSON.parse_string(tk))
 			_ when tk:
-				args.append(tk)
+				_args.append(tk)
 
 	_next()
 
 
 func _next() -> void:
-	match mode:
+	match _mode:
 		Mode.Q:
 			_build_x(true)
 		Mode.U:
@@ -165,30 +165,30 @@ func _next() -> void:
 		_:
 			_build_x()
 
-	mode = Mode.X
-	args.clear()
+	_mode = Mode.X
+	_args.clear()
 
 
 func _build_u() -> void:
 	var xs: PackedStringArray
-	for tk in args:
+	for tk in _args:
 		var hs := Array(tk.to_upper().split("-", true, 1)).map(
 			func(h: String): return h.trim_prefix("U+")
 		)
 		if hs.all(func(h: String): return h.is_valid_hex_number()):
 			xs.append("id between ? and ?")
-			binds.append(hs[0].hex_to_int())
-			binds.append(hs[-1].hex_to_int())
+			_binds.append(hs[0].hex_to_int())
+			_binds.append(hs[-1].hex_to_int())
 	if xs:
 		_push_qs("({0})".format([Sep.OR.join(xs)]))
 
 
 func _build_cat(r := false) -> void:
 	var xs: PackedStringArray
-	for tk in args:
+	for tk in _args:
 		if tk:
 			xs.append(r"category like ? escape '\'")
-			binds.append(("%s" if r else "%%%s%%") % tk)
+			_binds.append(("%s" if r else "%%%s%%") % tk)
 	if xs:
 		_push_qs("({0})".format([Sep.OR.join(xs)]))
 
@@ -196,7 +196,7 @@ func _build_cat(r := false) -> void:
 func _build_page(r := false) -> void:
 	var xs: PackedStringArray
 	var ys: PackedStringArray
-	for tk in args:
+	for tk in _args:
 		if tk:
 			xs.append(r"name like ? escape '\'")
 			ys.append(("%s" if r else "%%%s%%") % tk)
@@ -213,10 +213,10 @@ func _build_page(r := false) -> void:
 
 func _build_block(r := false) -> void:
 	var xs: PackedStringArray
-	for tk in args:
+	for tk in _args:
 		if tk:
 			xs.append(r"b.name like ? escape '\'")
-			binds.append(("%s" if r else "%%%s%%") % tk)
+			_binds.append(("%s" if r else "%%%s%%") % tk)
 	if xs:
 		_push_qs(
 			(
@@ -235,33 +235,33 @@ func _build_block(r := false) -> void:
 
 func _build_name(r := false) -> void:
 	var xs: PackedStringArray
-	for tk in args:
+	for tk in _args:
 		if tk:
 			xs.append(r"g like ? escape '\'")
-			binds.append(("%s" if r else "%%%s%%") % tk)
+			_binds.append(("%s" if r else "%%%s%%") % tk)
 	if xs:
 		_push_qs("({0})".format([Sep.OR.join(xs)]))
 
 
 func _build_x(r := false) -> void:
-	if args:
+	if _args:
 		var xs: PackedStringArray
-		for tk in args:
+		for tk in _args:
 			xs.append(r"name like ? escape '\'")
-			binds.append(tk if r else "%%%s%%" % tk)
+			_binds.append(tk if r else "%%%s%%" % tk)
 		if xs:
 			_push_qs("({0})".format([Sep.OR.join(xs)]))
 
 
-func query() -> String:
-	return "".join(qs) if qs else "0"
+func _query() -> String:
+	return "".join(_qs) if _qs else "0"
 
 
 func _push_qs(q: String) -> void:
-	if qs:
-		qs.append(sep)
-	if is_not:
-		qs.append(Sep.NOT)
-	qs.append(q)
-	sep = Sep.AND
-	is_not = false
+	if _qs:
+		_qs.append(_sep)
+	if _is_not:
+		_qs.append(Sep.NOT)
+	_qs.append(q)
+	_sep = Sep.AND
+	_is_not = false

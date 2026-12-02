@@ -36,10 +36,6 @@ signal refreshed
 @export var btn_right: Button
 @export var btn_grid_clr: Button
 
-var table: Table:
-	get:
-		return editor.table
-
 var dim_grid: int:
 	get:
 		return StyleVars.grid_size_cor
@@ -49,17 +45,21 @@ var w_cell: int:
 var w_grid: int:
 	get:
 		return dim_grid * w_cell
-var size_grid: Vector2i:
-	get:
-		return Vector2i(w_grid, w_grid)
-
 var pressed := false
 var pattern: Pattern
 var toolman := Tool.new(self)
-var tool_sel := "pen":
+var _table: Table:
+	get:
+		return editor.table
+
+var _size_grid: Vector2i:
+	get:
+		return Vector2i(w_grid, w_grid)
+
+var _tool_sel := "pen":
 	set(t):
-		tool_sel = t
-		toolman.tools[tool_sel].pre()
+		_tool_sel = t
+		toolman.tools[_tool_sel].pre()
 
 
 func _ready() -> void:
@@ -82,9 +82,9 @@ func _ready() -> void:
 				layers.hide()
 	)
 
-	input_dwidth.value_changed.connect(func(_new: float): dwidth())
+	input_dwidth.value_changed.connect(func(_new: float): _dwidth())
 
-	tools_group.pressed.connect(func(btn: BaseButton): tool_sel = btn.name)
+	tools_group.pressed.connect(func(btn: BaseButton): _tool_sel = btn.name)
 	cmode_group.pressed.connect(
 		func(btn: BaseButton):
 			if layers.has_layers:
@@ -93,26 +93,26 @@ func _ready() -> void:
 				toolman.cmode = Tool.CMode[btn.name]
 	)
 
-	btn_is_abs.toggled.connect(is_abs)
+	btn_is_abs.toggled.connect(_is_abs)
 	btn_prev_glyph.pressed.connect(_off_glyph.bind(-1))
 	btn_next_glyph.pressed.connect(_off_glyph.bind(1))
 	btn_prev_uc.pressed.connect(_off_uc.bind(-1))
 	btn_next_uc.pressed.connect(_off_uc.bind(1))
-	btn_flip_x.pressed.connect(flip_x)
-	btn_flip_y.pressed.connect(flip_y)
-	btn_rot_ccw.pressed.connect(rot_ccw)
-	btn_rot_cw.pressed.connect(rot_cw)
-	btn_left.pressed.connect(translate.bind(Vector2i.LEFT))
-	btn_down.pressed.connect(translate.bind(Vector2i.DOWN))
-	btn_up.pressed.connect(translate.bind(Vector2i.UP))
-	btn_right.pressed.connect(translate.bind(Vector2i.RIGHT))
-	btn_grid_clr.pressed.connect(clear)
+	btn_flip_x.pressed.connect(_flip_x)
+	btn_flip_y.pressed.connect(_flip_y)
+	btn_rot_ccw.pressed.connect(_rot_ccw)
+	btn_rot_cw.pressed.connect(_rot_cw)
+	btn_left.pressed.connect(_translate.bind(Vector2i.LEFT))
+	btn_down.pressed.connect(_translate.bind(Vector2i.DOWN))
+	btn_up.pressed.connect(_translate.bind(Vector2i.UP))
+	btn_right.pressed.connect(_translate.bind(Vector2i.RIGHT))
+	btn_grid_clr.pressed.connect(_clear)
 
 	refresh()
 
 
 func _process(_delta: float) -> void:
-	toolman.tools[tool_sel].handle()
+	toolman.tools[_tool_sel].handle()
 	pattern.update_tex()
 	StateVars.undo_step()
 
@@ -125,11 +125,11 @@ func _gui_input(e: InputEvent) -> void:
 		return
 	if [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP].has(e.button_index):
 		return
-	if not pressed and not toolman.tools[tool_sel].enabled():
+	if not pressed and not toolman.tools[_tool_sel].enabled():
 		return
 
 	pressed = e.pressed
-	toolman.tools[tool_sel].handle(Tool.State.START if pressed else Tool.State.END)
+	toolman.tools[_tool_sel].handle(Tool.State.START if pressed else Tool.State.END)
 
 
 func _start_edit(data_name: String, data_code: int) -> void:
@@ -139,7 +139,7 @@ func _start_edit(data_name: String, data_code: int) -> void:
 	pattern.bitmap.is_abs = false
 	pattern.cells.fill(false)
 	pattern.bitmap.save(false)
-	table.to_update = true
+	_table.to_update = true
 	refresh(true)
 
 
@@ -179,12 +179,12 @@ func refresh(hard := false) -> void:
 func _update_grid() -> void:
 	tooltip_text = ""
 
-	node_root.custom_minimum_size = size_grid
+	node_root.custom_minimum_size = _size_grid
 	node_root.self_modulate = get_theme_color("fg")
 	node_ladd.self_modulate = get_theme_color("layer_add")
 	node_lsub.self_modulate = get_theme_color("layer_sub")
 
-	node_view_lines.size = size_grid
+	node_view_lines.size = _size_grid
 	node_lines.queue_redraw()
 	await RenderingServer.frame_post_draw
 	node_view_lines.get_parent().queue_redraw()
@@ -228,7 +228,7 @@ func _tt_line() -> void:
 
 
 func _off_glyph(off: int) -> void:
-	if table.viewmode == Table.Mode.RANGE:
+	if _table.viewmode == Table.Mode.RANGE:
 		(
 			StateVars
 			. db
@@ -252,7 +252,7 @@ func _off_glyph(off: int) -> void:
 						]
 					)
 				),
-				{a = table.start, b = table.end - 1, code = pattern.bitmap.data_code + off}
+				{a = _table.start, b = _table.end - 1, code = pattern.bitmap.data_code + off}
 			)
 		)
 	else:
@@ -291,14 +291,14 @@ func _off_glyph(off: int) -> void:
 
 
 func _off_uc(off: int) -> void:
-	if table.viewmode == Table.Mode.RANGE:
+	if _table.viewmode == Table.Mode.RANGE:
 		var code1 := pattern.bitmap.data_code + off
-		if code1 < table.start or code1 >= table.end:
+		if code1 < _table.start or code1 >= _table.end:
 			return
 		_start_edit("U+%04X" % code1, code1)
 
 	else:
-		match table.viewmode:
+		match _table.viewmode:
 			Table.Mode.GLYPHS, Table.Mode.FINDER:
 				(
 					StateVars
@@ -349,7 +349,7 @@ func _off_uc(off: int) -> void:
 		_start_edit(qs[0].name, qs[0].code)
 
 
-func op(f: Callable) -> void:
+func _op(f: Callable) -> void:
 	f.call()
 	pattern.dirty = true
 	pattern.bitmap.save()
@@ -359,61 +359,61 @@ func xform(x: int) -> void:
 	var b := pattern.bitmap
 	var q := b.to_gen()
 	var s := BFont.shift(x, q)
-	op(
+	_op(
 		func():
 			b.update_cells(BFont.compose(q, [q.merged({xform = x, dx = s.x, dy = s.y, blend = 0})]))
 	)
 
 
-func flip_x() -> void:
+func _flip_x() -> void:
 	if layers.has_layers:
 		layers.flip_x()
 	else:
 		xform(1)
 
 
-func flip_y() -> void:
+func _flip_y() -> void:
 	if layers.has_layers:
 		layers.flip_y()
 	else:
 		xform(2)
 
 
-func rot_ccw() -> void:
+func _rot_ccw() -> void:
 	if layers.has_layers:
 		layers.rot_ccw()
 	else:
 		xform(6)
 
 
-func rot_cw() -> void:
+func _rot_cw() -> void:
 	if layers.has_layers:
 		layers.rot_cw()
 	else:
 		xform(5)
 
 
-func translate(dst: Vector2i) -> void:
+func _translate(dst: Vector2i) -> void:
 	if layers.has_layers:
 		layers.translate(dst)
 	else:
-		op(func(): pattern.cells.translate(dst))
+		_op(func(): pattern.cells.translate(dst))
 
 
-func clear() -> void:
+func _clear() -> void:
 	if layers.has_layers:
 		layers.clear_xform()
 	else:
-		op(func(): pattern.cells.fill(false))
+		_op(func(): pattern.cells.fill(false))
 
 
-func dwidth() -> void:
+func _dwidth() -> void:
 	pattern.bitmap.dwidth = int(input_dwidth.value)
 	pattern.bitmap.save_dwidth()
 	refresh(true)
 
 
-func is_abs(on: bool) -> void:
+func _is_abs(on: bool) -> void:
 	pattern.bitmap.set_is_abs(on)
 	pattern.bitmap.save_dwidth()
 	refresh()

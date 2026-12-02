@@ -3,30 +3,30 @@ extends Node
 
 @export var table: Table
 
-var ranges: Array[int] = []
-var anchor := -1
-var end := -1
-var mode := true
+var _ranges: Array[int] = []
+var _anchor := -1
+var _end := -1
+var _mode := true
 
-var length: int:
+var _length: int:
 	get:
 		var sum := 0
-		for i in range(0, ranges.size(), 2):
-			var a := ranges[i]
-			var b := ranges[i + 1]
+		for i in range(0, _ranges.size(), 2):
+			var a := _ranges[i]
+			var b := _ranges[i + 1]
 			sum += b - a
 		return sum
 
 
 func all() -> void:
 	if table.viewmode == Table.Mode.RANGE:
-		anchor = table.start
-		end = table.end
+		_anchor = table.start
+		_end = table.end
 	else:
-		anchor = 0
-		end = table.virt.length
-	ranges.assign(_norm())
-	refresh()
+		_anchor = 0
+		_end = table.virt.length
+	_ranges.assign(_norm())
+	_refresh()
 
 
 func filter_dwidth(dw: int, ia := false) -> void:
@@ -48,9 +48,9 @@ func filter_dwidth(dw: int, ia := false) -> void:
 		)
 	)
 
-	for i in range(0, ranges.size(), 2):
-		var a := ranges[i]
-		var b := ranges[i + 1] - 1
+	for i in range(0, _ranges.size(), 2):
+		var a := _ranges[i]
+		var b := _ranges[i + 1] - 1
 		if table.viewmode == Table.Mode.RANGE:
 			(
 				StateVars
@@ -111,24 +111,24 @@ func filter_dwidth(dw: int, ia := false) -> void:
 	)
 	var qs := StateVars.db.query_result
 	for q in qs:
-		ranges.push_back(q.a)
-		ranges.push_back(q.b)
-	if ranges:
-		anchor = ranges[0]
+		_ranges.push_back(q.a)
+		_ranges.push_back(q.b)
+	if _ranges:
+		_anchor = _ranges[0]
 	StateVars.db.query("drop table if exists temp.filter;")
-	refresh()
+	_refresh()
 
 
 func delete() -> void:
-	if table.pick_layer or not ranges:
+	if table.pick_layer or not _ranges:
 		return
 
 	StateVars.db.query("begin;")
 
 	var dels := []
-	for i in range(0, ranges.size(), 2):
-		var a := ranges[i]
-		var b := ranges[i + 1] - 1
+	for i in range(0, _ranges.size(), 2):
+		var a := _ranges[i]
+		var b := _ranges[i + 1] - 1
 		(
 			StateVars
 			. db
@@ -181,7 +181,7 @@ func delete() -> void:
 
 
 func copy() -> void:
-	if table.pick_layer or not ranges:
+	if table.pick_layer or not _ranges:
 		return
 
 	(
@@ -215,9 +215,9 @@ func copy() -> void:
 		)
 	)
 
-	for i in range(0, ranges.size(), 2):
-		var a := ranges[i]
-		var b := ranges[i + 1] - 1
+	for i in range(0, _ranges.size(), 2):
+		var a := _ranges[i]
+		var b := _ranges[i + 1] - 1
 		if table.viewmode == Table.Mode.RANGE:
 			(
 				StateVars
@@ -318,9 +318,9 @@ func copy() -> void:
 		StateVars.db.query("rollback;")
 
 	var res := ""
-	for i in range(0, ranges.size(), 2):
-		var a := ranges[i]
-		var b := ranges[i + 1] - 1
+	for i in range(0, _ranges.size(), 2):
+		var a := _ranges[i]
+		var b := _ranges[i + 1] - 1
 		if table.viewmode == Table.Mode.RANGE:
 			for code in range(a, b + 1):
 				res += char(code)
@@ -335,7 +335,7 @@ func copy() -> void:
 
 
 func paste() -> void:
-	if table.pick_layer or not ranges:
+	if table.pick_layer or not _ranges:
 		return
 	if not StateVars.db.select_rows(
 		"sqlite_temp_master", "name = 'clip' and type = 'table'", ["name"]
@@ -359,9 +359,9 @@ func paste() -> void:
 	)
 
 	var row := 0
-	for i in range(0, ranges.size(), 2):
-		var a := ranges[i]
-		var b := ranges[i + 1] - 1
+	for i in range(0, _ranges.size(), 2):
+		var a := _ranges[i]
+		var b := _ranges[i + 1] - 1
 		if table.viewmode == Table.Mode.RANGE:
 			for code in range(a, b + 1):
 				StateVars.db.insert_row(
@@ -489,7 +489,7 @@ func paste() -> void:
 
 
 func _commit() -> void:
-	if anchor < 0 or end < 0:
+	if _anchor < 0 or _end < 0:
 		return
 
 	var xy := _norm()
@@ -499,11 +499,11 @@ func _commit() -> void:
 	var res: Array[int] = []
 	var merged := false
 
-	for i in range(0, ranges.size(), 2):
-		var a := ranges[i]
-		var b := ranges[i + 1]
+	for i in range(0, _ranges.size(), 2):
+		var a := _ranges[i]
+		var b := _ranges[i + 1]
 
-		if mode:
+		if _mode:
 			if b < x:
 				res.push_back(a)
 				res.push_back(b)
@@ -534,12 +534,12 @@ func _commit() -> void:
 				res.push_back(y)
 				res.push_back(b)
 
-	if mode and not merged:
+	if _mode and not merged:
 		res.push_back(x)
 		res.push_back(y)
 
-	ranges.assign(res)
-	end = -1
+	_ranges.assign(res)
+	_end = -1
 
 
 func cut() -> void:
@@ -566,46 +566,46 @@ func cut() -> void:
 
 func select(g: Glyph) -> void:
 	clear()
-	anchor = g.ind
-	ranges.assign([anchor, anchor + 1])
+	_anchor = g.ind
+	_ranges.assign([_anchor, _anchor + 1])
 	g.selected = true
 	_get_sel_text()
 	table.node_info_text.text = StateVars.get_info(g.data_name, g.data_code, g.nop)
 
 
 func select_range(g: Glyph) -> void:
-	anchor = maxi(0, anchor)
-	end = g.ind
-	ranges.assign(_norm())
-	refresh()
+	_anchor = maxi(0, _anchor)
+	_end = g.ind
+	_ranges.assign(_norm())
+	_refresh()
 
 
 func select_inv(g: Glyph) -> void:
-	mode = not is_selected(g.ind)
-	anchor = g.ind
-	end = g.ind
+	_mode = not is_selected(g.ind)
+	_anchor = g.ind
+	_end = g.ind
 	_commit()
-	g.selected = mode
+	g.selected = _mode
 	_get_sel_text()
 
 
 func select_range_inv(g: Glyph) -> void:
-	if anchor < 0:
+	if _anchor < 0:
 		return
-	end = g.ind
+	_end = g.ind
 	_commit()
-	refresh()
+	_refresh()
 
 
 func clear() -> void:
-	anchor = -1
-	end = -1
-	mode = true
-	ranges.clear()
-	refresh()
+	_anchor = -1
+	_end = -1
+	_mode = true
+	_ranges.clear()
+	_refresh()
 
 
-func refresh(txt := true) -> void:
+func _refresh(txt := true) -> void:
 	for g in table.names.values():
 		g.selected = is_selected(g.ind)
 	if txt:
@@ -614,35 +614,35 @@ func refresh(txt := true) -> void:
 
 func _get_sel_text() -> void:
 	update()
-	if ranges:
-		table.node_info_text.text = ("%d item%s selected" % [length, "s" if length != 1 else ""])
+	if _ranges:
+		table.node_info_text.text = ("%d item%s selected" % [_length, "s" if _length != 1 else ""])
 
 
 func update() -> void:
-	table.get_tree().call_group("selshow", "show" if ranges else "hide")
+	table.get_tree().call_group("selshow", "show" if _ranges else "hide")
 	table.get_tree().call_group("sel_named", "set_visible", named() != "")
 	if table.pick_layer:
 		table.get_tree().call_group("hide_on_pick", "hide")
 
 
 func is_selected(i: int) -> bool:
-	var a := mode and (i == anchor or (end >= 0 and Util.between(i, anchor, end)))
-	return a or ranges.bsearch(i, false) % 2
+	var a := _mode and (i == _anchor or (_end >= 0 and Util.between(i, _anchor, _end)))
+	return a or _ranges.bsearch(i, false) % 2
 
 
 func named() -> String:
 	if not is_alone() or table.viewmode != Table.Mode.GLYPHS:
 		return ""
 	StateVars.db.query_with_named_bindings(
-		"select name from temp.tbl where row = :row and code < 0;", {row = ranges[0]}
+		"select name from temp.tbl where row = :row and code < 0;", {row = _ranges[0]}
 	)
 	var qs := StateVars.db.query_result
 	return qs[0].name if qs else ""
 
 
 func is_alone() -> bool:
-	return ranges.size() == 2 and ranges[1] - ranges[0] == 1
+	return _ranges.size() == 2 and _ranges[1] - _ranges[0] == 1
 
 
 func _norm() -> Array[int]:
-	return [mini(anchor, end), maxi(anchor, end) + 1]
+	return [mini(_anchor, _end), maxi(_anchor, _end) + 1]

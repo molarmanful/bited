@@ -15,13 +15,13 @@ extends PanelContainer
 @export var btn_start: Button
 @export var btn_cancel: Button
 
-var font: BFont
+var _font: BFont
 
 
 func _ready() -> void:
 	btn_start.hide()
 
-	btn_start.pressed.connect(start)
+	btn_start.pressed.connect(_start)
 	btn_cancel.pressed.connect(
 		func():
 			hide()
@@ -41,21 +41,21 @@ func begin() -> void:
 
 
 func _file_sel(path: String) -> void:
-	font = BFont.new()
+	_font = BFont.new()
 	await get_tree().process_frame
 	hide()
 	pg_bdf_prog.show()
 	await get_tree().process_frame
-	var err := font.read_file(path)
+	var err := _font.read_file(path)
 	pg_bdf_prog.hide()
 
 	if err:
 		pg_bdf_err.err.call_deferred(err)
 		return
 
-	if font.warns:
+	if _font.warns:
 		hide.call_deferred()
-		pg_bdf_warn.warn.call_deferred("\n".join(font.warns))
+		pg_bdf_warn.warn.call_deferred("\n".join(_font.warns))
 		var ok: bool = await pg_bdf_warn.out
 		if not ok:
 			pg_x.show()
@@ -66,7 +66,7 @@ func _file_sel(path: String) -> void:
 	input_id.grab_focus()
 	input_path.text = path
 	input_path.caret_column = input_path.text.length()
-	input_w.value = font.dwidth
+	input_w.value = _font.dwidth
 
 
 func _act_valid(_new := input_id.text) -> void:
@@ -76,7 +76,7 @@ func _act_valid(_new := input_id.text) -> void:
 	btn_start.show()
 
 
-func start() -> void:
+func _start() -> void:
 	if input_id.validate() or not dialog_file.current_file:
 		return
 
@@ -86,11 +86,11 @@ func start() -> void:
 		show()
 		return
 
-	font.id = input_id.text
-	font.bb.x = input_w.value
-	printt("FONT", font.id)
+	_font.id = input_id.text
+	_font.bb.x = input_w.value
+	printt("FONT", _font.id)
 	StateVars.db.query_with_named_bindings(
-		"delete from locals.paths where id = :id;", {id = font.id}
+		"delete from locals.paths where id = :id;", {id = _font.id}
 	)
-	StateVars.load_parsed(font)
+	StateVars.load_parsed(_font)
 	StateVars.start_all()

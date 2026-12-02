@@ -1,11 +1,11 @@
 extends OptionButton
 
-var opts := ["M", "P", "C"]
+var _opts := ["M", "P", "C"]
 
 
 func save() -> void:
-	StateVars.font.spacing = opts[selected]
+	StateVars.font.spacing = _opts[selected]
 
 
 func load() -> void:
-	selected = opts.find(StateVars.font.spacing)
+	selected = _opts.find(StateVars.font.spacing)

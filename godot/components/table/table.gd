@@ -37,8 +37,6 @@ var names: Dictionary[String, Glyph]
 var thumbs: Dictionary[String, ImageTexture]
 var thumb_bitmap := Bitmap.new(StyleVars.thumb_size_pre)
 var to_update := false
-var hide_tb := false
-
 var viewmode := Mode.GLYPHS
 var start := 0
 var end := 0
@@ -47,6 +45,7 @@ var pick_layer := false:
 	set(v):
 		pick_layer = v
 		sel.update()
+var _hide_tb := false
 
 
 func _ready() -> void:
@@ -103,12 +102,12 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if to_update:
 		to_update = false
-		update()
+		_update()
 
 
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT and not e.pressed:
-		hide_tb = not hide_tb
+		_hide_tb = not _hide_tb
 		_update_tb()
 
 
@@ -117,7 +116,7 @@ func _onresize() -> void:
 	virt.h_view = get_viewport().size.y
 
 
-func update() -> void:
+func _update() -> void:
 	node_inner.custom_minimum_size = virt.size_table
 	node_pad.custom_minimum_size.y = virt.pad_top
 	_gen_glyphs()
@@ -293,4 +292,4 @@ func _gen_glyphs() -> void:
 
 
 func _update_tb() -> void:
-	node_toolbox.scale = Vector2.ONE * int(not hide_tb)
+	node_toolbox.scale = Vector2.ONE * int(not _hide_tb)
