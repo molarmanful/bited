@@ -111,7 +111,7 @@ func _load_font(path: String) -> void:
 
 	if _font.warns:
 		win_bdf_warn.warn.call_deferred("\n".join(_font.warns))
-		var ok: bool = await win_bdf_warn.out
+		var ok: bool = await win_bdf_warn.confirm.out
 		if not ok:
 			return
 

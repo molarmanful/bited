@@ -56,7 +56,7 @@ func _file_sel(path: String) -> void:
 	if _font.warns:
 		hide.call_deferred()
 		pg_bdf_warn.warn.call_deferred("\n".join(_font.warns))
-		var ok: bool = await pg_bdf_warn.out
+		var ok: bool = await pg_bdf_warn.confirm.out
 		if not ok:
 			pg_x.show()
 			return

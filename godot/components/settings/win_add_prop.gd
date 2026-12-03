@@ -1,21 +1,20 @@
 class_name WinAddProp
 extends Window
 
-signal out(ok: bool)
-
 @export var prop_val: PropVal
 @export var btn_ok: Button
 @export var btn_cancel: Button
+
+var _confirm: Confirm
 
 
 func _ready() -> void:
 	hide()
 
-	out.connect(func(_ok: bool): hide())
+	_confirm = Confirm.new(hide, null, btn_cancel)
 	prop_val.validated.connect(btn_ok.set_visible)
-	close_requested.connect(out.emit.bind(false))
-	btn_ok.pressed.connect(_emit_ok)
-	btn_cancel.pressed.connect(out.emit.bind(false))
+	close_requested.connect(_confirm.cancel)
+	btn_ok.pressed.connect(_ok)
 
 
 func add(p: Dictionary) -> bool:
@@ -23,10 +22,10 @@ func add(p: Dictionary) -> bool:
 	prop_val.text = ""
 	popup()
 	prop_val.grab_focus()
-	return await out
+	return await _confirm.out
 
 
-func _emit_ok() -> void:
+func _ok() -> void:
 	if prop_val.validate():
 		return
-	out.emit(true)
+	_confirm.ok()
