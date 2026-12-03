@@ -1,32 +1,45 @@
 extends GdUnitTestSuite
 
 
-func test_save_load(id: String, _test_parameters := [["bited"], ["variad"]]) -> void:
+func test_save_bdf(id: String, _test_parameters := [["bited"], ["variad"]]) -> void:
+	var src := "res://assets/%s.bdf" % id
 	var app := TestApp.launch(self)
-	await app.import_bdf("res://assets/%s.bdf" % id, "a")
-	await app.click("save to bdf")
-	await app.pick_file(app.tmp("a.bdf"))
-	await app.click("home")
-	await app.import_bdf(app.tmp("a.bdf"), "b")
-	assert_array(_font("b")).is_equal(_font("a"))
+	await app.import_bdf(src)
+	await app.save_bdf(app.tmp("a.bdf"))
+	var saved := FileAccess.get_file_as_string(app.tmp("a.bdf"))
+	assert_str(saved).is_equal(FileAccess.get_file_as_string(src))
+
+
+func test_save_glyph_map(id: String, _test_parameters := [["bited"], ["variad"]]) -> void:
+	var src := "res://assets/%s.bdf" % id
+	var app := TestApp.launch(self)
+	await app.import_bdf(src)
+	await app.save_bdf(app.tmp("a.bdf"))
+	assert_array(_glyph_map(app.tmp("a.bdf"))).is_equal(_glyph_map(src))
 
 
 func test_import_err() -> void:
 	var app := TestApp.launch(self)
 	await app.click("import")
 	await app.pick_file(_write_bdf(app, "\nFONT ", "\nCOMMENT "))
-	assert_bool(await app.shown("BDFErr")).is_true()
+	assert_bool(await app.is_visible("BDFErr")).is_true()
 
 
 func test_import_warn() -> void:
 	var app := TestApp.launch(self)
 	await app.click("import")
-	await app.pick_file(_write_bdf(app, "\nSTARTPROPERTIES", "\nX\nSTARTPROPERTIES"))
-	assert_bool(await app.shown("BDFWarn")).is_true()
+	await app.pick_file(_warn_bdf(app))
+	assert_bool(await app.is_visible("BDFWarn")).is_true()
+
+
+func test_import_warn_continue() -> void:
+	var app := TestApp.launch(self)
+	await app.click("import")
+	await app.pick_file(_warn_bdf(app))
 	await app.click("continue")
 	await app.type("a")
 	await app.click("import")
-	assert_array(_font("a")[0]).is_not_empty()
+	assert_object(app.glyph("U+0041")).is_not_null()
 
 
 func _write_bdf(app: TestApp, old: String, new: String) -> String:
@@ -36,13 +49,13 @@ func _write_bdf(app: TestApp, old: String, new: String) -> String:
 	return app.tmp("a.bdf")
 
 
-func _font(id: String) -> Array:
-	var res := []
-	for q in [
-		"select data from fonts where id = '%s';",
-		"select * from font_%s order by name;",
-		"select * from layers_%s order by parent, ord;",
-	]:
-		StateVars.db.query(q % id)
-		res.append(StateVars.db.query_result)
-	return res
+func _warn_bdf(app: TestApp) -> String:
+	return _write_bdf(app, "\nSTARTPROPERTIES", "\nX\nSTARTPROPERTIES")
+
+
+func _glyph_map(path: String) -> Array:
+	var font := BFontR.new()
+	font.read_file(path)
+	var layers := font.layers
+	layers.sort_custom(func(x, y): return [x.parent, x.ord] < [y.parent, y.ord])
+	return [font.glyphs, layers]
