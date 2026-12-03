@@ -67,10 +67,9 @@ func _ready() -> void:
 	node_ladd.texture = ImageTexture.new()
 	node_lsub.texture = node_ladd.texture
 
-	StateVars.settings.connect(refresh)
-	StateVars.edit.connect(_start_edit)
+	StateVars.settings_saved.connect(refresh.bind(true))
+	StateVars.glyph_selected.connect(_start_edit)
 	StateVars.edit_refresh.connect(refresh)
-	StyleVars.set_grid.connect(refresh.bind(true))
 
 	theme_changed.connect(pattern.update_tex)
 

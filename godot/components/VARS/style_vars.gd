@@ -1,26 +1,12 @@
 extends Node
-## Global state and signal bus for style-related data.
 
-## Emits when theme changes.
 signal theme_changed
-## Emits when thumbnail styling (e.g. size) changes.
-signal set_thumb
-## Emits when grid styling (e.g. size) changes.
-signal set_grid
 
 const THEMES := ["system", "dark", "light"]
 
-var table_width := -16:
-	set(n):
-		table_width = n
-		StyleVars.set_thumb.emit()
-var thumb_px_size := 2:
-	set(n):
-		thumb_px_size = n
-		StyleVars.set_thumb.emit()
 var thumb_px_size_cor: int:
 	get:
-		return maxi(1, thumb_px_size)
+		return maxi(1, StateVars.font.thumb_px_size)
 var thumb_size_pre: int:
 	get:
 		return maxi(StateVars.font.bb.x, StateVars.font.bb.y) + 4
@@ -31,14 +17,6 @@ var thumb_size_cor: int:
 	get:
 		return maxi(32, thumb_size)
 
-var grid_size := 32:
-	set(n):
-		grid_size = n
-		set_grid.emit()
-var grid_px_size := 12:
-	set(n):
-		grid_px_size = n
-		set_grid.emit()
 var grid_size_min: int:
 	get:
 		var fb := StateVars.font.fbbx()
@@ -51,16 +29,16 @@ var grid_size_min: int:
 		)
 var grid_size_cor: int:
 	get:
-		return maxi(grid_size_min, grid_size)
+		return maxi(grid_size_min, StateVars.font.grid_size)
 var grid_px_size_cor: int:
 	get:
-		return maxi(4, grid_px_size)
+		return maxi(4, StateVars.font.grid_px_size)
 
 
 func _ready() -> void:
 	refresh_theme()
 
-	StateVars.settings.connect(refresh_theme)
+	StateVars.settings_saved.connect(refresh_theme)
 
 
 func refresh_theme() -> void:

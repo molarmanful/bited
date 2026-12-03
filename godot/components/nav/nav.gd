@@ -1,3 +1,4 @@
+class_name Nav
 extends PanelContainer
 
 @export var table: Table
@@ -36,8 +37,7 @@ var _font: BFont
 func _ready() -> void:
 	_refresh()
 
-	StateVars.settings.connect(_refresh)
-	StateVars.new_glyph.connect(_new_glyph)
+	StateVars.settings_saved.connect(_refresh)
 
 	win_finder.query.connect(_finder)
 	btn_home.pressed.connect(StateVars.all_start)
@@ -51,7 +51,7 @@ func _ready() -> void:
 			preview.preview()
 	)
 	btn_settings.pressed.connect(settings.popup)
-	btn_new_glyph.pressed.connect(_new_glyph)
+	btn_new_glyph.pressed.connect(new_glyph)
 	btn_rename_glyph.pressed.connect(_rename_glyph)
 	btn_finder.pressed.connect(win_finder.find)
 	btn_sexify.pressed.connect(_antgen.bind("p_block2x3"))
@@ -120,7 +120,7 @@ func _load_font(path: String) -> void:
 	StateVars.start_all()
 
 
-func _new_glyph(post := Callable()) -> void:
+func new_glyph(post := Callable()) -> void:
 	var ok := await win_new_glyph.prompt()
 	if not ok:
 		return
@@ -131,7 +131,7 @@ func _new_glyph(post := Callable()) -> void:
 		post.call(gname)
 	table.reset_full()
 	table.to_update = true
-	StateVars.edit.emit(gname, -1)
+	StateVars.glyph_selected.emit(gname, -1)
 
 
 func _rename_glyph() -> void:
@@ -245,7 +245,7 @@ func _antgen(tbl: String) -> void:
 	StateVars.font.flatten_parents(names)
 	StateVars.db.query("drop table temp.src; drop table temp.gens; commit;")
 
-	StateVars.table_refresh.emit()
+	StateVars.font.table_refresh.emit()
 	StateVars.edit_refresh.emit()
 
 

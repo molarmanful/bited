@@ -185,7 +185,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="table_cell_scale2" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" groups=["settings"]]
+[node name="table_columns" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 rounded = true

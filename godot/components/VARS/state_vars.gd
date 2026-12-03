@@ -1,25 +1,12 @@
 extends Node
-## Global state and signal bus for non-style-related data.
 
-## Emits when settings are saved.
-signal settings
-## Emits when a glyph is sent to the editor.
-signal edit(data_name: String, data_code: int)
-## Emits when an action requires the editor to refresh (e.g. glyph deletion hiding grid).
+signal settings_saved
+signal glyph_selected(data_name: String, data_code: int)
 signal edit_refresh
-## Emits when an action requires the table to refresh (e.g. file loading).
-signal table_refresh
-## Emits when an action requires a specific glyph to refresh.
-signal refresh(gen: Dictionary)
-## Emits when requesting a new glyph.
-signal new_glyph(post: Callable)
 
-## Current font data.
 var font := BFont.new()
-## Editor settings.
 var cfg := ConfigFile.new()
 
-## SQLite DB connection.
 var db := SQLite.new()
 
 var data_dir: String
@@ -95,9 +82,9 @@ func _notification(what):
 		db.query("pragma main.optimize; pragma locals.optimize;")
 
 
-## Transitions from "start" to "all".
 func start_all() -> void:
 	_init_undo()
+	Thumb.update()
 	if not _scn_all:
 		_scn_all = ResourceLoader.load_threaded_get("res://components/all.tscn")
 	_start_all_defer.call_deferred()
@@ -111,7 +98,6 @@ func _start_all_defer() -> void:
 	)
 
 
-## Transitions from "all" to "start".
 func all_start() -> void:
 	if not _scn_start:
 		_scn_start = ResourceLoader.load_threaded_get("res://components/start/start.tscn")
@@ -150,7 +136,6 @@ func _migrate() -> void:
 	db.query("pragma user_version = 1; commit;")
 
 
-## Retrieves Unicode metadata.
 func get_info(data_name: String, data_code: int, nop = false, uc := {}) -> String:
 	if nop:
 		return "%s\n(undefined)" % data_name
@@ -171,13 +156,11 @@ func get_info(data_name: String, data_code: int, nop = false, uc := {}) -> Strin
 	)
 
 
-## Returns whether font [param id] already exists in the fonts database.
 func has_font(id: String) -> bool:
 	StateVars.db.query_with_named_bindings("select 1 from fonts where id = :id;", {id = id})
 	return not not StateVars.db.query_result
 
 
-## Deletes font [param id].
 func delete_font(id: String) -> void:
 	if not (
 		StateVars
@@ -205,7 +188,6 @@ func delete_font(id: String) -> void:
 		StateVars.db.query("rollback;")
 
 
-## Renames font [param old] to [param new].
 func rename_font(old: String, new: String) -> void:
 	if not (
 		StateVars
@@ -246,7 +228,6 @@ func rename_font(old: String, new: String) -> void:
 		_init_undo()
 
 
-## Initializes undo/redo triggers on the font.
 func _init_undo() -> void:
 	(
 		db
@@ -386,7 +367,6 @@ func _init_undo() -> void:
 	)
 
 
-## Commits pending undo log entries as a step.
 func undo_step() -> void:
 	(
 		db
@@ -407,7 +387,6 @@ func undo_step() -> void:
 	)
 
 
-## Performs an undo/redo.
 func undo(redo := false) -> void:
 	undo_step()
 	(
@@ -448,19 +427,13 @@ func undo(redo := false) -> void:
 		db.query("rollback;")
 
 
-## Saves [param font] to the fonts database.
 func load_parsed(bf: BFont) -> void:
 	font = bf
-	StyleVars.table_width = font.table_width
-	StyleVars.thumb_px_size = font.thumb_px_size
-	StyleVars.grid_size = font.grid_size
-	StyleVars.grid_px_size = font.grid_px_size
 	font.init_font()
 	font.insert_layers(font.layers)
 	font.save_glyphs(font.glyphs)
 
 
-## Returns the save path of the current font.
 func path() -> String:
 	StateVars.db.query_with_named_bindings(
 		"select path from locals.paths where id = :id;", {id = StateVars.font.id}
@@ -469,7 +442,6 @@ func path() -> String:
 	return qs[0].path if qs else ""
 
 
-## Sets the save path of the current font to [param p].
 func set_path(p: String) -> void:
 	StateVars.db.query_with_named_bindings(
 		"insert or replace into locals.paths (id, path) values (:id, :path);",

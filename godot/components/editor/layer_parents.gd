@@ -11,7 +11,7 @@ var _grid: Grid:
 
 
 func _ready() -> void:
-	StateVars.refresh.connect(
+	StateVars.font.glyph_saved.connect(
 		func(gen: Dictionary):
 			var root := tree.get_root()
 			if not root:
@@ -43,7 +43,7 @@ func _edit() -> void:
 	if not item:
 		return
 	var q: Dictionary = item.get_metadata(0)
-	StateVars.edit.emit(q.name, q.code)
+	StateVars.glyph_selected.emit(q.name, q.code)
 
 
 func _refresh() -> void:

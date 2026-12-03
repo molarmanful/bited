@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-const BDF := """\
+const _BDF := """\
 STARTFONT 2.1
 FONT -a-b-Bold-i-Condensed-s-8-80-72-96-c-50-ISO10646-1
 STARTPROPERTIES 11
@@ -35,7 +35,7 @@ ENDCHAR
 ENDFONT
 """
 
-const TOML := """\
+const _TOML := """\
 [glyphs."U+0042"]
 layers = [{ child = "U+0041", off_x = 1, off_y = -1, blend = 2, xform = 3 }]
 """
@@ -43,7 +43,7 @@ layers = [{ child = "U+0041", off_x = 1, off_y = -1, blend = 2, xform = 3 }]
 
 func test_valid() -> void:
 	var font := BFontR.new()
-	assert_str(font.read_file(_write(BDF, TOML))).is_empty()
+	assert_str(font.read_file(_write(_BDF, _TOML))).is_empty()
 	assert_array(font.warns).is_empty()
 
 
@@ -72,7 +72,7 @@ func test_glyphs() -> void:
 			"img": PackedByteArray(),
 		},
 	]
-	assert_array(parse().glyphs).is_equal(expected)
+	assert_array(_parse().glyphs).is_equal(expected)
 
 
 func test_layers() -> void:
@@ -87,11 +87,11 @@ func test_layers() -> void:
 			"xform": 3,
 		},
 	]
-	assert_array(parse().layers).is_equal(expected)
+	assert_array(_parse().layers).is_equal(expected)
 
 
 func test_xlfd() -> void:
-	var font := parse()
+	var font := _parse()
 	var actual := [
 		font.foundry,
 		font.family,
@@ -108,7 +108,7 @@ func test_xlfd() -> void:
 
 
 func test_props() -> void:
-	var font := parse()
+	var font := _parse()
 	var actual := [
 		font.desc,
 		font.cap_h,
@@ -131,7 +131,7 @@ func test_relative_dwidth(
 		['[glyphs."U+0041"]\nis_abs = false'],
 	]
 ) -> void:
-	var glyph := parse(BDF, toml).glyphs[0]
+	var glyph := _parse(_BDF, toml).glyphs[0]
 	assert_array([glyph.dwidth, glyph.is_abs]).is_equal([1, false])
 
 
@@ -144,7 +144,7 @@ func test_err(
 		["\nFONT -", "\nFONT x-"],
 	]
 ) -> void:
-	assert_str(BFontR.new().read_file(_write(BDF.replace(old, new), TOML))).is_not_empty()
+	assert_str(BFontR.new().read_file(_write(_BDF.replace(old, new), _TOML))).is_not_empty()
 
 
 func test_warn(
@@ -190,7 +190,7 @@ func test_warn(
 		["\nENDFONT\n", "\n"],
 	]
 ) -> void:
-	assert_array(parse(BDF.replace(old, new), "").warns).is_not_empty()
+	assert_array(_parse(_BDF.replace(old, new), "").warns).is_not_empty()
 
 
 func test_toml_warn(
@@ -204,10 +204,10 @@ func test_toml_warn(
 		['[glyphs."U+0042"]', '[glyphs."U+0042"'],
 	]
 ) -> void:
-	assert_array(parse(BDF, TOML.replace(old, new)).warns).is_not_empty()
+	assert_array(_parse(_BDF, _TOML.replace(old, new)).warns).is_not_empty()
 
 
-func parse(bdf := BDF, toml := TOML) -> BFontR:
+func _parse(bdf := _BDF, toml := _TOML) -> BFontR:
 	var font := BFontR.new()
 	font.read_file(_write(bdf, toml))
 	return font

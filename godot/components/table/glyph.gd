@@ -75,7 +75,6 @@ func refresh_tex(gen: Dictionary) -> void:
 
 
 func _set_thumb() -> void:
-	Thumb.update()
 	var s := StyleVars.thumb_size
 	node_tex.custom_minimum_size = Vector2i(s, s)
 	node_tex.self_modulate = get_theme_color("fg")
@@ -112,7 +111,7 @@ func _lclick() -> void:
 		return
 
 	if not nop and selected and _table.sel.is_alone():
-		StateVars.edit.emit(data_name, data_code)
+		StateVars.glyph_selected.emit(data_name, data_code)
 		return
 
 	_table.sel.select(self)

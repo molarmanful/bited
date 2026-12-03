@@ -80,11 +80,12 @@ theme_type_variation = &"BorderR"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Editor" parent="Body/Main/HSplitContainer/PanelContainer/ScrollContainer" unique_id=1796260832 node_paths=PackedStringArray("table", "node_info", "node_info_text") instance=ExtResource("2_q0u5u")]
+[node name="Editor" parent="Body/Main/HSplitContainer/PanelContainer/ScrollContainer" unique_id=1796260832 node_paths=PackedStringArray("table", "nav", "node_info", "node_info_text") instance=ExtResource("2_q0u5u")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 table = NodePath("../../../MarginContainer/HSplitContainer/PanelContainer/VBoxContainer/ScrollContainer2/MarginContainer/Table")
+nav = NodePath("../../../../../Nav")
 node_info = NodePath("../../EditorInfo")
 node_info_text = NodePath("../../EditorInfo/PanelContainer/MarginContainer/InfoText")
 metadata/_edit_lock_ = true

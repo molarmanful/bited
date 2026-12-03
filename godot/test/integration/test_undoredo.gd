@@ -2,47 +2,35 @@ extends GdUnitTestSuite
 
 
 func test_undo() -> void:
-	var app := await launch()
-	var gs := glyphs()
-	await new_glyph(app, "undoredo0")
+	var app := TestApp.launch(self)
+	await app.import_bdf()
+	var gs := _glyphs()
+	await app.new_glyph("undoredo0")
 	await app.click("undo")
-	assert_array(glyphs()).is_equal(gs)
+	assert_array(_glyphs()).is_equal(gs)
 
 
 func test_redo() -> void:
-	var app := await launch()
-	await new_glyph(app, "undoredo0")
-	var gs := glyphs()
+	var app := TestApp.launch(self)
+	await app.import_bdf()
+	await app.new_glyph("undoredo0")
+	var gs := _glyphs()
 	await app.click("undo")
 	await app.click("redo")
-	assert_array(glyphs()).is_equal(gs)
+	assert_array(_glyphs()).is_equal(gs)
 
 
 func test_edit_clears_redo() -> void:
-	var app := await launch()
-	await new_glyph(app, "undoredo0")
-	await app.click("undo")
-	await new_glyph(app, "undoredo1")
-	var gs := glyphs()
-	await app.click("redo")
-	assert_array(glyphs()).is_equal(gs)
-
-
-func launch() -> RefCounted:
 	var app := TestApp.launch(self)
-	await app.click("import")
-	await app.pick_file("res://assets/bited.bdf")
-	await app.type("a")
-	await app.click("import")
-	return app
+	await app.import_bdf()
+	await app.new_glyph("undoredo0")
+	await app.click("undo")
+	await app.new_glyph("undoredo1")
+	var gs := _glyphs()
+	await app.click("redo")
+	assert_array(_glyphs()).is_equal(gs)
 
 
-func new_glyph(app: RefCounted, gname: String) -> void:
-	await app.click("create new named glyph")
-	await app.type(gname)
-	await app.click("create")
-
-
-func glyphs() -> Array:
+func _glyphs() -> Array:
 	StateVars.db.query("select * from font_a order by name;")
 	return StateVars.db.query_result

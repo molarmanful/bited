@@ -3,18 +3,12 @@ extends GdUnitTestSuite
 
 func test_save_load(id: String, _test_parameters := [["bited"], ["variad"]]) -> void:
 	var app := TestApp.launch(self)
-	await app.click("import")
-	await app.pick_file("res://assets/%s.bdf" % id)
-	await app.type("a")
-	await app.click("import")
+	await app.import_bdf("res://assets/%s.bdf" % id, "a")
 	await app.click("save to bdf")
 	await app.pick_file(app.tmp("a.bdf"))
 	await app.click("home")
-	await app.click("import")
-	await app.pick_file(app.tmp("a.bdf"))
-	await app.type("b")
-	await app.click("import")
-	assert_array(font("b")).is_equal(font("a"))
+	await app.import_bdf(app.tmp("a.bdf"), "b")
+	assert_array(_font("b")).is_equal(_font("a"))
 
 
 func test_import_err() -> void:
@@ -32,7 +26,7 @@ func test_import_warn() -> void:
 	await app.click("continue")
 	await app.type("a")
 	await app.click("import")
-	assert_array(font("a")[0]).is_not_empty()
+	assert_array(_font("a")[0]).is_not_empty()
 
 
 func _write_bdf(app: TestApp, old: String, new: String) -> String:
@@ -42,7 +36,7 @@ func _write_bdf(app: TestApp, old: String, new: String) -> String:
 	return app.tmp("a.bdf")
 
 
-func font(id: String) -> Array:
+func _font(id: String) -> Array:
 	var res := []
 	for q in [
 		"select data from fonts where id = '%s';",

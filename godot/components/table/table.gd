@@ -62,22 +62,21 @@ func _ready() -> void:
 		)
 	)
 
-	StateVars.settings.connect(
+	StateVars.settings_saved.connect(
 		func():
 			thumbs.clear()
 			to_update = true
 	)
-	StateVars.table_refresh.connect(
+	StateVars.font.table_refresh.connect(
 		func():
 			thumbs.clear()
 			to_update = true
 	)
-	StateVars.refresh.connect(
+	StateVars.font.glyph_saved.connect(
 		func(gen):
 			if gen.name in names:
 				names[gen.name].refresh_tex(gen)
 	)
-	StyleVars.set_thumb.connect(func(): to_update = true)
 	resized.connect(_onresize)
 	virt.refresh.connect(func(): to_update = true)
 	node_scroll.get_v_scroll_bar().value_changed.connect(func(value): virt.v_scroll = int(value))

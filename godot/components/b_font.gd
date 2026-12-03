@@ -1,6 +1,8 @@
 class_name BFont
 extends BFontR
-## BDF font abstraction for holding (meta)data.
+
+signal table_refresh
+signal glyph_saved(gen: Dictionary)
 
 const _BLENDS: Array[Variant.Operator] = [OP_BIT_OR, OP_SUBTRACT, OP_BIT_XOR, OP_BIT_AND]
 
@@ -177,10 +179,10 @@ func _to_bdf_properties() -> PackedStringArray:
 		"X_HEIGHT %d" % x_h,
 		"COPYRIGHT %s" % stringify(copyright),
 		"BITED_DWIDTH %d" % dwidth,
-		"BITED_TABLE_WIDTH %d" % StyleVars.table_width,
-		"BITED_TABLE_CELL_SCALE %d" % StyleVars.thumb_px_size,
-		"BITED_EDITOR_GRID_SIZE %d" % StyleVars.grid_size,
-		"BITED_EDITOR_CELL_SIZE %d" % StyleVars.grid_px_size,
+		"BITED_TABLE_WIDTH %d" % table_width,
+		"BITED_TABLE_CELL_SCALE %d" % thumb_px_size,
+		"BITED_EDITOR_GRID_SIZE %d" % grid_size,
+		"BITED_EDITOR_CELL_SIZE %d" % grid_px_size,
 	]
 
 	for k in props:
@@ -349,7 +351,7 @@ func save_glyphs(gens: Array[Dictionary], over := true) -> void:
 		_insert_glyph(gen, over)
 	flatten_parents(gens.map(func(gen: Dictionary): return gen.name))
 	StateVars.db.query("commit;")
-	StateVars.table_refresh.emit()
+	table_refresh.emit()
 
 
 func insert_layers(ls: Array[Dictionary]) -> void:
@@ -388,7 +390,7 @@ func insert_layers(ls: Array[Dictionary]) -> void:
 func save_glyph(gen: Dictionary, over := true) -> void:
 	if not _insert_glyph(gen, over):
 		return
-	StateVars.refresh.emit(gen)
+	glyph_saved.emit(gen)
 	flatten_parents([gen.name])
 
 
@@ -502,7 +504,7 @@ func flatten(name: String) -> void:
 			d
 		)
 	)
-	StateVars.refresh.emit(StateVars.db.query_result[0])
+	glyph_saved.emit(StateVars.db.query_result[0])
 
 
 static func xform_rect(r: Rect2i, x: int) -> Rect2i:
@@ -581,7 +583,7 @@ func _to_dict() -> Dictionary:
 		x_h = x_h,
 		copyright = copyright,
 		props = props,
-		table_width = StyleVars.table_width,
+		table_width = table_width,
 		thumb_px_size = StyleVars.thumb_px_size_cor,
 		grid_size = StyleVars.grid_size_cor,
 		grid_px_size = StyleVars.grid_px_size_cor,
@@ -607,10 +609,10 @@ func _from_dict(d: Dictionary) -> void:
 	var p: Dictionary[String, Variant] = {}
 	p.assign(d.props)
 	props = p
-	StyleVars.table_width = d.table_width
-	StyleVars.thumb_px_size = d.thumb_px_size
-	StyleVars.grid_size = d.grid_size
-	StyleVars.grid_px_size = d.grid_px_size
+	table_width = d.table_width
+	thumb_px_size = d.thumb_px_size
+	grid_size = d.grid_size
+	grid_px_size = d.grid_px_size
 
 
 func _xlfd() -> String:

@@ -54,7 +54,7 @@ var _size_item_gap: Vector2i:
 
 var _cols: int:
 	get:
-		var tw := StyleVars.table_width
+		var tw := StateVars.font.table_width
 		if tw > 0:
 			return tw
 		var w := maxi(1, w_sizer / _size_item_gap.x - 1)

@@ -46,7 +46,7 @@ func save_dwidth() -> void:
 			{dwidth = dwidth, is_abs = int(is_abs), name = data_name}
 		)
 	)
-	StateVars.refresh.emit(to_gen())
+	StateVars.font.glyph_saved.emit(to_gen())
 
 
 func load() -> Dictionary:

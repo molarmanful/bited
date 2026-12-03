@@ -7,8 +7,7 @@ extends Node
 
 
 func _ready() -> void:
-	update()
-	StyleVars.set_thumb.connect(update)
+	StateVars.settings_saved.connect(update)
 
 
 func update():

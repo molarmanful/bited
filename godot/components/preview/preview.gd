@@ -78,7 +78,7 @@ func _ready() -> void:
 			presets.add_item(p)
 	presets.select(0)
 
-	StateVars.refresh.connect(
+	StateVars.font.glyph_saved.connect(
 		func(gen: Dictionary):
 			if not window.visible or not _font.queried.erase(gen.code):
 				return
@@ -91,7 +91,7 @@ func _ready() -> void:
 			if window.visible:
 				_rebuild()
 	)
-	StateVars.settings.connect(
+	StateVars.settings_saved.connect(
 		func():
 			if window.visible:
 				_rebuild()

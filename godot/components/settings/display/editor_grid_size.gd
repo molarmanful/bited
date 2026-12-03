@@ -2,7 +2,7 @@ extends SpinFoc
 
 
 func save() -> void:
-	StyleVars.grid_size = value
+	StateVars.font.grid_size = value
 
 
 func load() -> void:

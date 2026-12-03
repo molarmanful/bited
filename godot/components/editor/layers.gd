@@ -24,6 +24,9 @@ var has_layers := false
 var _table: Table:
 	get:
 		return editor.table
+var _nav: Nav:
+	get:
+		return editor.nav
 var _selected: PackedInt32Array:
 	get:
 		var res: PackedInt32Array
@@ -49,7 +52,7 @@ func _ready() -> void:
 		move
 	)
 
-	StateVars.edit.connect(select_top.unbind(2), CONNECT_DEFERRED)
+	StateVars.glyph_selected.connect(select_top.unbind(2), CONNECT_DEFERRED)
 	grid.refreshed.connect(_refresh)
 
 	visibility_changed.connect(
@@ -91,7 +94,7 @@ func _ready() -> void:
 			tree.deselect_all()
 			_sync_sel()
 	)
-	btn_new_glyph.pressed.connect(StateVars.new_glyph.emit.bind(pick))
+	btn_new_glyph.pressed.connect(_nav.new_glyph.bind(pick))
 
 	tree.multi_selected.connect(_sync_sel.unbind(3), CONNECT_DEFERRED)
 	tree.item_activated.connect(_edit)
@@ -396,7 +399,7 @@ func _edit() -> void:
 	if not item:
 		return
 	var q: Dictionary = item.get_metadata(0)
-	StateVars.edit.emit(q.name, q.code)
+	StateVars.glyph_selected.emit(q.name, q.code)
 
 
 func _refresh() -> void:

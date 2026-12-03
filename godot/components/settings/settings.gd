@@ -54,7 +54,7 @@ func _save() -> void:
 	StateVars.font.props.merge(_props)
 	StateVars.font.save_font()
 	StateVars.cfg.save(StateVars.data_path("settings.ini"))
-	StateVars.settings.emit()
+	StateVars.settings_saved.emit()
 
 
 func _load() -> void:
