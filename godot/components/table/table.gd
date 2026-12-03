@@ -35,7 +35,7 @@ var grid: Grid:
 		return editor.grid
 var names: Dictionary[String, Glyph]
 var thumbs: Dictionary[String, ImageTexture]
-var thumb_bitmap := Bitmap.new(StyleVars.thumb_size_pre)
+var thumb_bitmap := Bitmap.new(StateVars.font.thumb_size_pre)
 var to_update := false
 var viewmode := Mode.GLYPHS
 var start := 0
@@ -62,23 +62,15 @@ func _ready() -> void:
 		)
 	)
 
-	StateVars.settings_saved.connect(
-		func():
-			thumbs.clear()
-			to_update = true
-	)
-	StateVars.font.table_refresh.connect(
-		func():
-			thumbs.clear()
-			to_update = true
-	)
+	StateVars.settings_saved.connect(_refresh_thumbs)
+	StateVars.font.glyphs_saved.connect(_refresh_thumbs)
 	StateVars.font.glyph_saved.connect(
 		func(gen):
 			if gen.name in names:
 				names[gen.name].refresh_tex(gen)
 	)
 	resized.connect(_onresize)
-	virt.refresh.connect(func(): to_update = true)
+	virt.changed.connect(func(): to_update = true)
 	node_scroll.get_v_scroll_bar().value_changed.connect(func(value): virt.v_scroll = int(value))
 	node_toolbox.resized.connect(
 		func():
@@ -115,6 +107,11 @@ func _onresize() -> void:
 	virt.h_view = get_viewport().size.y
 
 
+func _refresh_thumbs() -> void:
+	thumbs.clear()
+	to_update = true
+
+
 func _update() -> void:
 	node_inner.custom_minimum_size = virt.size_table
 	node_pad.custom_minimum_size.y = virt.pad_top
@@ -127,6 +124,12 @@ func reset_full() -> void:
 			set_glyphs(false)
 		Mode.FINDER:
 			set_finder(node_subheader.text, false)
+	to_update = true
+
+
+func reload() -> void:
+	thumbs.clear()
+	reset_full()
 
 
 func set_range(a: int, b: int) -> void:

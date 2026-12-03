@@ -86,16 +86,8 @@ func _ready() -> void:
 				refresh.call_deferred()
 			_queue += char(gen.code)
 	)
-	StateVars.edit_refresh.connect(
-		func():
-			if window.visible:
-				_rebuild()
-	)
-	StateVars.settings_saved.connect(
-		func():
-			if window.visible:
-				_rebuild()
-	)
+	StateVars.glyphs_changed.connect(_rebuild_visible)
+	StateVars.settings_saved.connect(_rebuild_visible)
 	window.close_requested.connect(
 		func():
 			window.hide()
@@ -129,6 +121,11 @@ func refresh() -> void:
 	if _font and _font.load_str(_queue):
 		_apply_font()
 	_queue = ""
+
+
+func _rebuild_visible() -> void:
+	if window.visible:
+		_rebuild()
 
 
 func _rebuild() -> void:

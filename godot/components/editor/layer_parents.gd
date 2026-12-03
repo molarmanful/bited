@@ -32,7 +32,7 @@ func _ready() -> void:
 				var pos := btn.get_screen_transform() * btn.size + Vector2(8, -size.y)
 				popup(Rect2i(pos, size))
 			else:
-				close_requested.emit()
+				hide()
 	)
 
 	tree.item_activated.connect(_edit)

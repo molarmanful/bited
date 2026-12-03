@@ -130,7 +130,6 @@ func new_glyph(post := Callable()) -> void:
 	if post.is_valid():
 		post.call(gname)
 	table.reset_full()
-	table.to_update = true
 	StateVars.glyph_selected.emit(gname, -1)
 
 
@@ -172,7 +171,6 @@ func _rename_glyph() -> void:
 		table.grid.pattern.bitmap.data_name = gname
 	table.grid.refresh()
 	table.reset_full()
-	table.to_update = true
 
 
 func _finder(q: String) -> void:
@@ -183,75 +181,11 @@ func _finder(q: String) -> void:
 
 
 func _antgen(tbl: String) -> void:
-	if not (
-		(
-			StateVars
-			. db
-			. query(
-				(
-					"""-- sql
-					begin;
-
-					create table temp.src as
-					select r.row as key, f.name
-					from uc.{1}_in as r
-					left join font_{0} as f on f.code = r.code;
-
-					create table temp.gens as
-					with recursive
-						down(name) as (
-							select name from temp.src where name is not null
-							union
-							select l.child
-							from layers_{0} as l
-							join down on l.parent = down.name
-						)
-					select g.row, g.code, format('U+%04X', g.code) as name
-					from uc.{1} as g
-					where
-						(g.row & (g.row - 1))
-						and name not in down
-						and not exists (
-							select 1
-							from temp.src as s
-							where
-								s.name is null
-								and (s.key = 0 or ((g.row >> (s.key - 1)) & 1))
-						);
-
-					delete from layers_{0} where parent in (select name from temp.gens);
-
-					insert into layers_{0}(parent, ord, child)
-					select g.name, s.key, s.name
-					from temp.gens as g
-					join temp.src as s on s.key = 0 or ((g.row >> (s.key - 1)) & 1);
-
-					insert or replace into font_{0}(name, code)
-					select name, code from temp.gens
-					returning name;
-					"""
-					. format([StateVars.font.id, tbl])
-				)
-			)
-		)
-		and StateVars.db.query_result
-	):
-		StateVars.db.query("rollback;")
-		return
-
-	var names := StateVars.db.query_result.map(func(q): return q.name)
-	for gname in names:
-		StateVars.font.flatten(gname)
-	StateVars.font.flatten_parents(names)
-	StateVars.db.query("drop table temp.src; drop table temp.gens; commit;")
-
-	StateVars.font.table_refresh.emit()
-	StateVars.edit_refresh.emit()
+	if StateVars.font.antgen(tbl):
+		StateVars.glyphs_changed.emit()
 
 
 func _undo(redo := false) -> void:
 	StateVars.undo(redo)
-	StateVars.edit_refresh.emit()
-	table.thumbs.clear()
-	table.reset_full()
-	table.to_update = true
+	StateVars.glyphs_changed.emit()
+	table.reload()

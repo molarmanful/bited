@@ -1,26 +1,26 @@
 class_name Virt
 extends RefCounted
 
-signal refresh
+signal changed
 
 var length := 0:
 	set(n):
 		length = maxi(0, n)
-		refresh.emit()
+		changed.emit()
 var w_sizer := 0:
 	set(n):
 		w_sizer = n
-		refresh.emit()
+		changed.emit()
 var h_view := 0:
 	set(n):
 		h_view = n
-		refresh.emit()
+		changed.emit()
 var v_scroll := 0:
 	set(n):
 		var w := Vector2i(i0, i1)
 		v_scroll = n
 		if w != Vector2i(i0, i1):
-			refresh.emit()
+			changed.emit()
 
 var size_table: Vector2i:
 	get:
@@ -41,7 +41,7 @@ var pad_top: int:
 		return _row0 * _size_item_gap.y
 var _w_item: int:
 	get:
-		return StyleVars.thumb_size_cor
+		return StateVars.font.thumb_size_cor
 var _h_item: int:
 	get:
 		return 25 + _w_item

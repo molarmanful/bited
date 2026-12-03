@@ -12,7 +12,7 @@ var cells: BitGlyph:
 		bitmap.cells = c
 var _dim_grid: int:
 	get:
-		return StyleVars.grid_size_cor
+		return StateVars.font.grid_size_cor
 
 
 func _init(r: TextureRect) -> void:

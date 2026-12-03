@@ -64,8 +64,8 @@ func _refresh() -> void:
 
 
 func refresh_tex(gen: Dictionary) -> void:
-	if _table.thumb_bitmap.dim != StyleVars.thumb_size_pre:
-		_table.thumb_bitmap = Bitmap.new(StyleVars.thumb_size_pre)
+	if _table.thumb_bitmap.dim != StateVars.font.thumb_size_pre:
+		_table.thumb_bitmap = Bitmap.new(StateVars.font.thumb_size_pre)
 	var img := _table.thumb_bitmap.place(gen).to_image()
 	if data_name in _table.thumbs:
 		_table.thumbs[data_name].update(img)
@@ -75,7 +75,7 @@ func refresh_tex(gen: Dictionary) -> void:
 
 
 func _set_thumb() -> void:
-	var s := StyleVars.thumb_size
+	var s := StateVars.font.thumb_size
 	node_tex.custom_minimum_size = Vector2i(s, s)
 	node_tex.self_modulate = get_theme_color("fg")
 	if data_name in _table.thumbs:

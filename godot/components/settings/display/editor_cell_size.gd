@@ -6,4 +6,4 @@ func save() -> void:
 
 
 func load() -> void:
-	value = StyleVars.grid_px_size_cor
+	value = StateVars.font.grid_px_size_cor

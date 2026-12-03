@@ -19,8 +19,8 @@ func _ready() -> void:
 	_select(node_tabs.current_tab)
 
 	for child in get_tree().get_nodes_in_group("settings"):
-		if child.has_method("validate"):
-			child.f = func(ok: bool): btn_save.visible = ok
+		if child is LineVal:
+			child.validated.connect(btn_save.set_visible)
 
 	window.about_to_popup.connect(_load)
 	window.close_requested.connect(window.hide)

@@ -11,7 +11,7 @@ func _ready() -> void:
 
 
 func update():
-	var s := StyleVars.thumb_size_cor
+	var s := StateVars.font.thumb_size_cor
 	var sz := Vector2i(s, s)
 	if view.size == sz:
 		return

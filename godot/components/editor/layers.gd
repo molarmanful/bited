@@ -72,7 +72,7 @@ func _ready() -> void:
 				)
 				popup(Rect2i(pos, size))
 			else:
-				close_requested.emit()
+				hide()
 	)
 
 	btn_pick.toggled.connect(
@@ -467,7 +467,9 @@ func render_layer(
 ) -> void:
 	item.set_icon(
 		0,
-		ImageTexture.create_from_image(Bitmap.new(StyleVars.thumb_size_pre).place(icon).to_image())
+		ImageTexture.create_from_image(
+			Bitmap.new(StateVars.font.thumb_size_pre).place(icon).to_image()
+		)
 	)
 
 	item.set_icon_modulate(0, grid.get_theme_color("fg"))

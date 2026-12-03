@@ -13,13 +13,7 @@ func _ready() -> void:
 	hide()
 	btn_ok.hide()
 
-	input.text_changed.connect(
-		func(_new: String):
-			if input.check():
-				btn_ok.hide()
-			else:
-				btn_ok.show()
-	)
+	input.validated.connect(btn_ok.set_visible)
 	out.connect(func(_ok: bool): hide())
 	close_requested.connect(out.emit.bind(false))
 	btn_ok.pressed.connect(out.emit.bind(true))
@@ -28,7 +22,7 @@ func _ready() -> void:
 
 func prompt(text := "") -> bool:
 	input.text = text
-	input.text_changed.emit(text)
+	input.validate()
 	show()
 	input.grab_focus()
 	return await out

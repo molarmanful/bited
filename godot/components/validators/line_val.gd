@@ -1,7 +1,7 @@
 class_name LineVal
 extends LineFoc
 
-var f := func(_ok: bool): pass
+signal validated(ok: bool)
 
 
 func _ready() -> void:
@@ -27,10 +27,10 @@ func validate(new := text) -> String:
 	if err:
 		tooltip_text = err
 		theme_type_variation = "LineEditErr"
-		f.call(false)
+		validated.emit(false)
 		return err
 
 	tooltip_text = ""
 	theme_type_variation = ""
-	f.call(true)
+	validated.emit(true)
 	return ""

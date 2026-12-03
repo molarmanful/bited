@@ -38,10 +38,10 @@ signal refreshed
 
 var dim_grid: int:
 	get:
-		return StyleVars.grid_size_cor
+		return StateVars.font.grid_size_cor
 var w_cell: int:
 	get:
-		return StyleVars.grid_px_size_cor
+		return StateVars.font.grid_px_size_cor
 var w_grid: int:
 	get:
 		return dim_grid * w_cell
@@ -69,7 +69,7 @@ func _ready() -> void:
 
 	StateVars.settings_saved.connect(refresh.bind(true))
 	StateVars.glyph_selected.connect(_start_edit)
-	StateVars.edit_refresh.connect(refresh)
+	StateVars.glyphs_changed.connect(refresh)
 
 	theme_changed.connect(pattern.update_tex)
 

@@ -33,20 +33,7 @@ func save(over := true) -> void:
 
 
 func save_dwidth() -> void:
-	(
-		StateVars
-		. db
-		. query_with_named_bindings(
-			(
-				"""-- sql
-				update font_{0} set dwidth = :dwidth, is_abs = :is_abs where name = :name;
-				"""
-				. format([StateVars.font.id])
-			),
-			{dwidth = dwidth, is_abs = int(is_abs), name = data_name}
-		)
-	)
-	StateVars.font.glyph_saved.emit(to_gen())
+	StateVars.font.save_dwidth(to_gen())
 
 
 func load() -> Dictionary:

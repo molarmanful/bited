@@ -174,10 +174,8 @@ func delete() -> void:
 
 	StateVars.db.query("commit;")
 
-	StateVars.edit_refresh.emit()
-	table.thumbs.clear()
-	table.reset_full()
-	table.to_update = true
+	StateVars.glyphs_changed.emit()
+	table.reload()
 
 
 func copy() -> void:
@@ -482,10 +480,8 @@ func paste() -> void:
 	if not StateVars.db.query("drop table temp.sub; commit;"):
 		StateVars.db.query("rollback;")
 
-	StateVars.edit_refresh.emit()
-	table.thumbs.clear()
-	table.reset_full()
-	table.to_update = true
+	StateVars.glyphs_changed.emit()
+	table.reload()
 
 
 func _commit() -> void:

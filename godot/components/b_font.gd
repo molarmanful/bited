@@ -1,7 +1,7 @@
 class_name BFont
 extends BFontR
 
-signal table_refresh
+signal glyphs_saved
 signal glyph_saved(gen: Dictionary)
 
 const _BLENDS: Array[Variant.Operator] = [OP_BIT_OR, OP_SUBTRACT, OP_BIT_XOR, OP_BIT_AND]
@@ -16,6 +16,28 @@ var dwidth: int:
 var asc: int:
 	get:
 		return px_size - desc
+var thumb_px_size_cor: int:
+	get:
+		return maxi(1, thumb_px_size)
+var thumb_size_pre: int:
+	get:
+		return maxi(bb.x, bb.y) + 4
+var thumb_size: int:
+	get:
+		return thumb_size_pre * thumb_px_size_cor
+var thumb_size_cor: int:
+	get:
+		return maxi(32, thumb_size)
+var grid_size_min: int:
+	get:
+		var fb := fbbx()
+		return 4 + maxi(maxi(bb.x, bb.y), maxi(fb.dwidth, maxi(fb.bb_x, fb.bb_y)))
+var grid_size_cor: int:
+	get:
+		return maxi(grid_size_min, grid_size)
+var grid_px_size_cor: int:
+	get:
+		return maxi(4, grid_px_size)
 var _pt_size: int:
 	get:
 		return px_size * 72 / resolution.y * 10
@@ -351,7 +373,7 @@ func save_glyphs(gens: Array[Dictionary], over := true) -> void:
 		_insert_glyph(gen, over)
 	flatten_parents(gens.map(func(gen: Dictionary): return gen.name))
 	StateVars.db.query("commit;")
-	table_refresh.emit()
+	glyphs_saved.emit()
 
 
 func insert_layers(ls: Array[Dictionary]) -> void:
@@ -394,6 +416,23 @@ func save_glyph(gen: Dictionary, over := true) -> void:
 	flatten_parents([gen.name])
 
 
+func save_dwidth(gen: Dictionary) -> void:
+	(
+		StateVars
+		. db
+		. query_with_named_bindings(
+			(
+				"""-- sql
+				update font_{0} set dwidth = :dwidth, is_abs = :is_abs where name = :name;
+				"""
+				. format([id])
+			),
+			{dwidth = gen.dwidth, is_abs = int(gen.is_abs), name = gen.name}
+		)
+	)
+	glyph_saved.emit(gen)
+
+
 func _insert_glyph(gen: Dictionary, over := true) -> bool:
 	(
 		StateVars
@@ -415,7 +454,7 @@ func _insert_glyph(gen: Dictionary, over := true) -> bool:
 				values (:name, :code, :dwidth, :is_abs, :bb_x, :bb_y, :off_x, :off_y, :img)
 				returning name;
 				"""
-				. format(["replace" if over else "ignore", StateVars.font.id])
+				. format(["replace" if over else "ignore", id])
 			),
 			gen
 		)
@@ -507,6 +546,73 @@ func flatten(name: String) -> void:
 	glyph_saved.emit(StateVars.db.query_result[0])
 
 
+func antgen(tbl: String) -> bool:
+	if not (
+		(
+			StateVars
+			. db
+			. query(
+				(
+					"""-- sql
+					begin;
+
+					create table temp.src as
+					select r.row as key, f.name
+					from uc.{1}_in as r
+					left join font_{0} as f on f.code = r.code;
+
+					create table temp.gens as
+					with recursive
+						down(name) as (
+							select name from temp.src where name is not null
+							union
+							select l.child
+							from layers_{0} as l
+							join down on l.parent = down.name
+						)
+					select g.row, g.code, format('U+%04X', g.code) as name
+					from uc.{1} as g
+					where
+						(g.row & (g.row - 1))
+						and name not in down
+						and not exists (
+							select 1
+							from temp.src as s
+							where
+								s.name is null
+								and (s.key = 0 or ((g.row >> (s.key - 1)) & 1))
+						);
+
+					delete from layers_{0} where parent in (select name from temp.gens);
+
+					insert into layers_{0}(parent, ord, child)
+					select g.name, s.key, s.name
+					from temp.gens as g
+					join temp.src as s on s.key = 0 or ((g.row >> (s.key - 1)) & 1);
+
+					insert or replace into font_{0}(name, code)
+					select name, code from temp.gens
+					returning name;
+					"""
+					. format([id, tbl])
+				)
+			)
+		)
+		and StateVars.db.query_result
+	):
+		StateVars.db.query("rollback;")
+		return false
+
+	var names := StateVars.db.query_result.map(func(q): return q.name)
+	for gname in names:
+		flatten(gname)
+	flatten_parents(names)
+	StateVars.db.query("drop table temp.src; drop table temp.gens; commit;")
+
+	glyphs_saved.emit()
+	return true
+
+
 static func xform_rect(r: Rect2i, x: int) -> Rect2i:
 	if x & 4:
 		r = Rect2i(-r.end.y, -r.end.x, r.size.y, r.size.x)
@@ -584,9 +690,9 @@ func _to_dict() -> Dictionary:
 		copyright = copyright,
 		props = props,
 		table_width = table_width,
-		thumb_px_size = StyleVars.thumb_px_size_cor,
-		grid_size = StyleVars.grid_size_cor,
-		grid_px_size = StyleVars.grid_px_size_cor,
+		thumb_px_size = thumb_px_size_cor,
+		grid_size = grid_size_cor,
+		grid_px_size = grid_px_size_cor,
 	}
 
 

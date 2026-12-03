@@ -24,7 +24,7 @@ func _ready() -> void:
 			if on:
 				popup()
 			else:
-				close_requested.emit()
+				hide()
 	)
 	tree.item_activated.connect(_choose)
 

@@ -25,9 +25,9 @@ func _ready() -> void:
 	input.text_submitted.connect(
 		func(_q):
 			_timer_input.stop()
-			_timer_input.timeout.emit()
+			_query()
 	)
-	_timer_input.timeout.connect(func(): query.emit(input.text))
+	_timer_input.timeout.connect(_query)
 	close_requested.connect(hide)
 	btn_ok.pressed.connect(hide)
 
@@ -35,3 +35,7 @@ func _ready() -> void:
 func find() -> void:
 	show()
 	input.grab_focus()
+
+
+func _query() -> void:
+	query.emit(input.text)

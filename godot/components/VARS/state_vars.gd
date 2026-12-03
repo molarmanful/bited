@@ -2,7 +2,7 @@ extends Node
 
 signal settings_saved
 signal glyph_selected(data_name: String, data_code: int)
-signal edit_refresh
+signal glyphs_changed
 
 var font := BFont.new()
 var cfg := ConfigFile.new()

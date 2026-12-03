@@ -12,6 +12,7 @@ func _ready() -> void:
 	hide()
 
 	out.connect(func(_ok: bool): hide())
+	prop_val.validated.connect(btn_ok.set_visible)
 	close_requested.connect(out.emit.bind(false))
 	btn_ok.pressed.connect(_emit_ok)
 	btn_cancel.pressed.connect(out.emit.bind(false))
@@ -19,11 +20,6 @@ func _ready() -> void:
 
 func add(p: Dictionary) -> bool:
 	prop_val.props = p
-	prop_val.f = func(ok: bool):
-		if ok:
-			btn_ok.show()
-		else:
-			btn_ok.hide()
 	prop_val.text = ""
 	popup()
 	prop_val.grab_focus()

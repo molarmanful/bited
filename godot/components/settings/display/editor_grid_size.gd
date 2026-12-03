@@ -6,5 +6,5 @@ func save() -> void:
 
 
 func load() -> void:
-	min_value = StyleVars.grid_size_min
-	value = StyleVars.grid_size_cor
+	min_value = StateVars.font.grid_size_min
+	value = StateVars.font.grid_size_cor
