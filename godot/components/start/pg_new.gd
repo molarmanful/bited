@@ -21,7 +21,7 @@ func _ready() -> void:
 			hide()
 			pg_x.show()
 	)
-	input_id.text_changed.connect(_act_valid)
+	input_id.validated.connect(btn_start.set_visible)
 
 
 func begin() -> void:
@@ -32,13 +32,6 @@ func begin() -> void:
 func _focus() -> void:
 	show()
 	input_id.grab_focus()
-
-
-func _act_valid(_new := input_id.text) -> void:
-	if input_id.validate():
-		btn_start.hide()
-		return
-	btn_start.show()
 
 
 func _start() -> void:
