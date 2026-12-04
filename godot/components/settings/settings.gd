@@ -44,7 +44,7 @@ func _save() -> void:
 		child.save()
 
 	for prop in node_props.get_children():
-		prop._save()
+		prop.save()
 
 	for child in get_tree().get_nodes_in_group("post_reload"):
 		child.save()
@@ -103,7 +103,7 @@ func _refresh_props() -> void:
 	for k in _props:
 		var prop := node_props.get_child(i)
 		prop.key = k
-		prop._load()
+		prop.load()
 		i += 1
 
 
