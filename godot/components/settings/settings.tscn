@@ -1,32 +1,20 @@
-[gd_scene load_steps=34 format=3 uid="uid://csa3ukn3fcr2n"]
+[gd_scene format=3 uid="uid://csa3ukn3fcr2n"]
 
 [ext_resource type="Script" uid="uid://daimsacok3r2t" path="res://components/settings/settings.gd" id="1_f5q05"]
 [ext_resource type="Script" uid="uid://cylt6s7o5n88s" path="res://components/settings/font/id.gd" id="2_8xqh3"]
-[ext_resource type="Script" uid="uid://bmo4gn3mi2knu" path="res://components/settings/font/foundry.gd" id="3_iv5cu"]
 [ext_resource type="Script" uid="uid://bo21f5qtuit8p" path="res://components/settings/display/scale.gd" id="3_ocjq2"]
-[ext_resource type="Script" uid="uid://b858ttv3av50w" path="res://components/settings/display/table_width.gd" id="3_orxr2"]
-[ext_resource type="Script" uid="uid://bel8kco7pxyhh" path="res://components/settings/font/family.gd" id="4_3lktb"]
-[ext_resource type="Script" uid="uid://c3w0i32ng1fep" path="res://components/settings/display/table_px_size.gd" id="4_fdym7"]
 [ext_resource type="Script" uid="uid://dduy47mhvm5nj" path="res://components/settings/display/editor_grid_size.gd" id="4_nreqd"]
-[ext_resource type="Script" uid="uid://njkd2jww7u0i" path="res://components/settings/font/weight.gd" id="5_ey81o"]
 [ext_resource type="Script" uid="uid://drmnrnrsufa4q" path="res://components/settings/display/editor_cell_size.gd" id="5_gqxa1"]
-[ext_resource type="Script" uid="uid://ddvefc7wytibo" path="res://components/settings/font/slant.gd" id="6_2x7pt"]
-[ext_resource type="Script" uid="uid://cc8tn80u2qajj" path="res://components/settings/font/setwidth.gd" id="7_phs2n"]
-[ext_resource type="Script" uid="uid://bxo1anyphn0hb" path="res://components/settings/font/add_style.gd" id="8_iwt5s"]
-[ext_resource type="Script" uid="uid://bv4bg5jv0f8g0" path="res://components/settings/font/resolution.gd" id="10_ms5sx"]
-[ext_resource type="Script" uid="uid://c402yas8t48ng" path="res://components/settings/font/spacing.gd" id="11_x5ybt"]
-[ext_resource type="Script" uid="uid://c1o0ex7rdiele" path="res://components/settings/font/desc.gd" id="13_1akul"]
-[ext_resource type="Script" uid="uid://4x2gjbahttcs" path="res://components/settings/font/bb.gd" id="13_jg4tp"]
 [ext_resource type="Script" uid="uid://cn611mgup10ex" path="res://components/settings/font/asc.gd" id="15_18s1e"]
-[ext_resource type="Script" uid="uid://ci0u43bsjj8sj" path="res://components/settings/font/cap_h.gd" id="15_oq3fj"]
-[ext_resource type="Script" uid="uid://d2xgahf563x6p" path="res://components/settings/font/x_h.gd" id="16_26mdr"]
 [ext_resource type="Script" uid="uid://bbv3aret4sc5f" path="res://components/settings/font/save_path.gd" id="16_qrqxx"]
 [ext_resource type="Script" uid="uid://bk3bw55s18gb3" path="res://components/settings/win_over_warn.gd" id="17_4k0nd"]
 [ext_resource type="Script" uid="uid://cprcamasxg4uy" path="res://components/settings/display/theme.gd" id="17_j3ewv"]
-[ext_resource type="Script" uid="uid://bj4k70ax17xpx" path="res://components/spin_foc.gd" id="18_1hwvf"]
 [ext_resource type="Script" uid="uid://dwy0ils2xlwoh" path="res://components/settings/font/copyright.gd" id="18_bv3pj"]
 [ext_resource type="Script" uid="uid://73t7valxfig2" path="res://components/settings/win_add_prop.gd" id="19_efg64"]
 [ext_resource type="Script" uid="uid://dg10t8j7ujfva" path="res://components/validators/prop_val.gd" id="20_2pfww"]
+[ext_resource type="Script" uid="uid://cicxqqncp37mm" path="res://components/settings/field_int.gd" id="f_int"]
+[ext_resource type="Script" uid="uid://bnra1vjwmn002" path="res://components/settings/field_opt.gd" id="f_opt"]
+[ext_resource type="Script" uid="uid://bti41lxlienyn" path="res://components/settings/field_text.gd" id="f_text"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_lttd8"]
 action = &"bited_save"
@@ -46,7 +34,7 @@ action = &"bited_nvm"
 [sub_resource type="Shortcut" id="Shortcut_grdfa"]
 events = [SubResource("InputEventAction_xv605")]
 
-[node name="Settings" type="PanelContainer" node_paths=PackedStringArray("win_add_prop", "node_tabs", "node_props", "btn_add_prop", "btn_save", "btn_save_close", "btn_cancel")]
+[node name="Settings" type="PanelContainer" unique_id=1786677885 node_paths=PackedStringArray("win_add_prop", "node_tabs", "node_props", "btn_add_prop", "btn_save", "btn_save_close", "btn_cancel")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -61,17 +49,17 @@ btn_save = NodePath("VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/
 btn_save_close = NodePath("VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/save_close")
 btn_cancel = NodePath("VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/cancel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=619093917]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1598888989]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 
-[node name="TabBar" type="TabBar" parent="VBoxContainer/MarginContainer"]
+[node name="TabBar" type="TabBar" parent="VBoxContainer/MarginContainer" unique_id=1204109873]
 layout_mode = 2
 current_tab = 1
 tab_count = 3
@@ -79,15 +67,15 @@ tab_0/title = "DISPLAY"
 tab_1/title = "FONT"
 tab_2/title = "PROPERTIES"
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=682995786]
 layout_mode = 2
 theme_override_constants/separation = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1089008467]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ScrollContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ScrollContainer" unique_id=1630947061]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 16
@@ -95,42 +83,43 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="display" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" groups=["entry"]]
+[node name="display" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" unique_id=1322960257 groups=["entry"]]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display"]
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display" unique_id=828742907]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer" unique_id=1834781916]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer/HBoxContainer4"]
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer/HBoxContainer4" unique_id=398937505]
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_constants/line_spacing = 0
 text = "theme"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer/HBoxContainer4"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer/HBoxContainer4" unique_id=901359064]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="theme" type="OptionButton" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer" groups=["settings"]]
+[node name="theme" type="OptionButton" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer" unique_id=326783703 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("17_j3ewv")
 
-[node name="HBoxContainer9" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer"]
+[node name="HBoxContainer9" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer" unique_id=437441660]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer/HBoxContainer9"]
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer/HBoxContainer9" unique_id=1815197876]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Factor to scale everything by."
@@ -140,11 +129,11 @@ theme_override_constants/line_spacing = 0
 text = "display scale"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer/HBoxContainer9"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer/HBoxContainer9" unique_id=2029968735]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="scale" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer" groups=["settings"]]
+[node name="scale" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer" unique_id=113343864 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 min_value = 1.0
@@ -154,17 +143,17 @@ rounded = true
 suffix = "×"
 script = ExtResource("3_ocjq2")
 
-[node name="GridContainer2" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display"]
+[node name="GridContainer2" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display" unique_id=1559219421]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 
-[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2"]
+[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" unique_id=1972510223]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer8"]
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer8" unique_id=761188100]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Number of columns to fit into a table row.
@@ -181,25 +170,26 @@ theme_override_constants/line_spacing = 0
 text = "table columns"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer8"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer8" unique_id=834506407]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="table_columns" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" groups=["settings"]]
+[node name="table_columns" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" unique_id=1605318694 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 rounded = true
 allow_greater = true
 allow_lesser = true
 suffix = "cols"
-script = ExtResource("3_orxr2")
+script = ExtResource("f_int")
+prop = NodePath("table_width")
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2"]
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" unique_id=1384683500]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer5"]
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer5" unique_id=171007494]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Scale factor when displaying table glyphs.
@@ -211,11 +201,11 @@ theme_override_constants/line_spacing = 0
 text = "table cell scale"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer5"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer5" unique_id=1218147686]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="table_cell_scale" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" groups=["settings"]]
+[node name="table_cell_scale" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" unique_id=1136266978 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 min_value = 1.0
@@ -223,14 +213,15 @@ value = 1.0
 rounded = true
 allow_greater = true
 suffix = "px"
-script = ExtResource("4_fdym7")
+script = ExtResource("f_int")
+prop = NodePath("thumb_px_size")
 
-[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2"]
+[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" unique_id=455040950]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer7"]
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer7" unique_id=543840691]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Number of cells to display in the editor grid's width.
@@ -242,11 +233,11 @@ theme_override_constants/line_spacing = 0
 text = "editor grid size"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer7"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer7" unique_id=1981683529]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="editor_grid_size" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" groups=["post_reload", "settings"]]
+[node name="editor_grid_size" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" unique_id=1951407807 groups=["post_reload", "settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 rounded = true
@@ -254,12 +245,12 @@ allow_greater = true
 suffix = "cells"
 script = ExtResource("4_nreqd")
 
-[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2"]
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" unique_id=1721374849]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer6"]
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer6" unique_id=1709483186]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Size of an individual cell in the editor grid.
@@ -271,11 +262,11 @@ theme_override_constants/line_spacing = 0
 text = "editor cell size"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer6"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2/HBoxContainer6" unique_id=1210072504]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="editor_cell_size" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" groups=["settings"]]
+[node name="editor_cell_size" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/display/GridContainer2" unique_id=1368734732 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 min_value = 4.0
@@ -285,26 +276,25 @@ allow_greater = true
 suffix = "px"
 script = ExtResource("5_gqxa1")
 
-[node name="font" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" groups=["entry"]]
-visible = false
+[node name="font" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" unique_id=247133914 groups=["entry"]]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font" unique_id=460410480]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="GridContainer3" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer"]
+[node name="GridContainer3" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer" unique_id=1852943682]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3" unique_id=1916153637]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label3" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/HBoxContainer2"]
+[node name="Label3" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/HBoxContainer2" unique_id=1074690273]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Unique identifier that references this font in bited's database.
@@ -316,11 +306,11 @@ theme_override_constants/line_spacing = 0
 text = "font id"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/HBoxContainer2"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/HBoxContainer2" unique_id=2077301169]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="id" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3" node_paths=PackedStringArray("win_over_warn") groups=["settings"]]
+[node name="id" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3" unique_id=226622412 node_paths=PackedStringArray("win_over_warn") groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "id..."
@@ -328,12 +318,12 @@ select_all_on_focus = true
 script = ExtResource("2_8xqh3")
 win_over_warn = NodePath("../../../../../../../OverWarn")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3" unique_id=187990339]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/HBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/HBoxContainer" unique_id=1990295834]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Path to a BDF file that this font can save to or load from.
@@ -345,15 +335,15 @@ theme_override_constants/line_spacing = 0
 text = "linked bdf"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/HBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/HBoxContainer" unique_id=369480056]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="save_path" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3"]
+[node name="save_path" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3" unique_id=300474944]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="path" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/save_path" node_paths=PackedStringArray("btn", "dialog_file") groups=["settings"]]
+[node name="path" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/save_path" unique_id=670518882 node_paths=PackedStringArray("btn", "dialog_file") groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "path..."
@@ -363,24 +353,24 @@ script = ExtResource("16_qrqxx")
 btn = NodePath("../btn_path")
 dialog_file = NodePath("../../../../../../../../FileDialog")
 
-[node name="btn_path" type="Button" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/save_path"]
+[node name="btn_path" type="Button" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer3/save_path" unique_id=705819675]
 layout_mode = 2
 tooltip_text = "browse..."
 mouse_default_cursor_shape = 2
 theme_type_variation = &"Op"
 text = "🗎"
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer"]
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer" unique_id=1620820228]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=2080609337]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label4" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer2"]
+[node name="Label4" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer2" unique_id=644710189]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Name of the type foundry or organization that made the font.
@@ -392,23 +382,24 @@ theme_override_constants/line_spacing = 0
 text = "foundry name"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer2"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer2" unique_id=280005102]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="foundry" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" groups=["settings"]]
+[node name="foundry" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=359834731 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "foundry..."
 select_all_on_focus = true
-script = ExtResource("3_iv5cu")
+script = ExtResource("f_text")
+prop = NodePath("foundry")
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1882254126]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label2" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer3"]
+[node name="Label2" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer3" unique_id=788199149]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Name of the typeface that this font belongs to.
@@ -421,23 +412,24 @@ theme_override_constants/line_spacing = 0
 text = "family name"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer3"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer3" unique_id=1416016826]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="family" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" groups=["settings"]]
+[node name="family" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=152550891 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "family..."
 select_all_on_focus = true
-script = ExtResource("4_3lktb")
+script = ExtResource("f_text")
+prop = NodePath("family")
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1330398170]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label2" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer4"]
+[node name="Label2" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer4" unique_id=1247784112]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Name of this font's variation.
@@ -449,23 +441,24 @@ theme_override_constants/line_spacing = 0
 text = "weight name"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer4"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer4" unique_id=275165043]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="weight" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" groups=["settings"]]
+[node name="weight" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1622110812 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "weight..."
 select_all_on_focus = true
-script = ExtResource("5_ey81o")
+script = ExtResource("f_text")
+prop = NodePath("weight")
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1555455232]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label5" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer5"]
+[node name="Label5" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer5" unique_id=908480355]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Code indicating the posture of the font.
@@ -481,11 +474,11 @@ theme_override_constants/line_spacing = 0
 text = "slant"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer5"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer5" unique_id=1995629650]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="slant" type="OptionButton" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" groups=["settings"]]
+[node name="slant" type="OptionButton" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=577728834 groups=["settings"]]
 layout_mode = 2
 selected = 0
 item_count = 5
@@ -499,14 +492,16 @@ popup/item_3/text = "RI (Reverse Italic)"
 popup/item_3/id = 3
 popup/item_4/text = "RO (Reverse Oblique)"
 popup/item_4/id = 4
-script = ExtResource("6_2x7pt")
+script = ExtResource("f_opt")
+prop = NodePath("slant")
+opts = PackedStringArray("R", "I", "O", "RI", "RO")
 
-[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1459161405]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label6" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer6"]
+[node name="Label6" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer6" unique_id=1392857834]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Name of this font's typographic proportional width.
@@ -518,23 +513,24 @@ theme_override_constants/line_spacing = 0
 text = "setwidth name"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer6"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer6" unique_id=1129032310]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="setwidth" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" groups=["settings"]]
+[node name="setwidth" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=164835665 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "setwidth..."
 select_all_on_focus = true
-script = ExtResource("7_phs2n")
+script = ExtResource("f_text")
+prop = NodePath("setwidth")
 
-[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=381659985]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label7" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer7"]
+[node name="Label7" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer7" unique_id=1674026310]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Extra typographic style information to distinguish this font from others in the
@@ -547,23 +543,24 @@ theme_override_constants/line_spacing = 0
 text = "add style name"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer7"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer7" unique_id=945264498]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="add_style" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" groups=["settings"]]
+[node name="add_style" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1527637869 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "add style..."
 select_all_on_focus = true
-script = ExtResource("8_iwt5s")
+script = ExtResource("f_text")
+prop = NodePath("add_style")
 
-[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1200037077]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label10" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer8"]
+[node name="Label10" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer8" unique_id=216801574]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Horizontal and vertical resolution that the font was designed for, measured in
@@ -579,17 +576,14 @@ theme_override_constants/line_spacing = 0
 text = "resolution"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer8"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer8" unique_id=1797612700]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="resolution" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" node_paths=PackedStringArray("spin_x", "spin_y") groups=["settings"]]
+[node name="resolution" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1286280035]
 layout_mode = 2
-script = ExtResource("10_ms5sx")
-spin_x = NodePath("resolution_x")
-spin_y = NodePath("resolution_y")
 
-[node name="resolution_x" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/resolution"]
+[node name="resolution_x" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/resolution" unique_id=1345875900 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 min_value = 1.0
@@ -599,9 +593,10 @@ allow_greater = true
 prefix = "x:"
 suffix = "dpi"
 select_all_on_focus = true
-script = ExtResource("18_1hwvf")
+script = ExtResource("f_int")
+prop = NodePath("resolution:x")
 
-[node name="resolution_y" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/resolution"]
+[node name="resolution_y" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/resolution" unique_id=1545023948 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 min_value = 1.0
@@ -611,14 +606,15 @@ allow_greater = true
 prefix = "y:"
 suffix = "dpi"
 select_all_on_focus = true
-script = ExtResource("18_1hwvf")
+script = ExtResource("f_int")
+prop = NodePath("resolution:y")
 
-[node name="HBoxContainer9" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer9" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=917591053]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label11" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer9"]
+[node name="Label11" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer9" unique_id=2101993350]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Code indicating width relationship between glyphs.
@@ -638,11 +634,11 @@ theme_override_constants/line_spacing = 0
 text = "spacing"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer9"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer9" unique_id=507563548]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="spacing" type="OptionButton" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" groups=["settings"]]
+[node name="spacing" type="OptionButton" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=727814488 groups=["settings"]]
 layout_mode = 2
 selected = 0
 item_count = 3
@@ -652,14 +648,16 @@ popup/item_1/text = "P (Proportional)"
 popup/item_1/id = 1
 popup/item_2/text = "C (Character Cell)"
 popup/item_2/id = 2
-script = ExtResource("11_x5ybt")
+script = ExtResource("f_opt")
+prop = NodePath("spacing")
+opts = PackedStringArray("M", "P", "C")
 
-[node name="HBoxContainer10" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer"]
+[node name="HBoxContainer10" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=333317521]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label11" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer10"]
+[node name="Label11" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer10" unique_id=1993543215]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Font copyright information."
@@ -669,28 +667,28 @@ theme_override_constants/line_spacing = 0
 text = "copyright"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer10"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer/HBoxContainer10" unique_id=506748954]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="copyright" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" groups=["settings"]]
+[node name="copyright" type="LineEdit" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer" unique_id=1300809209 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "info..."
 select_all_on_focus = true
 script = ExtResource("18_bv3pj")
 
-[node name="GridContainer2" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer"]
+[node name="GridContainer2" type="GridContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer" unique_id=715170251]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=1986230196]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label3" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer"]
+[node name="Label3" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer" unique_id=1806730020]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "The font's default character cell width and height. Height determines font
@@ -706,41 +704,40 @@ theme_override_constants/line_spacing = 0
 text = "default dimensions"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer" unique_id=72622227]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="bb" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" node_paths=PackedStringArray("spin_bb_x", "spin_bb_y") groups=["settings"]]
+[node name="bb" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=597763059]
 layout_mode = 2
 size_flags_horizontal = 3
-script = ExtResource("13_jg4tp")
-spin_bb_x = NodePath("bb_x")
-spin_bb_y = NodePath("bb_y")
 
-[node name="bb_x" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/bb"]
+[node name="bb_x" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/bb" unique_id=1561982212 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 rounded = true
 allow_greater = true
 prefix = "w:"
 select_all_on_focus = true
-script = ExtResource("18_1hwvf")
+script = ExtResource("f_int")
+prop = NodePath("bb:x")
 
-[node name="bb_y" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/bb"]
+[node name="bb_y" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/bb" unique_id=1947067776 groups=["settings"]]
 layout_mode = 2
 size_flags_horizontal = 3
 rounded = true
 allow_greater = true
 prefix = "h:"
 select_all_on_focus = true
-script = ExtResource("18_1hwvf")
+script = ExtResource("f_int")
+prop = NodePath("bb:y")
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2"]
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=1752506579]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label4" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer5"]
+[node name="Label4" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer5" unique_id=166150963]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Font-wide offset above the baseline.
@@ -752,11 +749,11 @@ theme_override_constants/line_spacing = 0
 text = "ascent"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer5"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer5" unique_id=765119985]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="asc" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" node_paths=PackedStringArray("desc", "bb_y") groups=["settings"]]
+[node name="asc" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=970752952 node_paths=PackedStringArray("desc", "bb_y") groups=["settings"]]
 layout_mode = 2
 allow_greater = true
 allow_lesser = true
@@ -765,12 +762,12 @@ script = ExtResource("15_18s1e")
 desc = NodePath("../desc")
 bb_y = NodePath("../bb/bb_y")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=1867283587]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label4" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer2"]
+[node name="Label4" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer2" unique_id=708928278]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Font-wide offset below the baseline.
@@ -782,22 +779,23 @@ theme_override_constants/line_spacing = 0
 text = "descent"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer2"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer2" unique_id=1327538801]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="desc" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" groups=["settings"]]
+[node name="desc" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=1571971330 groups=["settings"]]
 layout_mode = 2
 allow_greater = true
 select_all_on_focus = true
-script = ExtResource("13_1akul")
+script = ExtResource("f_int")
+prop = NodePath("desc")
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=31053074]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label12" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer3"]
+[node name="Label12" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer3" unique_id=862660103]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Normal height above the baseline of capital letters in the font."
@@ -807,22 +805,23 @@ theme_override_constants/line_spacing = 0
 text = "cap height"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer3"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer3" unique_id=133671505]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="cap_h" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" groups=["settings"]]
+[node name="cap_h" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=1894081973 groups=["settings"]]
 layout_mode = 2
 allow_greater = true
 select_all_on_focus = true
-script = ExtResource("15_oq3fj")
+script = ExtResource("f_int")
+prop = NodePath("cap_h")
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=910833816]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Label13" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer4"]
+[node name="Label13" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer4" unique_id=1349313331]
 layout_mode = 2
 size_flags_vertical = 1
 tooltip_text = "Normal height above the baseline of lowercase letters in the font."
@@ -832,64 +831,65 @@ theme_override_constants/line_spacing = 0
 text = "x-height"
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer4"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2/HBoxContainer4" unique_id=1161165851]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="x_h" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" groups=["settings"]]
+[node name="x_h" type="SpinBox" parent="VBoxContainer/ScrollContainer/MarginContainer/font/VBoxContainer/GridContainer2" unique_id=1728949931 groups=["settings"]]
 layout_mode = 2
 allow_greater = true
 select_all_on_focus = true
-script = ExtResource("16_26mdr")
+script = ExtResource("f_int")
+prop = NodePath("x_h")
 
-[node name="props" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" groups=["entry"]]
+[node name="props" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" unique_id=3333516 groups=["entry"]]
 visible = false
 layout_mode = 2
 
-[node name="Props" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/props"]
+[node name="Props" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/props" unique_id=587740931]
 layout_mode = 2
 
-[node name="add_prop" type="Button" parent="VBoxContainer/ScrollContainer/MarginContainer/props"]
+[node name="add_prop" type="Button" parent="VBoxContainer/ScrollContainer/MarginContainer/props" unique_id=2138283174]
 layout_mode = 2
 tooltip_text = "add property"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"Op"
 text = "+"
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1609020920]
 layout_mode = 2
 theme_type_variation = &"BorderT"
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer" unique_id=1162387824]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer" unique_id=1393325541]
 layout_mode = 2
 alignment = 2
 
-[node name="save" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="save" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=308060826]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_wpsyo")
 text = "save"
 
-[node name="save_close" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="save_close" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1609448225]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_gm1e3")
 text = "save & close"
 
-[node name="cancel" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="cancel" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=382962606]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_grdfa")
 text = "cancel"
 
-[node name="FileDialog" type="FileDialog" parent="."]
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1129868483]
 auto_translate_mode = 1
 title = "Choose a File"
 size = Vector2i(308, 147)
@@ -897,7 +897,7 @@ access = 2
 filters = PackedStringArray("*.bdf;BDF Font", "*;All Files")
 use_native_dialog = true
 
-[node name="OverWarn" type="Window" parent="." node_paths=PackedStringArray("btn_ok", "btn_nvm", "label")]
+[node name="OverWarn" type="Window" parent="." unique_id=1931813896 node_paths=PackedStringArray("btn_ok", "btn_nvm", "label")]
 gui_embed_subwindows = true
 title = "db font overwrite warning"
 initial_position = 2
@@ -910,7 +910,7 @@ btn_ok = NodePath("PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxConta
 btn_nvm = NodePath("PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer/nvm")
 label = NodePath("PanelContainer/VBoxContainer/Body/Label")
 
-[node name="PanelContainer" type="PanelContainer" parent="OverWarn"]
+[node name="PanelContainer" type="PanelContainer" parent="OverWarn" unique_id=286995108]
 custom_minimum_size = Vector2(300, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -918,11 +918,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="OverWarn/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="OverWarn/PanelContainer" unique_id=1324774941]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Body" type="MarginContainer" parent="OverWarn/PanelContainer/VBoxContainer"]
+[node name="Body" type="MarginContainer" parent="OverWarn/PanelContainer/VBoxContainer" unique_id=835073919]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -931,42 +931,42 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Label" type="Label" parent="OverWarn/PanelContainer/VBoxContainer/Body"]
+[node name="Label" type="Label" parent="OverWarn/PanelContainer/VBoxContainer/Body" unique_id=1907144713]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/line_spacing = 0
 autowrap_mode = 3
 
-[node name="Footer" type="PanelContainer" parent="OverWarn/PanelContainer/VBoxContainer"]
+[node name="Footer" type="PanelContainer" parent="OverWarn/PanelContainer/VBoxContainer" unique_id=1787399793]
 layout_mode = 2
 theme_type_variation = &"BorderT"
 
-[node name="MarginContainer" type="MarginContainer" parent="OverWarn/PanelContainer/VBoxContainer/Footer"]
+[node name="MarginContainer" type="MarginContainer" parent="OverWarn/PanelContainer/VBoxContainer/Footer" unique_id=128733588]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="OverWarn/PanelContainer/VBoxContainer/Footer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="OverWarn/PanelContainer/VBoxContainer/Footer/MarginContainer" unique_id=1394450211]
 layout_mode = 2
 alignment = 2
 
-[node name="ok" type="Button" parent="OverWarn/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer"]
+[node name="ok" type="Button" parent="OverWarn/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer" unique_id=422512458]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_type_variation = &"ButtonDanger"
 shortcut = SubResource("Shortcut_gm1e3")
 text = "overwrite"
 
-[node name="nvm" type="Button" parent="OverWarn/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer"]
+[node name="nvm" type="Button" parent="OverWarn/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer" unique_id=597051758]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_grdfa")
 text = "keep existing"
 
-[node name="AddProp" type="Window" parent="." node_paths=PackedStringArray("prop_val", "btn_ok", "btn_cancel")]
+[node name="AddProp" type="Window" parent="." unique_id=1416802435 node_paths=PackedStringArray("prop_val", "btn_ok", "btn_cancel")]
 auto_translate_mode = 1
 gui_embed_subwindows = true
 title = "add property"
@@ -980,7 +980,7 @@ prop_val = NodePath("PanelContainer/VBoxContainer/Body/HBoxContainer/key")
 btn_ok = NodePath("PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer/ok")
 btn_cancel = NodePath("PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer/cancel")
 
-[node name="PanelContainer" type="PanelContainer" parent="AddProp"]
+[node name="PanelContainer" type="PanelContainer" parent="AddProp" unique_id=1038946622]
 custom_minimum_size = Vector2(300, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -988,11 +988,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="AddProp/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="AddProp/PanelContainer" unique_id=296910306]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Body" type="MarginContainer" parent="AddProp/PanelContainer/VBoxContainer"]
+[node name="Body" type="MarginContainer" parent="AddProp/PanelContainer/VBoxContainer" unique_id=275898446]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -1001,46 +1001,46 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="AddProp/PanelContainer/VBoxContainer/Body"]
+[node name="HBoxContainer" type="HBoxContainer" parent="AddProp/PanelContainer/VBoxContainer/Body" unique_id=457651263]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Label" type="Label" parent="AddProp/PanelContainer/VBoxContainer/Body/HBoxContainer"]
+[node name="Label" type="Label" parent="AddProp/PanelContainer/VBoxContainer/Body/HBoxContainer" unique_id=1048960405]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/line_spacing = 0
 text = "property name"
 vertical_alignment = 1
 
-[node name="key" type="LineEdit" parent="AddProp/PanelContainer/VBoxContainer/Body/HBoxContainer"]
+[node name="key" type="LineEdit" parent="AddProp/PanelContainer/VBoxContainer/Body/HBoxContainer" unique_id=157817534]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "name..."
 select_all_on_focus = true
 script = ExtResource("20_2pfww")
 
-[node name="Footer" type="PanelContainer" parent="AddProp/PanelContainer/VBoxContainer"]
+[node name="Footer" type="PanelContainer" parent="AddProp/PanelContainer/VBoxContainer" unique_id=945710611]
 layout_mode = 2
 theme_type_variation = &"BorderT"
 
-[node name="MarginContainer" type="MarginContainer" parent="AddProp/PanelContainer/VBoxContainer/Footer"]
+[node name="MarginContainer" type="MarginContainer" parent="AddProp/PanelContainer/VBoxContainer/Footer" unique_id=1026621642]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="AddProp/PanelContainer/VBoxContainer/Footer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="AddProp/PanelContainer/VBoxContainer/Footer/MarginContainer" unique_id=405175574]
 layout_mode = 2
 alignment = 2
 
-[node name="ok" type="Button" parent="AddProp/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer"]
+[node name="ok" type="Button" parent="AddProp/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer" unique_id=1220457302]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_gm1e3")
 text = "add"
 
-[node name="cancel" type="Button" parent="AddProp/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer"]
+[node name="cancel" type="Button" parent="AddProp/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer" unique_id=1423079008]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 shortcut = SubResource("Shortcut_grdfa")
