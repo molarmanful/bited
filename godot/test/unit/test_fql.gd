@@ -17,6 +17,8 @@ func before() -> void:
 
 			create table font_fql(name text primary key, code int not null);
 
+			create table layers_fql(parent text not null, child text not null);
+
 			create table temp.tbl(
 				row int primary key,
 				name text not null unique,
@@ -25,6 +27,14 @@ func before() -> void:
 
 			insert into font_fql
 			values ('U+0041', 65), ('.xyz', -1), ('a_b', -1), ('axb', -1);
+
+			insert into layers_fql
+			values
+				('U+0041', '.xyz'),
+				('.xyz', 'a_b'),
+				('a_b', 'axb'),
+				('U+0042', 'U+0043'),
+				('U+0043', 'U+0042');
 			"""
 		)
 	)
@@ -68,6 +78,16 @@ func test_query(
 		[":glyph latin", ["U+0041"]],
 		[":name .xyz", [".xyz"]],
 		[":name a\\_b", ["a_b"]],
+		[":parent U+0041", [".xyz"]],
+		[":parent; xyz", []],
+		[":ancestor U+0041", [".xyz", "a_b", "axb"]],
+		[":ancestor; xyz", []],
+		[":ancestor U+0042", ["U+0042", "U+0043"]],
+		[":child axb", ["a_b"]],
+		[":child; xb", []],
+		[":descendant axb", [".xyz", "a_b", "U+0041"]],
+		[":descendant; xb", []],
+		[":descendant U+0043", ["U+0042", "U+0043"]],
 		["paragraph & separator", ["U+10FB", "U+1368", "U+2029"]],
 		[":cat zl | :cat zp", ["U+2028", "U+2029"]],
 		["(:cat zl) | :cat zp", ["U+2028", "U+2029"]],
