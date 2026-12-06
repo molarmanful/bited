@@ -33,7 +33,10 @@ SQLite statement.
 ```mermaid
 railroad-ebnf-beta
 query = { keyword? primitive* | ':glyph' | op };
-keyword = ':;' | ':u' | ':cat' | ':cat;' | ':block' | ':block;' | ':page' | ':page;' | ':name' | ':name;';
+keyword =
+':;' | ':u' | ':cat' | ':cat;' | ':block' | ':block;' | ':page' | ':page;' | ':name' | ':name;' |
+':parent' | ':parent;' | ':ancestor' | ':ancestor;' | ':child' | ':child;' | ':descendant' | ':descendant;'
+;
 primitive = phrase | string;
 op = '&' | '|' | '!' | '(' | ')';
 ```
@@ -121,6 +124,22 @@ Filters any characters that appear in the font.
 Filters any characters with matching names. Has a SQL-LIKE variant.
 
 **Example**: `:name U+00A_`, `:name .notdef`
+
+### `:parent`, `:ancestor`
+
+Filters any characters whose layer parents match the specified name. `:ancestor`
+is the recursive version (i.e. parent, parent of parent, etc.). Has a SQL-LIKE
+variant.
+
+**Example**: `:parent U+00A_`, `:ancestor .notdef`
+
+### `:child`, `:descendant`
+
+Filters any characters whose layers match the specified name. `:descendant` is
+the recursive version (i.e. child, child of child, etc.). Has a SQL-LIKE
+variant.
+
+**Example**: `:child U+00A_`, `:descendant .notdef`
 
 ### `&` `|` `!`
 

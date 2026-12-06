@@ -1,7 +1,27 @@
 class_name FinderCompiler
 extends RefCounted
 
-enum Mode { X, Q, U, CAT, CAT_Q, PAGE, PAGE_Q, BLOCK, BLOCK_Q, NAME, NAME_Q }
+enum Mode {
+	X,
+	Q,
+	U,
+	CAT,
+	CAT_Q,
+	PAGE,
+	PAGE_Q,
+	BLOCK,
+	BLOCK_Q,
+	NAME,
+	NAME_Q,
+	PARENT,
+	PARENT_Q,
+	ANCESTOR,
+	ANCESTOR_Q,
+	CHILD,
+	CHILD_Q,
+	DESCENDANT,
+	DESCENDANT_Q,
+}
 
 
 class Op:
@@ -16,6 +36,14 @@ class Op:
 	const GLYPH = ":glyph"
 	const NAME = ":name"
 	const NAME_Q = ":name;"
+	const PARENT = ":parent"
+	const PARENT_Q = ":parent;"
+	const ANCESTOR = ":ancestor"
+	const ANCESTOR_Q = ":ancestor;"
+	const CHILD = ":child"
+	const CHILD_Q = ":child;"
+	const DESCENDANT = ":descendant"
+	const DESCENDANT_Q = ":descendant;"
 	const AND = "&"
 	const OR = "|"
 	const NOT = "!"
@@ -113,6 +141,30 @@ func _parse() -> void:
 			Op.NAME_Q:
 				_next()
 				_mode = Mode.NAME_Q
+			Op.CHILD:
+				_next()
+				_mode = Mode.CHILD
+			Op.CHILD_Q:
+				_next()
+				_mode = Mode.CHILD_Q
+			Op.DESCENDANT:
+				_next()
+				_mode = Mode.DESCENDANT
+			Op.DESCENDANT_Q:
+				_next()
+				_mode = Mode.DESCENDANT_Q
+			Op.PARENT:
+				_next()
+				_mode = Mode.PARENT
+			Op.PARENT_Q:
+				_next()
+				_mode = Mode.PARENT_Q
+			Op.ANCESTOR:
+				_next()
+				_mode = Mode.ANCESTOR
+			Op.ANCESTOR_Q:
+				_next()
+				_mode = Mode.ANCESTOR_Q
 			Op.AND:
 				_next()
 				_sep = Sep.AND
@@ -162,6 +214,22 @@ func _next() -> void:
 			_build_name()
 		Mode.NAME_Q:
 			_build_name(true)
+		Mode.PARENT:
+			_build_parent()
+		Mode.PARENT_Q:
+			_build_parent(true)
+		Mode.ANCESTOR:
+			_build_ancestor()
+		Mode.ANCESTOR_Q:
+			_build_ancestor(true)
+		Mode.CHILD:
+			_build_child()
+		Mode.CHILD_Q:
+			_build_child(true)
+		Mode.DESCENDANT:
+			_build_descendant()
+		Mode.DESCENDANT_Q:
+			_build_descendant(true)
 		_:
 			_build_x()
 
@@ -241,6 +309,88 @@ func _build_name(r := false) -> void:
 			_binds.append(("%s" if r else "%%%s%%") % tk)
 	if xs:
 		_push_qs("({0})".format([Sep.OR.join(xs)]))
+
+
+func _build_parent(r := false) -> void:
+	var xs: PackedStringArray
+	for tk in _args:
+		if tk:
+			xs.append(r"parent like ? escape '\'")
+			_binds.append(("%s" if r else "%%%s%%") % tk)
+	if xs:
+		_push_qs(
+			"g in (select child from layers_{0} where {1})".format(
+				[StateVars.font.id, Sep.OR.join(xs)]
+			)
+		)
+
+
+func _build_ancestor(r := false) -> void:
+	var xs: PackedStringArray
+	for tk in _args:
+		if tk:
+			xs.append(r"parent like ? escape '\'")
+			_binds.append(("%s" if r else "%%%s%%") % tk)
+	if xs:
+		_push_qs(
+			(
+				"""
+				g in (
+					with recursive
+						down(name) as (
+							select child from layers_{0} where {1}
+							union
+							select l.child
+							from layers_{0} as l
+							join down on l.parent = down.name
+						)
+					select name from down
+				)
+				"""
+				. format([StateVars.font.id, Sep.OR.join(xs)])
+			)
+		)
+
+
+func _build_child(r := false) -> void:
+	var xs: PackedStringArray
+	for tk in _args:
+		if tk:
+			xs.append(r"child like ? escape '\'")
+			_binds.append(("%s" if r else "%%%s%%") % tk)
+	if xs:
+		_push_qs(
+			"g in (select parent from layers_{0} where {1})".format(
+				[StateVars.font.id, Sep.OR.join(xs)]
+			)
+		)
+
+
+func _build_descendant(r := false) -> void:
+	var xs: PackedStringArray
+	for tk in _args:
+		if tk:
+			xs.append(r"child like ? escape '\'")
+			_binds.append(("%s" if r else "%%%s%%") % tk)
+	if xs:
+		_push_qs(
+			(
+				"""
+				g in (
+					with recursive
+						up(name) as (
+							select parent from layers_{0} where {1}
+							union
+							select l.parent
+							from layers_{0} as l
+							join up on l.child = up.name
+						)
+					select name from up
+				)
+				"""
+				. format([StateVars.font.id, Sep.OR.join(xs)])
+			)
+		)
 
 
 func _build_x(r := false) -> void:

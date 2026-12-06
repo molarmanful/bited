@@ -15,3 +15,9 @@ You can replace this with e.g. `cyrillic` or `greek` to get those chars instead.
 ```
 "apl " | :page dyalog omnibar bqn uiua
 ```
+
+## Named Glyphs in Font
+
+```
+!:name U+
+```
