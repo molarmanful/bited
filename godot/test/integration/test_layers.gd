@@ -65,6 +65,15 @@ func test_swap_preset() -> void:
 	assert_array(app.layers()).is_equal(["U+00B4", "U+0061"])
 
 
+func test_nested_preset() -> void:
+	var app := TestApp.launch(self)
+	await app.import_bdf()
+	await app.show_charset("Latin Extended-B")
+	await app.open_glyph("U+01D6")
+	await app.apply_preset("#2")
+	assert_array(app.layers()).is_equal(["U+0304", "U+0308", "U+0075"])
+
+
 func _row(app: TestApp) -> Array:
 	var item: TreeItem = app.child("Layers").tree.get_root().get_child(0)
 	return [item.get_text(0), item.get_icon(0).get_image().get_data(), item.get_button(0, 0)]

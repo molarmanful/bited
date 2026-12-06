@@ -47,54 +47,76 @@ func _refresh() -> void:
 						from layers_{0} as l
 						join up on l.child = up.name
 					),
-					base as (
-						select variant, ord, child, xform, blend from uc.comps where parent = :code
-						union all
-						select -1, 0, :code, 0, 0
+					parts as (
+						select
+							c.*,
+							n.ord is null as last,
+							not exists (
+								select 1
+								from uc.comps
+								where
+									(parent, variant) = (c.parent, c.variant)
+									and (xform or blend)
+							) as plain
+						from uc.comps as c
+						left join uc.comps as n
+							on (n.parent, n.variant, n.ord) = (c.parent, c.variant, c.ord + 1)
 					),
-					opts as (
-						select variant, ord, child, xform, 0 as sx, blend, 0 as cost
-						from base
+					tree(id, parent, depth, first, next, child, xform, blend) as (
+						select '', null, 0, 0, null, :code, 0, 0
+						union all
+						select
+							t.id || format('/%d.%d', p.variant, p.ord),
+							t.id,
+							t.depth + 1,
+							p.ord = 0,
+							iif(p.last, t.next, t.id || format('/%d.%d', p.variant, p.ord + 1)),
+							p.child,
+							p.xform,
+							max(t.blend, p.blend)
+						from tree as t
+						join parts as p on p.parent = t.child
 						where
-							variant >= 0
-						union all
-						select
-							b.variant,
-							b.ord,
-							s.syn,
-							b.xform,
-							s.xform,
-							b.blend,
-							1 + (s.xform != 0)
-						from base as b
-						join uc.synonyms as s on s.code = b.child
-						join font_{0} as f on f.code = s.syn
+							t.depth = 0
+							or (p.plain and t.xform = 0 and t.blend <= 1)
 					),
-					walk(variant, ord, n, cost, key, layers) as (
-						select variant, -1, count(*), 0, '', json_array() from base group by variant
+					moves(at, next, cost, key, layer) as (
+						select
+							id,
+							next,
+							0,
+							format('%06X0', child),
+							json_array(child, xform, 0, blend)
+						from tree
+						where
+							depth > 0
 						union all
 						select
-							w.variant,
-							o.ord,
-							w.n,
-							w.cost + o.cost as cost,
-							w.key || format('%06X%d', o.child, o.sx) as key,
-							json_insert(
+							t.id,
+							t.next,
+							1 + (s.xform != 0),
+							format('%06X%d', s.syn, s.xform),
+							json_array(s.syn, t.xform, s.xform, t.blend)
+						from tree as t
+						join uc.synonyms as s on s.code = t.child
+						join font_{0} as f on f.code = s.syn
+						union all
+						select parent, id, depth > 1, '', null from tree where first
+					),
+					walk(at, cost, key, layers) as (
+						select '', 0, '', json_array()
+						union all
+						select
+							m.next,
+							w.cost + m.cost as cost,
+							w.key || m.key as key,
+							iif(
+								m.layer is null,
 								w.layers,
-								'$[#]',
-								json_object(
-									'child',
-									o.child,
-									'xform',
-									o.xform,
-									'sx',
-									o.sx,
-									'blend',
-									o.blend
-								)
+								json_insert(w.layers, '$[#]', json(m.layer))
 							)
 						from walk as w
-						join opts as o on o.variant = w.variant and o.ord = w.ord + 1
+						join moves as m on m.at = w.at
 						order by
 							cost,
 							key
@@ -103,13 +125,13 @@ func _refresh() -> void:
 						select
 							p.variant,
 							l.key as ord,
-							l.value ->> 'child' as child,
-							l.value ->> 'xform' as xform,
-							l.value ->> 'sx' as sx,
-							l.value ->> 'blend' as blend
+							l.value ->> 0 as child,
+							l.value ->> 1 as xform,
+							l.value ->> 2 as sx,
+							l.value ->> 3 as blend
 						from (
 							select row_number() over () - 1 as variant, layers
-							from (select distinct layers from walk where ord = n - 1 limit 32)
+							from (select distinct layers from walk where at is null limit 32)
 						) as p
 						join json_each(p.layers) as l
 					)
