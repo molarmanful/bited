@@ -35,7 +35,9 @@ railroad-ebnf-beta
 query = { keyword? primitive* | ':glyph' | op };
 keyword =
 ':;' | ':u' | ':cat' | ':cat;' | ':block' | ':block;' | ':page' | ':page;' | ':name' | ':name;' |
-':parent' | ':parent;' | ':ancestor' | ':ancestor;' | ':child' | ':child;' | ':descendant' | ':descendant;'
+':parent' | ':parent;' | ':ancestor' | ':ancestor;' |
+':child' | ':child;' | ':descendant' | ':descendant;' |
+':dwidth' | ':dwidth_rel' | ':dwidth_abs'
 ;
 primitive = phrase | string;
 op = '&' | '|' | '!' | '(' | ')';
@@ -109,37 +111,44 @@ Filters any matching bited codepages. Has a SQL-LIKE variant.
 
 ### `:u`
 
-Filters any characters that match the specified hex codepoint or range of hex
-codepoints. Codepoint ranges follow the format `<hex>-<hex>`, where `<hex>` is a
-valid hex number with an optional prefix `U+`.
+Filters any characters that match the specified hex codepoints. Accepts
+codepoint ranges that follow the format `<hex>-<hex>`, where `<hex>` is a valid
+hex number with an optional prefix `U+`.
 
 **Example**: `:u 00A0`, `:u a0-ffff`, `:u U+A0-U+FFFF`
 
 ### `:glyph`
 
-Filters any characters that appear in the font.
+Filters any characters whose glyph appears in the font.
 
 ### `:name`
 
-Filters any characters with matching names. Has a SQL-LIKE variant.
+Filters any characters that match the specified names. Has a SQL-LIKE variant.
 
 **Example**: `:name U+00A_`, `:name .notdef`
 
 ### `:parent`, `:ancestor`
 
-Filters any characters whose layer parents match the specified name. `:ancestor`
-is the recursive version (i.e. parent, parent of parent, etc.). Has a SQL-LIKE
-variant.
+Filters any characters whose glyph's layer parents match the specified names.
+`:ancestor` is the recursive version (i.e. parent, parent of parent, etc.). Has
+a SQL-LIKE variant.
 
 **Example**: `:parent U+00A_`, `:ancestor .notdef`
 
 ### `:child`, `:descendant`
 
-Filters any characters whose layers match the specified name. `:descendant` is
-the recursive version (i.e. child, child of child, etc.). Has a SQL-LIKE
-variant.
+Filters any characters whose glyph's layers match the specified names.
+`:descendant` is the recursive version (i.e. child, child of child, etc.). Has a
+SQL-LIKE variant.
 
 **Example**: `:child U+00A_`, `:descendant .notdef`
+
+### `:dwidth`, `:dwidth_rel`, `:dwidth_abs`
+
+Filters any characters whose glyph matches the specified dwidths. Accepts dwidth
+ranges that follow the format `<int>-<int>`, where `<int>` is a valid integer.
+
+**Example**: `:dwidth 5`, `:dwidth_rel -5--1`, `:dwidth_abs 3`
 
 ### `&` `|` `!`
 

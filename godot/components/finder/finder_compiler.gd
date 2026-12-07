@@ -21,6 +21,9 @@ enum Mode {
 	CHILD_Q,
 	DESCENDANT,
 	DESCENDANT_Q,
+	DWIDTH,
+	DWIDTH_REL,
+	DWIDTH_ABS,
 }
 
 
@@ -44,6 +47,9 @@ class Op:
 	const CHILD_Q = ":child;"
 	const DESCENDANT = ":descendant"
 	const DESCENDANT_Q = ":descendant;"
+	const DWIDTH = ":dwidth"
+	const DWIDTH_REL = ":dwidth_rel"
+	const DWIDTH_ABS = ":dwidth_abs"
 	const AND = "&"
 	const OR = "|"
 	const NOT = "!"
@@ -165,6 +171,15 @@ func _parse() -> void:
 			Op.ANCESTOR_Q:
 				_next()
 				_mode = Mode.ANCESTOR_Q
+			Op.DWIDTH:
+				_next()
+				_mode = Mode.DWIDTH
+			Op.DWIDTH_REL:
+				_next()
+				_mode = Mode.DWIDTH_REL
+			Op.DWIDTH_ABS:
+				_next()
+				_mode = Mode.DWIDTH_ABS
 			Op.AND:
 				_next()
 				_sep = Sep.AND
@@ -230,6 +245,12 @@ func _next() -> void:
 			_build_descendant()
 		Mode.DESCENDANT_Q:
 			_build_descendant(true)
+		Mode.DWIDTH:
+			_build_dwidth()
+		Mode.DWIDTH_REL:
+			_build_dwidth(false)
+		Mode.DWIDTH_ABS:
+			_build_dwidth(true)
 		_:
 			_build_x()
 
@@ -391,6 +412,31 @@ func _build_descendant(r := false) -> void:
 				. format([StateVars.font.id, Sep.OR.join(xs)])
 			)
 		)
+
+
+func _build_dwidth(is_abs: Variant = null) -> void:
+	var xs: PackedStringArray
+	var bs := [StateVars.font.dwidth if is_abs == null else 0, is_abs]
+	for tk in _args:
+		var i := tk.find("-", 1)
+		var ns := [tk] if i < 0 else [tk.left(i), tk.substr(i + 1)]
+		if ns.all(func(n: String): return n.is_valid_int()):
+			xs.append("w between ? and ?")
+			bs.append_array([ns[0].to_int(), ns[-1].to_int()])
+	if xs:
+		_push_qs(
+			(
+				"""
+				g in (
+					select name
+					from (select name, is_abs, dwidth + iif(is_abs, 0, ?) as w from font_{0})
+					where is_abs = coalesce(?, is_abs) and ({1})
+				)
+				"""
+				. format([StateVars.font.id, Sep.OR.join(xs)])
+			)
+		)
+		_binds.append_array(bs)
 
 
 func _build_x(r := false) -> void:

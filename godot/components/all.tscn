@@ -18,12 +18,6 @@ action = &"bited_sel_clr"
 [sub_resource type="Shortcut" id="Shortcut_0wxna"]
 events = [SubResource("InputEventAction_131s4")]
 
-[sub_resource type="InputEventAction" id="InputEventAction_k8g68"]
-action = &"bited_filter_dwidth"
-
-[sub_resource type="Shortcut" id="Shortcut_gqwb0"]
-events = [SubResource("InputEventAction_k8g68")]
-
 [sub_resource type="InputEventAction" id="InputEventAction_xk7w0"]
 action = &"ui_cut"
 
@@ -189,7 +183,7 @@ size_flags_vertical = 3
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_bottom = 80
 
-[node name="Table" parent="Body/Main/HSplitContainer/MarginContainer/HSplitContainer/PanelContainer/VBoxContainer/ScrollContainer2/MarginContainer" unique_id=1806224972 node_paths=PackedStringArray("editor", "charsets", "node_focus", "node_scroll", "node_header", "node_subheader", "node_info", "node_info_text", "node_toolbox", "btn_all", "btn_clr", "btn_fltr_dw", "btn_cut", "btn_copy", "btn_paste", "btn_del") instance=ExtResource("1_tnd3j")]
+[node name="Table" parent="Body/Main/HSplitContainer/MarginContainer/HSplitContainer/PanelContainer/VBoxContainer/ScrollContainer2/MarginContainer" unique_id=1806224972 node_paths=PackedStringArray("editor", "charsets", "node_focus", "node_scroll", "node_header", "node_subheader", "node_info", "node_info_text", "node_toolbox", "btn_all", "btn_clr", "btn_cut", "btn_copy", "btn_paste", "btn_del") instance=ExtResource("1_tnd3j")]
 layout_mode = 2
 editor = NodePath("../../../../../../../PanelContainer/ScrollContainer/Editor")
 charsets = NodePath("../../../../../Charsets")
@@ -202,7 +196,6 @@ node_info_text = NodePath("../../../../../../TableInfo/PanelContainer/MarginCont
 node_toolbox = NodePath("../../../../Toolbox")
 btn_all = NodePath("../../../../Toolbox/PanelContainer2/MarginContainer/HBoxContainer/all")
 btn_clr = NodePath("../../../../Toolbox/PanelContainer2/MarginContainer/HBoxContainer/clr")
-btn_fltr_dw = NodePath("../../../../Toolbox/PanelContainer2/MarginContainer/HBoxContainer/fltr_dw")
 btn_cut = NodePath("../../../../Toolbox/PanelContainer2/MarginContainer/HBoxContainer/cut")
 btn_copy = NodePath("../../../../Toolbox/PanelContainer2/MarginContainer/HBoxContainer/copy")
 btn_paste = NodePath("../../../../Toolbox/PanelContainer2/MarginContainer/HBoxContainer/paste")
@@ -249,14 +242,6 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"Op"
 shortcut = SubResource("Shortcut_0wxna")
 text = "⬜"
-
-[node name="fltr_dw" type="Button" parent="Body/Main/HSplitContainer/MarginContainer/HSplitContainer/PanelContainer/Toolbox/PanelContainer2/MarginContainer/HBoxContainer" unique_id=1762382493 groups=["selshow"]]
-layout_mode = 2
-tooltip_text = "filter selection by dwidth"
-mouse_default_cursor_shape = 2
-theme_type_variation = &"Op"
-shortcut = SubResource("Shortcut_gqwb0")
-text = "⧪"
 
 [node name="VSeparator" type="VSeparator" parent="Body/Main/HSplitContainer/MarginContainer/HSplitContainer/PanelContainer/Toolbox/PanelContainer2/MarginContainer/HBoxContainer" unique_id=309057853 groups=["hide_on_pick", "selshow"]]
 layout_mode = 2

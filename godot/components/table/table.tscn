@@ -2,22 +2,8 @@
 
 [ext_resource type="Script" uid="uid://d2besw8ipif3c" path="res://components/table/table.gd" id="1_21spc"]
 [ext_resource type="Script" uid="uid://cqj2u2oqvvc37" path="res://components/table/sel.gd" id="3_ex1o2"]
-[ext_resource type="Script" uid="uid://bj4k70ax17xpx" path="res://components/spin_foc.gd" id="4_762e1"]
-[ext_resource type="Script" uid="uid://d13xoyenj1x6n" path="res://components/table/win_filter_dwidth.gd" id="4_x03ce"]
 
-[sub_resource type="InputEventAction" id="InputEventAction_3ub0n"]
-action = &"bited_ok"
-
-[sub_resource type="Shortcut" id="Shortcut_oml2e"]
-events = [SubResource("InputEventAction_3ub0n")]
-
-[sub_resource type="InputEventAction" id="InputEventAction_xv605"]
-action = &"bited_nvm"
-
-[sub_resource type="Shortcut" id="Shortcut_e3ld2"]
-events = [SubResource("InputEventAction_xv605")]
-
-[node name="Table" type="PanelContainer" unique_id=986970579 node_paths=PackedStringArray("node_inner", "node_glyphs", "node_pad", "node_placeholder", "node_grid_panel", "sel", "win_fltr_dw")]
+[node name="Table" type="PanelContainer" unique_id=986970579 node_paths=PackedStringArray("node_inner", "node_glyphs", "node_pad", "node_placeholder", "node_grid_panel", "sel")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -30,7 +16,6 @@ node_pad = NodePath("Inner/GridPanel/VBoxContainer/Pad")
 node_placeholder = NodePath("Inner/Placeholder")
 node_grid_panel = NodePath("Inner/GridPanel")
 sel = NodePath("Sel")
-win_fltr_dw = NodePath("FilterDWidth")
 metadata/_edit_lock_ = true
 
 [node name="Sel" type="Node" parent="." unique_id=1435415082 node_paths=PackedStringArray("table")]
@@ -73,89 +58,3 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = 1
 theme_override_constants/v_separation = 1
-
-[node name="FilterDWidth" type="Window" parent="." unique_id=758848389 node_paths=PackedStringArray("table", "input", "btn_is_abs", "btn_ok", "btn_cancel")]
-auto_translate_mode = 1
-title = "filter selection by dwidth"
-initial_position = 2
-size = Vector2i(300, 113)
-visible = false
-transient = true
-script = ExtResource("4_x03ce")
-table = NodePath("..")
-input = NodePath("PanelContainer/VBoxContainer/Body/HBoxContainer/SpinFoc")
-btn_is_abs = NodePath("PanelContainer/VBoxContainer/Body/HBoxContainer/is_abs")
-btn_ok = NodePath("PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer/ok")
-btn_cancel = NodePath("PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer/cancel")
-
-[node name="PanelContainer" type="PanelContainer" parent="FilterDWidth" unique_id=658106035]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="FilterDWidth/PanelContainer" unique_id=1330748092]
-layout_mode = 2
-theme_override_constants/separation = 0
-
-[node name="Body" type="MarginContainer" parent="FilterDWidth/PanelContainer/VBoxContainer" unique_id=206858720]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="HBoxContainer" type="HBoxContainer" parent="FilterDWidth/PanelContainer/VBoxContainer/Body" unique_id=1004282065]
-layout_mode = 2
-
-[node name="is_abs" type="Button" parent="FilterDWidth/PanelContainer/VBoxContainer/Body/HBoxContainer" unique_id=1949427338]
-texture_filter = 1
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-tooltip_text = "dwidth mode: relative"
-mouse_default_cursor_shape = 2
-theme_type_variation = &"Tool"
-toggle_mode = true
-text = "W?"
-icon_alignment = 1
-expand_icon = true
-
-[node name="SpinFoc" type="SpinBox" parent="FilterDWidth/PanelContainer/VBoxContainer/Body/HBoxContainer" unique_id=2093978547]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-rounded = true
-allow_greater = true
-prefix = "o:"
-select_all_on_focus = true
-script = ExtResource("4_762e1")
-
-[node name="Footer" type="PanelContainer" parent="FilterDWidth/PanelContainer/VBoxContainer" unique_id=1820042321]
-layout_mode = 2
-theme_type_variation = &"BorderT"
-
-[node name="MarginContainer" type="MarginContainer" parent="FilterDWidth/PanelContainer/VBoxContainer/Footer" unique_id=1426198510]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="HBoxContainer" type="HBoxContainer" parent="FilterDWidth/PanelContainer/VBoxContainer/Footer/MarginContainer" unique_id=186721756]
-layout_mode = 2
-alignment = 2
-
-[node name="ok" type="Button" parent="FilterDWidth/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer" unique_id=1303363617]
-layout_mode = 2
-mouse_default_cursor_shape = 2
-shortcut = SubResource("Shortcut_oml2e")
-text = "filter"
-
-[node name="cancel" type="Button" parent="FilterDWidth/PanelContainer/VBoxContainer/Footer/MarginContainer/HBoxContainer" unique_id=1839705146]
-layout_mode = 2
-mouse_default_cursor_shape = 2
-shortcut = SubResource("Shortcut_e3ld2")
-text = "cancel"

@@ -5,6 +5,7 @@ func before() -> void:
 	StateVars.pre_db()
 	StateVars.font = BFont.new()
 	StateVars.font.id = "fql"
+	StateVars.font.bb = Vector2i(5, 8)
 	StateVars.db.path = ":memory:"
 	StateVars.db.open_db()
 
@@ -15,7 +16,12 @@ func before() -> void:
 			"""-- sql
 			attach 'file:res://assets/uc.db?vfs=godot&mode=ro' as uc;
 
-			create table font_fql(name text primary key, code int not null);
+			create table font_fql(
+				name text primary key,
+				code int not null,
+				dwidth int not null,
+				is_abs int not null
+			);
 
 			create table layers_fql(parent text not null, child text not null);
 
@@ -26,7 +32,11 @@ func before() -> void:
 			);
 
 			insert into font_fql
-			values ('U+0041', 65), ('.xyz', -1), ('a_b', -1), ('axb', -1);
+			values
+				('U+0041', 65, 1, 0),
+				('.xyz', -1, 6, 1),
+				('a_b', -1, 6, 0),
+				('axb', -1, -1, 0);
 
 			insert into layers_fql
 			values
@@ -88,6 +98,13 @@ func test_query(
 		[":descendant axb", [".xyz", "a_b", "U+0041"]],
 		[":descendant; xb", []],
 		[":descendant U+0043", ["U+0042", "U+0043"]],
+		[":dwidth 6", [".xyz", "U+0041"]],
+		[":dwidth 0 11", ["a_b"]],
+		[":dwidth 6-11", [".xyz", "a_b", "U+0041"]],
+		[":dwidth_rel -1-1", ["axb", "U+0041"]],
+		[":dwidth_rel -2--1", ["axb"]],
+		[":dwidth_rel 6", ["a_b"]],
+		[":dwidth_abs 6", [".xyz"]],
 		["paragraph & separator", ["U+10FB", "U+1368", "U+2029"]],
 		[":cat zl | :cat zp", ["U+2028", "U+2029"]],
 		["(:cat zl) | :cat zp", ["U+2028", "U+2029"]],
