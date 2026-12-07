@@ -182,119 +182,55 @@ func copy() -> void:
 	if table.pick_layer or not _ranges:
 		return
 
-	(
-		StateVars
-		. db
-		. query(
-			(
-				"""-- sql
-				begin;
+	if table.viewmode == Table.Mode.RANGE:
+		(
+			StateVars
+			. db
+			. query_with_named_bindings(
+				(
+					"""-- sql
+					begin;
 
-				drop table if exists temp.clip;
+					drop table if exists temp.clip;
 
-				create table temp.clip as
-				select
-					cast(null as integer) as row,
-					name,
-					code,
-					dwidth,
-					is_abs,
-					bb_x,
-					bb_y,
-					off_x,
-					off_y,
-					img
-				from font_{0}
-				where
-					0;
-				"""
-				. format([StateVars.font.id])
+					create table temp.clip as
+					select row_number() over (order by r.key, f.code, f.name) - 1 as row, f.*
+					from json_each(:ranges) as r
+					join font_{0} as f
+						on f.code >= r.value
+						and f.code < :ranges ->> (r.key + 1)
+					where
+						r.key % 2 = 0;
+					"""
+					. format([StateVars.font.id])
+				),
+				{ranges = JSON.stringify(_ranges)}
 			)
 		)
-	)
+	else:
+		(
+			StateVars
+			. db
+			. query_with_named_bindings(
+				(
+					"""-- sql
+					begin;
 
-	for i in range(0, _ranges.size(), 2):
-		var a := _ranges[i]
-		var b := _ranges[i + 1] - 1
-		if table.viewmode == Table.Mode.RANGE:
-			(
-				StateVars
-				. db
-				. query_with_named_bindings(
-					(
-						"""-- sql
-						insert into temp.clip(
-							row,
-							name,
-							code,
-							dwidth,
-							is_abs,
-							bb_x,
-							bb_y,
-							off_x,
-							off_y,
-							img
-						)
-						select
-							row_number() over (order by code, name) + (select count(*) from temp.clip) - 1,
-							name,
-							code,
-							dwidth,
-							is_abs,
-							bb_x,
-							bb_y,
-							off_x,
-							off_y,
-							img
-						from font_{0}
-						where
-							code between :a and :b;
-						"""
-						. format([StateVars.font.id])
-					),
-					{a = a, b = b}
-				)
+					drop table if exists temp.clip;
+
+					create table temp.clip as
+					select row_number() over (order by r.key, t.row) - 1 as row, f.*
+					from json_each(:ranges) as r
+					join temp.tbl as t on t.row >= r.value and t.row < :ranges ->> (r.key + 1)
+					join font_{0} as f on f.name = t.name
+					where
+						r.key % 2 = 0;
+					"""
+					. format([StateVars.font.id])
+				),
+				{ranges = JSON.stringify(_ranges)}
 			)
-		else:
-			(
-				StateVars
-				. db
-				. query_with_named_bindings(
-					(
-						"""-- sql
-						insert into temp.clip(
-							row,
-							name,
-							code,
-							dwidth,
-							is_abs,
-							bb_x,
-							bb_y,
-							off_x,
-							off_y,
-							img
-						)
-						select
-							row_number() over (order by b.row) + (select count(*) from temp.clip) - 1,
-							a.name,
-							a.code,
-							a.dwidth,
-							a.is_abs,
-							a.bb_x,
-							a.bb_y,
-							a.off_x,
-							a.off_y,
-							a.img
-						from font_{0} as a
-						join temp.tbl as b on a.name = b.name
-						where
-							b.row between :a and :b;
-						"""
-						. format([StateVars.font.id])
-					),
-					{a = a, b = b}
-				)
-			)
+		)
 
 	if not (
 		StateVars
@@ -340,47 +276,51 @@ func paste() -> void:
 	):
 		return
 
-	(
-		StateVars
-		. db
-		. query(
-			(
+	if table.viewmode == Table.Mode.RANGE:
+		(
+			StateVars
+			. db
+			. query_with_named_bindings(
 				"""-- sql
 				begin;
 
 				create table temp.sub as
-				select cast(null as integer) as row, name, code from font_{0} where 0;
-				"""
-				. format([StateVars.font.id])
+				with recursive
+					r(key, code, b) as (
+						select key, value, :ranges ->> (key + 1)
+						from json_each(:ranges)
+						where
+							key % 2 = 0
+						union all
+						select key, code + 1, b from r where code + 1 < b
+					)
+				select
+					row_number() over (order by key, code) - 1 as row,
+					format('U+%04X', code) as name,
+					code
+				from r;
+				""",
+				{ranges = JSON.stringify(_ranges)}
 			)
 		)
-	)
+	else:
+		(
+			StateVars
+			. db
+			. query_with_named_bindings(
+				"""-- sql
+				begin;
 
-	var row := 0
-	for i in range(0, _ranges.size(), 2):
-		var a := _ranges[i]
-		var b := _ranges[i + 1] - 1
-		if table.viewmode == Table.Mode.RANGE:
-			for code in range(a, b + 1):
-				StateVars.db.insert_row(
-					"temp.sub", {row = row, name = "U+%04X" % code, code = code}
-				)
-				row += 1
-		else:
-			(
-				StateVars
-				. db
-				. query_with_named_bindings(
-					"""-- sql
-					insert into temp.sub(row, name, code)
-					select row_number() over (order by row) - 1, name, code
-					from temp.tbl as f
-					where
-						f.row between :a and :b;
-					""",
-					{a = a, b = b}
-				)
+				create table temp.sub as
+				select row_number() over (order by r.key, t.row) - 1 as row, t.name, t.code
+				from json_each(:ranges) as r
+				join temp.tbl as t on t.row >= r.value and t.row < :ranges ->> (r.key + 1)
+				where
+					r.key % 2 = 0;
+				""",
+				{ranges = JSON.stringify(_ranges)}
 			)
+		)
 
 	(
 		StateVars
