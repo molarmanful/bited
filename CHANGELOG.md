@@ -11,7 +11,10 @@ and this project adheres to
 ### Added
 
 - Add more layer presets via decompositions
-- Add dwidth finder queries
+
+### Changed
+
+- Replaced "filter dwidth" with dwidth finder queries
 
 ### Fixed
 
