@@ -17,6 +17,22 @@ jobs:
           sparse-checkout: VERSION
           sparse-checkout-cone-mode: false
       - run: test "$(cat VERSION)" = "${GITHUB_REF_NAME#v}"
+  notes:
+    name: GH Release
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        if: ${{ !contains(github.ref_name, '-') }}
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+      - uses: taiki-e/create-gh-release-action@v1
+        if: ${{ !contains(github.ref_name, '-') }}
+        with:
+          changelog: CHANGELOG.md
   rust:
     needs: version
     strategy:
@@ -103,7 +119,7 @@ jobs:
           key: ${{ github.ref }}-macos
           enableCrossOsArchive: true
   release:
-    needs: macos-bruh
+    needs: [macos-bruh, notes]
     strategy:
       matrix:
         platform:
