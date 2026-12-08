@@ -157,6 +157,7 @@
 
           treefmt = {
             projectRootFile = "flake.nix";
+            settings.global.excludes = [ "*.glyph.toml" ];
             programs = {
               nixfmt.enable = true;
               statix.enable = true;
