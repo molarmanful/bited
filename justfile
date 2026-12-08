@@ -23,6 +23,7 @@ ver VER:
        {[unreleased]: $1/compare/v$v...HEAD\n[$v]: $1/compare/$2...v$v}m or die;
     }
   ' -- -v='{{VER}}' -d="$(date +%F)" CHANGELOG.md
+  nix fmt CHANGELOG.md
   printf '%s' '{{VER}}' > VERSION
   git commit -m 'chore: release v{{VER}}' VERSION CHANGELOG.md
   git tag -m 'v{{VER}}' 'v{{VER}}'
