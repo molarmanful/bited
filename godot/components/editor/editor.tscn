@@ -96,17 +96,17 @@ events = [SubResource("InputEventAction_ow1e3")]
 [sub_resource type="ViewportTexture" id="ViewportTexture_iwxi2"]
 viewport_path = NodePath("CenterContainer/GridContainer/5/Grid/Lines/SubViewport")
 
+[sub_resource type="InputEventAction" id="InputEventAction_xmsq5"]
+action = &"bited_layer_presets"
+
+[sub_resource type="Shortcut" id="Shortcut_ai11x"]
+events = [SubResource("InputEventAction_xmsq5")]
+
 [sub_resource type="InputEventAction" id="InputEventAction_850sg"]
 action = &"bited_layer_parents"
 
 [sub_resource type="Shortcut" id="Shortcut_xmsq5"]
 events = [SubResource("InputEventAction_850sg")]
-
-[sub_resource type="InputEventAction" id="InputEventAction_6a0dx"]
-action = &"bited_layers"
-
-[sub_resource type="Shortcut" id="Shortcut_do8dj"]
-events = [SubResource("InputEventAction_6a0dx")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_mnipk"]
 action = &"bited_layers_pick"
@@ -114,11 +114,11 @@ action = &"bited_layers_pick"
 [sub_resource type="Shortcut" id="Shortcut_850sg"]
 events = [SubResource("InputEventAction_mnipk")]
 
-[sub_resource type="InputEventAction" id="InputEventAction_xmsq5"]
-action = &"bited_layer_presets"
+[sub_resource type="InputEventAction" id="InputEventAction_6a0dx"]
+action = &"bited_layers"
 
-[sub_resource type="Shortcut" id="Shortcut_ai11x"]
-events = [SubResource("InputEventAction_xmsq5")]
+[sub_resource type="Shortcut" id="Shortcut_do8dj"]
+events = [SubResource("InputEventAction_6a0dx")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_do8dj"]
 action = &"bited_layers_sel_all"
@@ -132,17 +132,17 @@ action = &"bited_layers_sel_none"
 [sub_resource type="Shortcut" id="Shortcut_vjxfs"]
 events = [SubResource("InputEventAction_w3586")]
 
-[sub_resource type="InputEventAction" id="InputEventAction_ai11x"]
-action = &"ui_text_backspace"
-
-[sub_resource type="Shortcut" id="Shortcut_6a0dx"]
-events = [SubResource("InputEventAction_ai11x")]
-
 [sub_resource type="InputEventAction" id="InputEventAction_syw00"]
 action = &"bited_layers_new_glyph"
 
 [sub_resource type="Shortcut" id="Shortcut_427f4"]
 events = [SubResource("InputEventAction_syw00")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_ai11x"]
+action = &"ui_text_backspace"
+
+[sub_resource type="Shortcut" id="Shortcut_6a0dx"]
+events = [SubResource("InputEventAction_ai11x")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_2a0pl"]
 action = &"bited_flip_x"
@@ -305,11 +305,17 @@ text = "T>"
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 
-[node name="4" type="VBoxContainer" parent="CenterContainer/GridContainer" unique_id=1977679344]
+[node name="4" type="CenterContainer" parent="CenterContainer/GridContainer" unique_id=1091019599]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/GridContainer/4" unique_id=2069508849]
 layout_mode = 2
 alignment = 1
 
-[node name="move" type="Button" parent="CenterContainer/GridContainer/4" unique_id=921096610]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/GridContainer/4/HBoxContainer" unique_id=1234697596]
+layout_mode = 2
+
+[node name="move" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer" unique_id=921096610]
 layout_mode = 2
 tooltip_text = "move"
 mouse_default_cursor_shape = 2
@@ -319,7 +325,7 @@ button_group = ExtResource("1_88smh")
 shortcut = SubResource("Shortcut_kyc1p")
 text = "✥"
 
-[node name="pen" type="Button" parent="CenterContainer/GridContainer/4" unique_id=94757239 groups=["hide_if_layer"]]
+[node name="pen" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer" unique_id=94757239 groups=["hide_if_layer"]]
 layout_mode = 2
 tooltip_text = "pen"
 mouse_default_cursor_shape = 2
@@ -330,7 +336,7 @@ button_group = ExtResource("1_88smh")
 shortcut = SubResource("Shortcut_lgybh")
 text = "✎"
 
-[node name="line" type="Button" parent="CenterContainer/GridContainer/4" unique_id=372200275 groups=["hide_if_layer"]]
+[node name="line" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer" unique_id=372200275 groups=["hide_if_layer"]]
 layout_mode = 2
 tooltip_text = "line"
 mouse_default_cursor_shape = 2
@@ -340,7 +346,7 @@ button_group = ExtResource("1_88smh")
 shortcut = SubResource("Shortcut_el2rj")
 text = "╲"
 
-[node name="rect" type="Button" parent="CenterContainer/GridContainer/4" unique_id=1206765512 groups=["hide_if_layer"]]
+[node name="rect" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer" unique_id=1206765512 groups=["hide_if_layer"]]
 layout_mode = 2
 tooltip_text = "rectangle"
 mouse_default_cursor_shape = 2
@@ -350,11 +356,10 @@ button_group = ExtResource("1_88smh")
 shortcut = SubResource("Shortcut_p7pfg")
 text = "█"
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/GridContainer/4" unique_id=1113245768]
+[node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer/GridContainer/4/HBoxContainer" unique_id=513549539]
 layout_mode = 2
-theme_override_constants/separation = 9
 
-[node name="DEFAULT" type="Button" parent="CenterContainer/GridContainer/4" unique_id=157999059 groups=["hide_if_layer"]]
+[node name="DEFAULT" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer2" unique_id=157999059 groups=["hide_if_layer"]]
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -370,7 +375,7 @@ icon = ExtResource("8_dxryl")
 icon_alignment = 1
 expand_icon = true
 
-[node name="T" type="Button" parent="CenterContainer/GridContainer/4" unique_id=1079869755]
+[node name="T" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer2" unique_id=1079869755]
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -385,7 +390,7 @@ icon = ExtResource("6_mqen1")
 icon_alignment = 1
 expand_icon = true
 
-[node name="F" type="Button" parent="CenterContainer/GridContainer/4" unique_id=1384079527]
+[node name="F" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer2" unique_id=1384079527]
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -400,7 +405,7 @@ icon = ExtResource("7_ukwbh")
 icon_alignment = 1
 expand_icon = true
 
-[node name="INV" type="Button" parent="CenterContainer/GridContainer/4" unique_id=1359687001]
+[node name="INV" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer2" unique_id=1359687001]
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -415,7 +420,7 @@ icon = ExtResource("2_od75m")
 icon_alignment = 1
 expand_icon = true
 
-[node name="CELL" type="Button" parent="CenterContainer/GridContainer/4" unique_id=1004047417]
+[node name="CELL" type="Button" parent="CenterContainer/GridContainer/4/HBoxContainer/VBoxContainer2" unique_id=1004047417]
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -500,38 +505,18 @@ size = Vector2i(256, 256)
 script = ExtResource("2_jsp0s")
 grid = NodePath("../../..")
 
-[node name="6" type="VBoxContainer" parent="CenterContainer/GridContainer" unique_id=1850260472]
+[node name="6" type="CenterContainer" parent="CenterContainer/GridContainer" unique_id=2069471599]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="parents" type="Button" parent="CenterContainer/GridContainer/6" unique_id=1924783342]
+[node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer/GridContainer/6" unique_id=2015817457]
 layout_mode = 2
-tooltip_text = "parents"
-mouse_default_cursor_shape = 2
-theme_type_variation = &"Op"
-toggle_mode = true
-shortcut = SubResource("Shortcut_xmsq5")
-text = "⧈"
 
-[node name="layers" type="Button" parent="CenterContainer/GridContainer/6" unique_id=549640445]
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/GridContainer/6/VBoxContainer2" unique_id=1287620723]
 layout_mode = 2
-tooltip_text = "layers"
-mouse_default_cursor_shape = 2
-theme_type_variation = &"Op"
-toggle_mode = true
-shortcut = SubResource("Shortcut_do8dj")
-text = "⧉"
+columns = 2
 
-[node name="pick" type="Button" parent="CenterContainer/GridContainer/6" unique_id=973372326]
-layout_mode = 2
-tooltip_text = "pick glyphs from table"
-mouse_default_cursor_shape = 2
-theme_type_variation = &"Op"
-toggle_mode = true
-shortcut = SubResource("Shortcut_850sg")
-text = "⌖"
-
-[node name="presets" type="Button" parent="CenterContainer/GridContainer/6" unique_id=1412054024]
+[node name="presets" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer" unique_id=1412054024]
 layout_mode = 2
 tooltip_text = "layer presets"
 mouse_default_cursor_shape = 2
@@ -540,11 +525,42 @@ toggle_mode = true
 shortcut = SubResource("Shortcut_ai11x")
 text = "☰"
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/GridContainer/6" unique_id=2009002178 groups=["show_if_layer"]]
+[node name="parents" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer" unique_id=1924783342]
+layout_mode = 2
+tooltip_text = "parents"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Op"
+toggle_mode = true
+shortcut = SubResource("Shortcut_xmsq5")
+text = "⧈"
+
+[node name="pick" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer" unique_id=973372326]
+layout_mode = 2
+tooltip_text = "pick glyphs from table"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Op"
+toggle_mode = true
+shortcut = SubResource("Shortcut_850sg")
+text = "⌖"
+
+[node name="layers" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer" unique_id=549640445]
+layout_mode = 2
+tooltip_text = "layers"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Op"
+toggle_mode = true
+shortcut = SubResource("Shortcut_do8dj")
+text = "⧉"
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/GridContainer/6/VBoxContainer2" unique_id=484362615 groups=["show_if_layer"]]
 layout_mode = 2
 theme_override_constants/separation = 9
 
-[node name="sel_all" type="Button" parent="CenterContainer/GridContainer/6" unique_id=2004027842 groups=["show_if_layer"]]
+[node name="GridContainer2" type="GridContainer" parent="CenterContainer/GridContainer/6/VBoxContainer2" unique_id=1617109457 groups=["show_if_layer"]]
+layout_mode = 2
+columns = 2
+
+[node name="sel_all" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer2" unique_id=2004027842]
 layout_mode = 2
 tooltip_text = "select all layers"
 mouse_default_cursor_shape = 2
@@ -552,7 +568,7 @@ theme_type_variation = &"Op"
 shortcut = SubResource("Shortcut_w3586")
 text = "☑"
 
-[node name="sel_none" type="Button" parent="CenterContainer/GridContainer/6" unique_id=200739586 groups=["show_if_layer"]]
+[node name="sel_none" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer2" unique_id=200739586]
 layout_mode = 2
 tooltip_text = "deselect all layers"
 mouse_default_cursor_shape = 2
@@ -560,23 +576,15 @@ theme_type_variation = &"Op"
 shortcut = SubResource("Shortcut_vjxfs")
 text = "☐"
 
-[node name="HSeparator2" type="HSeparator" parent="CenterContainer/GridContainer/6" unique_id=863479152 groups=["layer_sel"]]
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/GridContainer/6/VBoxContainer2" unique_id=671626734]
 layout_mode = 2
 theme_override_constants/separation = 9
 
-[node name="del" type="Button" parent="CenterContainer/GridContainer/6" unique_id=983453432 groups=["layer_sel"]]
+[node name="GridContainer3" type="GridContainer" parent="CenterContainer/GridContainer/6/VBoxContainer2" unique_id=1057160054]
 layout_mode = 2
-tooltip_text = "delete selected layers"
-mouse_default_cursor_shape = 2
-theme_type_variation = &"Op"
-shortcut = SubResource("Shortcut_6a0dx")
-text = "🗑"
+columns = 2
 
-[node name="HSeparator3" type="HSeparator" parent="CenterContainer/GridContainer/6" unique_id=484362615]
-layout_mode = 2
-theme_override_constants/separation = 9
-
-[node name="new_glyph" type="Button" parent="CenterContainer/GridContainer/6" unique_id=2122994452]
+[node name="new_glyph" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=2122994452]
 layout_mode = 2
 tooltip_text = "create new named glyph as layer"
 mouse_default_cursor_shape = 2
@@ -584,7 +592,18 @@ theme_type_variation = &"Op"
 shortcut = SubResource("Shortcut_427f4")
 text = "🆕"
 
-[node name="bake" type="Button" parent="CenterContainer/GridContainer/6" unique_id=1258295437 groups=["show_if_layer"]]
+[node name="Control" type="Control" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=795311384]
+layout_mode = 2
+
+[node name="del" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=983453432 groups=["layer_sel"]]
+layout_mode = 2
+tooltip_text = "delete selected layers"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Op"
+shortcut = SubResource("Shortcut_6a0dx")
+text = "🗑"
+
+[node name="bake" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=1258295437 groups=["show_if_layer"]]
 layout_mode = 2
 tooltip_text = "bake layers"
 mouse_default_cursor_shape = 2
@@ -697,15 +716,15 @@ visible = false
 unfocusable = true
 script = ExtResource("12_xaubg")
 editor = NodePath("../..")
-btn = NodePath("../GridContainer/6/layers")
+btn = NodePath("../GridContainer/6/VBoxContainer2/GridContainer/layers")
 tree = NodePath("PanelContainer/MarginContainer/Tree")
-btn_move = NodePath("../GridContainer/4/move")
-btn_pick = NodePath("../GridContainer/6/pick")
-btn_bake = NodePath("../GridContainer/6/bake")
-btn_del = NodePath("../GridContainer/6/del")
-btn_sel_all = NodePath("../GridContainer/6/sel_all")
-btn_sel_none = NodePath("../GridContainer/6/sel_none")
-btn_new_glyph = NodePath("../GridContainer/6/new_glyph")
+btn_move = NodePath("../GridContainer/4/HBoxContainer/VBoxContainer/move")
+btn_pick = NodePath("../GridContainer/6/VBoxContainer2/GridContainer/pick")
+btn_bake = NodePath("../GridContainer/6/VBoxContainer2/GridContainer3/bake")
+btn_del = NodePath("../GridContainer/6/VBoxContainer2/GridContainer3/del")
+btn_sel_all = NodePath("../GridContainer/6/VBoxContainer2/GridContainer2/sel_all")
+btn_sel_none = NodePath("../GridContainer/6/VBoxContainer2/GridContainer2/sel_none")
+btn_new_glyph = NodePath("../GridContainer/6/VBoxContainer2/GridContainer3/new_glyph")
 metadata/_custom_type_script = "uid://bcq70vid0xrwv"
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer/Layers" unique_id=3710046]
@@ -739,7 +758,7 @@ visible = false
 unfocusable = true
 script = ExtResource("13_mnipk")
 layers = NodePath("../Layers")
-btn = NodePath("../GridContainer/6/presets")
+btn = NodePath("../GridContainer/6/VBoxContainer2/GridContainer/presets")
 tree = NodePath("PanelContainer/MarginContainer/Tree")
 metadata/_custom_type_script = "uid://beymo7grch5dc"
 
@@ -771,7 +790,7 @@ visible = false
 unfocusable = true
 script = ExtResource("14_850sg")
 layers = NodePath("../Layers")
-btn = NodePath("../GridContainer/6/parents")
+btn = NodePath("../GridContainer/6/VBoxContainer2/GridContainer/parents")
 tree = NodePath("PanelContainer/MarginContainer/Tree")
 metadata/_custom_type_script = "uid://ccqkl21mr1cd7"
 

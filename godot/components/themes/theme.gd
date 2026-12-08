@@ -5,10 +5,14 @@ const UPDATE_ON_SAVE = true
 
 var font_ui := load("res://assets/bited.woff2")
 var font_size_ui := 16
-var font_icon := load("res://assets/UnifontExMono.woff")
+
+var font_icon := FontVariation.new()
+var font_icon_base := load("res://assets/UnifontExMono.woff")
 var font_size_icon := 16
-var font_uc := font_icon
+
+var font_uc := font_icon_base
 var font_size_uc := 16
+
 var font_tiny := load("res://assets/variad.woff2")
 var font_size_tiny := 12
 
@@ -59,7 +63,7 @@ var ui_close := load("res://assets/ui/close.png")
 var ui_close_press := load("res://assets/ui/close_pressed.png")
 
 
-func _setup_dark():
+func setup_dark():
 	set_save_path("res://components/themes/dark.tres")
 
 	color_bg = Color.BLACK
@@ -96,7 +100,7 @@ func _setup_dark():
 	color_grid_layer_sub = Tw.RED_900
 
 
-func _setup_light():
+func setup_light():
 	set_save_path("res://components/themes/light.tres")
 
 	color_bg = Color.WHITE
@@ -135,9 +139,12 @@ func _setup_light():
 	border_w_foc = 2
 
 
-func _define_theme():
+func define_theme():
 	define_default_font(font_ui)
 	define_default_font_size(font_size_ui)
+
+	font_icon.base_font = font_icon_base
+	font_icon.spacing_bottom = -1
 
 	current_theme.set_color("bg", "Node", color_bg)
 	current_theme.set_color("fg", "Node", color_fg)
@@ -599,7 +606,7 @@ func _define_theme():
 
 
 func _mul_tex(tex: Texture2D, color: Color) -> ImageTexture:
-	return update_tex(
+	return _update_tex(
 		tex,
 		func(img: Image):
 			for y in img.get_height():
@@ -610,7 +617,7 @@ func _mul_tex(tex: Texture2D, color: Color) -> ImageTexture:
 
 
 func _rotate_tex(tex: Texture2D, dir: ClockDirection) -> ImageTexture:
-	return update_tex(
+	return _update_tex(
 		tex,
 		func(img: Image):
 			img.rotate_90(dir)
@@ -619,7 +626,7 @@ func _rotate_tex(tex: Texture2D, dir: ClockDirection) -> ImageTexture:
 
 
 func _flip_y_tex(tex: Texture2D) -> ImageTexture:
-	return update_tex(
+	return _update_tex(
 		tex,
 		func(img: Image):
 			img.flip_y()
@@ -627,7 +634,7 @@ func _flip_y_tex(tex: Texture2D) -> ImageTexture:
 	)
 
 
-func update_tex(tex: Texture2D, f: Callable) -> ImageTexture:
+func _update_tex(tex: Texture2D, f: Callable) -> ImageTexture:
 	var img := tex.get_image()
 	return ImageTexture.create_from_image(
 		f.call(img.get_region(Rect2i(Vector2i.ZERO, img.get_size())))
