@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-08
+
 ### Added
 
 - Add layer decompose functionality
@@ -183,4 +185,5 @@ and this project adheres to
 [0.4.1]: https://github.com/molarmanful/bited/compare/v0.4.0...v0.4.1
 [0.4.2]: https://github.com/molarmanful/bited/compare/v0.4.1...v0.4.2
 [0.4.3]: https://github.com/molarmanful/bited/compare/v0.4.2...v0.4.3
-[unreleased]: https://github.com/molarmanful/bited/compare/v0.4.3...HEAD
+[unreleased]: https://github.com/molarmanful/bited/compare/v0.4.4...HEAD
+[0.4.4]: https://github.com/molarmanful/bited/compare/v0.4.3...v0.4.4
