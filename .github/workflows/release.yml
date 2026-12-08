@@ -38,14 +38,6 @@ jobs:
     strategy:
       matrix:
         platform:
-          - name: MacOS x86
-            os: macos-latest
-            key: ${{ github.ref }}-macos-x86
-            target: x86_64-apple-darwin
-          - name: MacOS ARM
-            os: macos-latest
-            key: ${{ github.ref }}-macos-arm
-            target: aarch64-apple-darwin
           - name: Windows x86
             os: windows-latest
             key: ${{ github.ref }}-windows-x86
@@ -67,23 +59,20 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: nightly
-          target: ${{ matrix.platform.target }}
-      - run: |
-          cargo build --release \
-            ${{ matrix.platform.target != '' && format('--target {0}', matrix.platform.target) || '' }}
+      - run: cargo build --release
       - run: gh cache delete ${{ matrix.platform.key }} || true
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/cache/save@v6
         id: cache
         with:
-          path: rust/target/${{ matrix.platform.target != '' && format('{0}/', matrix.platform.target) || '' }}release
+          path: rust/target/release
           key: ${{ matrix.platform.key }}
           enableCrossOsArchive: true
   macos-bruh:
     name: MacOS is Pain
     runs-on: macos-latest
-    needs: rust
+    needs: version
     defaults:
       run:
         working-directory: rust
@@ -92,16 +81,13 @@ jobs:
         with:
           sparse-checkout: rust
           sparse-checkout-cone-mode: false
-      - uses: actions/cache/restore@v6
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
-          path: rust/target/x86_64-apple-darwin/release
-          key: ${{ github.ref }}-macos-x86
-          fail-on-cache-miss: true
-      - uses: actions/cache/restore@v6
-        with:
-          path: rust/target/aarch64-apple-darwin/release
-          key: ${{ github.ref }}-macos-arm
-          fail-on-cache-miss: true
+          toolchain: nightly
+          target: x86_64-apple-darwin,aarch64-apple-darwin
+      - run: |
+          cargo build --release --target x86_64-apple-darwin
+          cargo build --release --target aarch64-apple-darwin
       - name: Patch
         run: |
           mkdir -p target/release
@@ -119,7 +105,7 @@ jobs:
           key: ${{ github.ref }}-macos
           enableCrossOsArchive: true
   release:
-    needs: [macos-bruh, notes]
+    needs: [rust, macos-bruh, notes]
     strategy:
       matrix:
         platform:
