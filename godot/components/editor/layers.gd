@@ -8,6 +8,7 @@ extends Window
 @export var btn_move: Button
 @export var btn_pick: Button
 @export var btn_bake: Button
+@export var btn_decomp: Button
 @export var btn_del: Button
 @export var btn_sel_all: Button
 @export var btn_sel_none: Button
@@ -82,6 +83,7 @@ func _ready() -> void:
 				btn.button_pressed = true
 	)
 	btn_bake.pressed.connect(_bake)
+	btn_decomp.pressed.connect(_decomp)
 	btn_del.pressed.connect(del)
 	btn_sel_all.pressed.connect(
 		func():
@@ -256,6 +258,47 @@ func _bake() -> void:
 		{parent = parent_name}
 	)
 	grid.refresh()
+
+
+func _decomp() -> void:
+	(
+		StateVars
+		. db
+		. query_with_named_bindings(
+			(
+				"""-- sql
+				select
+					l.parent,
+					row_number() over (order by l.ord, s.ord) - 1 as ord,
+					coalesce(s.child, l.child) as child,
+					l.off_x,
+					l.off_y,
+					coalesce(s.off_x, 0) as x,
+					coalesce(s.off_y, 0) as y,
+					max(l.blend, coalesce(s.blend, 0)) as blend,
+					l.xform,
+					coalesce(s.xform, 0) as sx
+				from layers_{0} as l
+				left join layers_{0} as s
+					on s.parent = l.child
+					and l.ord in (select value from json_each(:ords))
+				where
+					l.parent = :parent;
+				"""
+				. format([StateVars.font.id])
+			),
+			{parent = parent_name, ords = JSON.stringify(_selected)}
+		)
+	)
+
+	var qs := StateVars.db.query_result
+	for q in qs:
+		var d := BFont.xform_rect(Rect2i(q.x, q.y, 0, 0), q.xform).position
+		q.off_x += d.x
+		q.off_y += d.y
+		q.xform = BFont.xmul(q.sx, q.xform)
+	StateVars.font.insert_layers(qs)
+	flatten()
 
 
 func clear_xform() -> void:

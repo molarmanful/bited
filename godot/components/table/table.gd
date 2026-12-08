@@ -265,8 +265,8 @@ func _gen_glyphs() -> void:
 		)
 	var qs := StateVars.db.query_result
 
-	var prev := names.duplicate()
-	names.clear()
+	var prev := names
+	names = {}
 	for c in range(i0, i1):
 		var i := c - i0
 		var g := node_glyphs.get_child(i)

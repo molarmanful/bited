@@ -592,8 +592,12 @@ theme_type_variation = &"Op"
 shortcut = SubResource("Shortcut_427f4")
 text = "🆕"
 
-[node name="Control" type="Control" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=795311384]
+[node name="bake" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=1258295437 groups=["show_if_layer"]]
 layout_mode = 2
+tooltip_text = "bake layers"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Op"
+text = "⏥"
 
 [node name="del" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=983453432 groups=["layer_sel"]]
 layout_mode = 2
@@ -603,12 +607,12 @@ theme_type_variation = &"Op"
 shortcut = SubResource("Shortcut_6a0dx")
 text = "🗑"
 
-[node name="bake" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=1258295437 groups=["show_if_layer"]]
+[node name="decomp" type="Button" parent="CenterContainer/GridContainer/6/VBoxContainer2/GridContainer3" unique_id=583670577 groups=["layer_sel"]]
 layout_mode = 2
-tooltip_text = "bake layers"
+tooltip_text = "decompose selected layers"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"Op"
-text = "⏥"
+text = "🧩"
 
 [node name="7" type="Control" parent="CenterContainer/GridContainer" unique_id=1763315270]
 custom_minimum_size = Vector2(0, 24)
@@ -708,7 +712,7 @@ text = "select a glyph to start..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Layers" type="Window" parent="CenterContainer" unique_id=994362725 node_paths=PackedStringArray("editor", "btn", "tree", "btn_move", "btn_pick", "btn_bake", "btn_del", "btn_sel_all", "btn_sel_none", "btn_new_glyph")]
+[node name="Layers" type="Window" parent="CenterContainer" unique_id=994362725 node_paths=PackedStringArray("editor", "btn", "tree", "btn_move", "btn_pick", "btn_bake", "btn_decomp", "btn_del", "btn_sel_all", "btn_sel_none", "btn_new_glyph")]
 oversampling_override = 1.0
 title = "layers"
 size = Vector2i(200, 200)
@@ -721,6 +725,7 @@ tree = NodePath("PanelContainer/MarginContainer/Tree")
 btn_move = NodePath("../GridContainer/4/HBoxContainer/VBoxContainer/move")
 btn_pick = NodePath("../GridContainer/6/VBoxContainer2/GridContainer/pick")
 btn_bake = NodePath("../GridContainer/6/VBoxContainer2/GridContainer3/bake")
+btn_decomp = NodePath("../GridContainer/6/VBoxContainer2/GridContainer3/decomp")
 btn_del = NodePath("../GridContainer/6/VBoxContainer2/GridContainer3/del")
 btn_sel_all = NodePath("../GridContainer/6/VBoxContainer2/GridContainer2/sel_all")
 btn_sel_none = NodePath("../GridContainer/6/VBoxContainer2/GridContainer2/sel_none")

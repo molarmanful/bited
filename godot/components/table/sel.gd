@@ -25,7 +25,7 @@ func all() -> void:
 	else:
 		_anchor = 0
 		_end = table.virt.length
-	_ranges.assign(_norm())
+	_ranges = _norm()
 	_refresh()
 
 
@@ -384,7 +384,7 @@ func _commit() -> void:
 		res.push_back(x)
 		res.push_back(y)
 
-	_ranges.assign(res)
+	_ranges = res
 	_end = -1
 
 
@@ -413,7 +413,7 @@ func cut() -> void:
 func select(g: Glyph) -> void:
 	clear()
 	_anchor = g.ind
-	_ranges.assign([_anchor, _anchor + 1])
+	_ranges = [_anchor, _anchor + 1]
 	g.selected = true
 	_get_sel_text()
 	table.node_info_text.text = StateVars.get_info(g.data_name, g.data_code, g.nop)
@@ -422,7 +422,7 @@ func select(g: Glyph) -> void:
 func select_range(g: Glyph) -> void:
 	_anchor = maxi(0, _anchor)
 	_end = g.ind
-	_ranges.assign(_norm())
+	_ranges = _norm()
 	_refresh()
 
 

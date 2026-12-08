@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Add layer decompose functionality
+
 ### Changed
 
 - Tweak editor layout
@@ -20,7 +24,7 @@ and this project adheres to
 
 ### Changed
 
-- Replaced "filter dwidth" with dwidth finder queries
+- Replace "filter dwidth" with dwidth finder queries
 
 ### Fixed
 
