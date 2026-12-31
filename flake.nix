@@ -110,8 +110,20 @@
             inherit (inputs'.bited-utils.packages) bited-build;
           };
 
+          # TODO: remove after https://github.com/NixOS/nixpkgs/issues/607761 is fixed
           mdformat-plugins =
-            ps: with ps; [ mdformat-mkdocs ] ++ mdformat-mkdocs.optional-dependencies.recommended;
+            ps:
+            let
+              ps' = ps.overrideScope (
+                _: prev: {
+                  mdformat-simple-breaks = prev.mdformat-simple-breaks.overridePythonAttrs {
+                    pythonRelaxBuildSystem = [ "flit-core" ];
+                  };
+                }
+              );
+            in
+            with ps';
+            [ mdformat-mkdocs ] ++ mdformat-mkdocs.optional-dependencies.recommended;
         in
         {
 
